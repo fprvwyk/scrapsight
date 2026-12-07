@@ -16,10 +16,12 @@ The site's own browser code ran the evaluation in headless Chrome on 2026-12-07.
 
 ## Results
 
+A rerun in headless Chrome using the compressed WASM download reproduced the family headline, per-class counts and confidence buckets. The same official split was used. The compressed file decodes to the original runtime byte for byte.
+
 | Measure | Correct / photos | Accuracy |
 | --- | ---: | ---: |
 | Top-1 family | 297/402 | 73.9% |
-| Top-3 family | | 94.3% |
+| Top-3 family | 379/402 | 94.3% |
 
 | TrashNet class | Correct / photos | Top-1 accuracy |
 | --- | ---: | ---: |

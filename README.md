@@ -11,7 +11,7 @@ These figures come from the held-out TrashNet evaluation in [model/accuracy-tras
 | Measure | Correct / photos | Accuracy |
 | --- | ---: | ---: |
 | Top-1 family | 297/402 | 73.9% |
-| Top-3 family | | 94.3% |
+| Top-3 family | 379/402 | 94.3% |
 
 | TrashNet class | Correct / photos | Top-1 accuracy |
 | --- | ---: | ---: |

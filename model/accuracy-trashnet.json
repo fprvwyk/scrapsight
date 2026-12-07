@@ -5,6 +5,16 @@
  "dataset_limits": "Single household items photographed on a white background in the USA, 512x384 px. Six classes only (cardboard, glass, metal, paper, plastic, trash). Not South African scrap, not piles, yards, wire bundles or dirty material, and no e-waste class.",
  "protocol": "Zero-shot, no training on TrashNet. Prompts were revised using only the train and validation images, then frozen. Scored once on the official held-out test list (one-indexed-files-notrash_test.txt: 431 images, 402 in the five scored classes). A photo counts as correct when the top material's family matches the TrashNet class (PET, HDPE, LDPE, PP -> plastic; aluminium cans, steel, copper, brass -> metal). Trash images are reported separately and are not in the headline figure.",
  "measured_with": "The site's own browser code (assets/vision.js and assets/vision-worker.js, onnxruntime-web WASM) in headless Chrome, 2026-12-07",
+ "runtime_recheck": {
+  "date": "2026-12-07",
+  "browser": "Headless Chrome 156.0.8078.47 with the compressed runtime",
+  "split": "Same official 431 test photos, scoring 402 for the headline and 29 separately as trash",
+  "n": 402,
+  "top1_correct": 297,
+  "top3_correct": 379,
+  "trash_n": 29,
+  "trash_top1_correct": 4
+ },
  "test": {
   "top1_family_accuracy": 0.739,
   "correct": 297,
