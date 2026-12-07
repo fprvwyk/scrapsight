@@ -216,7 +216,7 @@ function start({manifest, cues, materials, buyers}) {
         status.textContent = `Downloading model: ${megabytes(loaded)} of ${megabytes(total)} MB`;
       }
     } else {
-      status.textContent = {verify: "Checking file…", cached: "Opening saved model…", init: "Starting model…"}[phase] ?? "";
+      status.textContent = {runtime: "Downloading model runtime (about 14 MB)…", verify: "Checking file…", cached: "Opening saved model…", init: "Starting model…"}[phase] ?? "";
     }
   }
 

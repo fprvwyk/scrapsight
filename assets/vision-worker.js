@@ -8,6 +8,14 @@ const MODEL = {
   cache: "scrapsight-model-v1",
 };
 
+// The 14 MB WebAssembly runtime is served by the site when present (it is in the repo), otherwise
+// fetched from jsDelivr (same npm release). Either way it is checked against this SHA-256 before use.
+const RUNTIME = {
+  local: new URL("./vendor/ort/ort-wasm-simd-threaded.wasm", import.meta.url).href,
+  cdn: "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.wasm",
+  sha256: "06ba057753da3847e4c24f02d91ab133455b0817c69a44993a9a53a2146df9e3",
+};
+
 ort.env.wasm.wasmPaths = new URL("./vendor/ort/", import.meta.url).href;
 ort.env.wasm.numThreads = 1;
 ort.env.wasm.proxy = false;
@@ -56,9 +64,31 @@ async function modelBytes(progress) {
   return bytes;
 }
 
+async function runtimeBytes(progress) {
+  let cache = null;
+  try { cache = await caches.open(MODEL.cache); } catch { cache = null; }
+  const hit = cache && await cache.match(RUNTIME.cdn);
+  if (hit) return new Uint8Array(await hit.arrayBuffer());
+  progress({phase: "runtime"});
+  for (const url of [RUNTIME.local, RUNTIME.cdn]) {
+    try {
+      const res = await fetch(url, {credentials: "omit", referrerPolicy: "no-referrer"});
+      if (!res.ok) continue;
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      if (hex(await crypto.subtle.digest("SHA-256", bytes)) !== RUNTIME.sha256) continue;
+      if (cache) {
+        try { await cache.put(RUNTIME.cdn, new Response(bytes, {headers: {"content-type": "application/wasm"}})); } catch { /* still usable */ }
+      }
+      return bytes;
+    } catch { /* try the next source */ }
+  }
+  throw new Error("Could not load the model runtime");
+}
+
 function session(progress) {
   if (!sessionPromise) {
     sessionPromise = (async () => {
+      ort.env.wasm.wasmBinary = await runtimeBytes(progress);
       const bytes = await modelBytes(progress);
       progress({phase: "init"});
       return ort.InferenceSession.create(bytes, {executionProviders: ["wasm"], graphOptimizationLevel: "all"});
