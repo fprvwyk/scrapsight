@@ -1,0 +1,100 @@
+{
+  "_notice": "Fact vocabulary v0.1 (draft). Each fact is a named yes/no answer the rules engine can test. Prompts are plain-language questions written for this project; they are not legal text. Licensed CC BY 4.0.",
+  "version": "0.1.0-draft",
+  "groups": [
+    {
+      "id": "operator",
+      "title": "About the operator"
+    },
+    {
+      "id": "waste",
+      "title": "About the waste"
+    },
+    {
+      "id": "application",
+      "title": "If an exclusion application is being made"
+    }
+  ],
+  "facts": {
+    "actor.generates_waste": {
+      "group": "operator",
+      "type": "boolean",
+      "prompt": "Does the operator generate waste?",
+      "hint": "For example, offcuts, residues or discards produced by the operator's own activities."
+    },
+    "actor.is_group_of_generators_of_same_waste": {
+      "group": "operator",
+      "type": "boolean",
+      "prompt": "Is the applicant a group of generators of the same waste?",
+      "hint": "Only relevant to who may apply for an exclusion."
+    },
+    "actor.seeks_exclusion": {
+      "group": "operator",
+      "type": "boolean",
+      "prompt": "Does the operator want to apply to have a waste stream excluded from the definition of waste?",
+      "hint": "This is an application to the Minister, not a self-declaration."
+    },
+    "waste.listed_in_annexure_1": {
+      "group": "waste",
+      "type": "boolean",
+      "prompt": "Is the waste listed in Annexure 1 of GN R634?",
+      "hint": "The tool does not decide this. The operator must check Annexure 1 itself."
+    },
+    "waste.previously_classified": {
+      "group": "waste",
+      "type": "boolean",
+      "prompt": "Has this waste already been classified before?",
+      "hint": "Triggers the re-classification rule."
+    },
+    "waste.has_been_treated": {
+      "group": "waste",
+      "type": "boolean",
+      "prompt": "Has the waste been through any form of treatment?",
+      "hint": "Including residues from the treatment process."
+    },
+    "waste.intended_for_landfill_disposal": {
+      "group": "waste",
+      "type": "boolean",
+      "prompt": "Is the waste intended for disposal to landfill?",
+      "hint": "Triggers the landfill assessment requirements."
+    },
+    "application.received": {
+      "group": "application",
+      "type": "boolean",
+      "prompt": "Has the Minister received the exclusion application?",
+      "hint": "Starts the acknowledgement timeline."
+    },
+    "application.shows_beneficial_use": {
+      "group": "application",
+      "type": "boolean",
+      "prompt": "Does the application show a beneficial use for the waste?",
+      "hint": ""
+    },
+    "application.includes_risk_assessment": {
+      "group": "application",
+      "type": "boolean",
+      "prompt": "Does the application include a risk assessment?",
+      "hint": ""
+    },
+    "application.includes_risk_management_plan": {
+      "group": "application",
+      "type": "boolean",
+      "prompt": "Does the application include a risk management plan?",
+      "hint": ""
+    }
+  },
+  "not_decided_by_this_tool": [
+    {
+      "topic": "Whether a waste stream is hazardous or non-hazardous",
+      "reason": "Depends on laboratory evidence and the SANS 10234 standard, which this project references but does not reproduce. The tool abstains."
+    },
+    {
+      "topic": "Whether an exclusion will be granted",
+      "reason": "That is a decision for the Minister. The tool only shows which rule conditions are met by the answers given."
+    },
+    {
+      "topic": "Provisions outside the ten loaded records",
+      "reason": "Only ten sample records are loaded. Silence from the tool is not evidence that no other rule applies."
+    }
+  ]
+}

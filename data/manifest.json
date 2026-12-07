@@ -1,0 +1,18 @@
+{
+  "_notice": "Index of the records in this dataset. scripts/validate.py checks it against the files.",
+  "dataset_version": "0.2.0-draft",
+  "jurisdictions": {
+    "ZA": [
+      "ZA-GNR634-r4-1",
+      "ZA-GNR634-r4-2",
+      "ZA-GNR634-r4-3",
+      "ZA-GNR634-r4-4",
+      "ZA-GNR634-r4-5",
+      "ZA-GNR635-s3-1",
+      "ZA-GNR715-r4",
+      "ZA-GNR715-r5",
+      "ZA-GNR715-r6-1",
+      "ZA-GNR715-r7"
+    ]
+  }
+}

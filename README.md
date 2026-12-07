@@ -1,55 +1,95 @@
-> **Draft: records transcribed, not yet legally reviewed**
-
 # Open Waste Rules (working title)
 
-**Status: very early draft. Not legal advice. Not endorsed by any government body.**
+> **Early prototype. Concept stage. Records transcribed, not yet legally reviewed. Not legal advice. Not endorsed by any government body.**
 
-Open Waste Rules is an open, machine-readable record of waste regulation, plus (planned) an open-source assistant that walks a small operator through waste classification and by-product / exclusion steps. Every step cites the exact legal text, and every result can be audited.
+**Live demo (early prototype, synthetic scenarios): <https://open-waste-rules.pages.dev/>**
 
-It starts with South Africa and is built so that other countries can fork the same schema.
+Open Waste Rules is an open, machine-readable record of waste regulation, plus a small **deterministic rules engine** that shows which rules apply to the facts a person gives, cites the exact legal text, and **abstains** ("not decided") when the answer is not in the rules. It starts with South Africa and is built so that other countries can fork the same schema.
 
-## Why
-Small recyclers, scrap dealers and the people who work with them must classify their waste, keep streams separate, re-classify after treatment, and sometimes apply for an exclusion from the definition of waste. The rules are spread across several notices and are hard to follow without a consultant. This project makes the rules open, checkable and usable offline, so that small operators and regulators work from the same text.
+## The problem
+Small recyclers and scrap dealers must classify the waste they generate, keep streams separate, re-classify after treatment, and sometimes apply to have a waste stream excluded from the definition of waste. In South Africa those duties are spread across several Government Notices, and reading them correctly usually needs a consultant. A chatbot that paraphrases the law cannot be audited, and nobody (including regulators) can easily check how an answer was reached. The operators with the least capacity carry the most compliance risk.
 
-## What is in this repository (starter)
+## The approach
+1. **Law as data, with the original text kept.** Each rule is a JSON record with the verbatim Gazette text, a SHA-256 hash of that text, a source URL, a review status and machine-readable applicability conditions. Plain-language readings are clearly labelled non-authoritative.
+2. **A deterministic engine decides.** Matching is a plain rules engine over named yes/no facts (`engine/engine.mjs`, roughly 150 lines, no dependencies). No language model is in the decision path. Any AI is optional, and only for helping people find and explain records.
+3. **Honest abstention.** An unanswered question stays *unknown* (never silently treated as "no"). Three-valued logic means a rule whose conditions cannot be settled reports `cannot_decide` and names exactly which answers are missing.
+4. **Auditable.** Every run can export a decision trace: the answers, rule IDs, verbatim citations with hashes, and a fingerprint of the dataset used. Same inputs give the same trace.
+
+## What exists now, and what does not
+| Exists now (early prototype) | Not yet |
+|---|---|
+| Rule-record schema v0.1 and a fact vocabulary (`schema/`) | Legal review of any record by an environmental-law expert |
+| 10 sample records from GN R634 and R635 of 2013 and GN R715 of 2018 | A person checking the pinpoints against the Gazette |
+| Verbatim texts machine-compared (2026-12-07) with the official gov.za Gazette PDFs; PDF hashes recorded in `docs/SOURCES.md` | Testing with real small operators |
+| Deterministic engine with abstention and trace export, with tests | Coverage beyond 10 records (silence from the tool is **not** evidence that no other rule applies) |
+| Validator (`scripts/validate.py`) | Hazardous / non-hazardous classification (needs lab evidence and SANS 10234, which is copyrighted and not reproduced here) |
+| [Browser demo](https://open-waste-rules.pages.dev/demo.html) using four **synthetic** scenarios; no tracking, no server | Offline installable app; a second country |
+
+Everything in the demo and in `examples/` is synthetic. No real operator, waste stream, lab result or regulator decision is described anywhere in this repository.
+
+## Quick start
+You need Python 3 and Node 20+ (no packages to install).
+```sh
+python3 scripts/validate.py          # check records: schema subset, hashes, related IDs, fact vocabulary
+node --test tests/*.test.mjs         # engine tests, including the four synthetic scenarios
+sh scripts/check.sh                  # both of the above
+python3 -m http.server 8000          # then open http://localhost:8000/  (the demo reads the JSON files)
+```
+
+Use the engine from your own code:
+```js
+import { loadDataset } from "./engine/node.mjs";
+import { evaluate } from "./engine/engine.mjs";
+const { records } = loadDataset();
+const { results, summary } = evaluate(records, { "actor.generates_waste": true });
+// results[i].status is "conditions_met" | "conditions_not_met" | "cannot_decide"
+```
+
+## Repository layout
 | Path | What it is |
 |---|---|
-| `schema/rule.schema.json` | The draft rule-record schema (v0.1). The core is jurisdiction-neutral. |
-| `data/za/*.json` | 10 sample South African rule records from GN R634/2013 (classification duties), GN R635/2013 (landfill assessment method) and GN R715/2018 (general exclusion process). |
-| `examples/decision-trace.example.json` | A **synthetic** example of the auditable output the assistant will produce. |
-| `scripts/validate.py` | Offline validator (Python standard library only). Run `python3 scripts/validate.py`. |
-| `docs/INDEPENDENCE.md` | Conflict-of-interest and independence rules. |
-| `site/` | Plain HTML/JS static demo (no build step). |
-| `LICENSE` | Apache-2.0 licence for code. |
-| `LICENSE-DATA` | CC BY 4.0 licence for data, schema and documentation. |
+| `schema/rule.schema.json` | Rule-record schema (v0.1 draft). The core is jurisdiction-neutral. |
+| `schema/facts.json` | The vocabulary of facts the rules test, with plain-language questions, and what the tool refuses to decide. |
+| `data/manifest.json`, `data/za/*.json` | The dataset index and the 10 South African records. |
+| `engine/` | The deterministic engine (`engine.mjs`, browser and Node) and a Node loader. |
+| `tests/` | Engine and dataset tests (`node --test`). |
+| `examples/` | Synthetic scenarios and a decision trace generated by the engine from one of them. |
+| `scripts/` | `validate.py`, `check.sh`, `make-example-trace.mjs`. |
+| `index.html`, `demo.html`, `records.html`, `assets/` | The static demo site (plain HTML and ES modules; no build step; no third-party requests). |
+| `docs/` | `ENGINE.md` (how decisions are made), `SOURCES.md` (where the texts come from), `INDEPENDENCE.md` (conflict-of-interest rules). |
+| `ROADMAP.md` | Proposed plan for a 12-month fellowship year. |
+| `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | How to help, and how we treat each other. |
 
-## Design principles
-- **Law as data, with the original text kept.** Each record keeps the verbatim legal text and a SHA-256 hash of it. The plain-language reading is clearly labelled non-authoritative.
-- **Deterministic first.** Rule matching is a plain rules engine over named facts. Any language model is optional, only helps people find and explain records, and never makes the decision.
-- **Honest abstention.** If the rules don't settle a question, or the answer needs lab evidence, the tool says so and does not guess.
-- **Auditable.** Every session can export a decision trace: answers, rule IDs, verbatim citations and dataset version.
-- **Works offline and on weak connections.** The planned app is a static, installable web app with the rule data bundled. [CONFIRM size and device targets after testing.]
-- **Forkable.** Other countries add `data/<ISO code>/` records and a fact vocabulary and reuse the same engine.
+## What a record looks like (abridged)
+```json
+{
+  "id": "ZA-GNR634-r4-2",
+  "pinpoint": "reg 4(2)",
+  "kind": "obligation",
+  "verbatim_text": "Subject to subregulation (1), all waste generators must ensure ... within one hundred and eighty (180) days of generation.",
+  "text_sha256": "ae175a69...",
+  "plain_language_is_authoritative": false,
+  "applies_when": { "all": [
+    { "fact": "actor.generates_waste", "op": "==", "value": true },
+    { "fact": "waste.listed_in_annexure_1", "op": "==", "value": false } ] },
+  "outcome": { "type": "obligation", "action": "classify_waste", "deadline": { "amount": 180, "unit": "days", "from": "generation of the waste" } },
+  "source": { "url": "https://www.gov.za/...gon634.pdf", "retrieved_on": "2026-12-07" },
+  "verification": { "status": "transcribed-unreviewed", "checked_by": null, "checked_on": null }
+}
+```
 
 ## Verification status
-All 10 records are `transcribed-unreviewed`. They were transcribed from Gazette copies and have not yet been re-checked against the official source or reviewed by an environmental-law expert. Don't rely on them. Source URLs, retrieval dates and exact pinpoints still need verifying.
+All 10 records are `transcribed-unreviewed`. On 2026-12-07 each verbatim text was compared by machine (whitespace-insensitive) with the text layer of the official Gazette PDF and found in it; this is recorded in each record's `source.retrieval_note`. **That is not legal review.** Pinpoints have not been checked by a person, and the plain-language readings and applicability conditions are interpretations that need expert review. Don't rely on this dataset for compliance decisions.
+
+## Roadmap and contributing
+See [ROADMAP.md](ROADMAP.md) (a proposal, not a commitment) and [CONTRIBUTING.md](CONTRIBUTING.md). In short: every new record needs the verbatim text, a pinpoint, an official source URL and a second reviewer; corrections are very welcome, especially from people who work with these rules every day.
 
 ## Licensing
-- Code (`scripts/` and other software): [Apache License 2.0](LICENSE). Copyright 2026 Francois Pieter Retief van Wyk.
+- Code (`engine/`, `scripts/`, `tests/`, `assets/`, the HTML pages): [Apache License 2.0](LICENSE). Copyright 2026 Francois Pieter Retief van Wyk.
 - Data, schema and documentation (`data/`, `schema/`, `docs/`, `examples/`): [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DATA), except official legislative texts (quoted for reference; copyright status should be confirmed by a lawyer) and any third-party standards.
 - **SANS 10234 and other SABS standards are copyrighted. This project only references them and must never reproduce them.**
 
-## Demo
-A plain HTML/JavaScript demo with no build step is in `site/`. It renders this README, lets you browse the 10 rule records and shows the example decision trace. The draft banner stays visible on every view. Serve from the repository root:
-
-```
-python3 -m http.server 8000
-```
-
-Then open http://127.0.0.1:8000/site/
-
-## Contributing
-Open an issue or pull request. Every new record needs the verbatim text, a pinpoint, a source URL and a second reviewer. Corrections to existing records are welcome. See `docs/INDEPENDENCE.md` for how conflicts of interest are handled.
-
 ## Who is behind it
-Started by Francois Pieter Retief van Wyk, Business Development at Circular Edge, who also runs Harvest Wings (agricultural drone spraying). See the disclosure in `docs/INDEPENDENCE.md`.
+Started by Francois Pieter Retief van Wyk (Stellenbosch, South Africa), who works in business development at Circular Edge, a circular-economy consultancy, and also runs Harvest Wings, an agricultural drone-spraying business. See [docs/INDEPENDENCE.md](docs/INDEPENDENCE.md) for how that interest is kept out of the rules.
+
+**Transparency on AI:** this repository and its demo site were built with AI coding assistance. The engine contains no AI, and every rule can be checked against the official text.

@@ -41,8 +41,8 @@
   ],
   "source": {
     "url": "https://www.gov.za/sites/default/files/gcis_document/201409/36784rg10008gon634.pdf",
-    "retrieved_on": null,
-    "retrieval_note": "Text transcribed from the official Gazette. Re-check the verbatim text against the source URL and record the retrieval date before release."
+    "retrieved_on": "2026-12-07",
+    "retrieval_note": "On 2026-12-07 the verbatim text was machine-compared (whitespace-insensitive) with the text layer of the official Gazette PDF at this URL (PDF SHA-256 60c94ad6c6097eea31aecaabd98181fc63bc91a96beca31e2a8eaf7b8ea91907) and found in it. The pinpoint has not been checked by a person, and no legal expert has reviewed this record."
   },
   "verification": {
     "status": "transcribed-unreviewed",

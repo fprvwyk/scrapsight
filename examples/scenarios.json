@@ -1,0 +1,97 @@
+{
+  "_notice": "SYNTHETIC SCENARIOS. Invented to exercise the engine. They describe no real operator, waste stream, laboratory result or regulator decision, and are not advice.",
+  "scenarios": [
+    {
+      "id": "treated-scrap-sorter",
+      "title": "A small sorter that treats part of its waste",
+      "blurb": "Generates waste, not listed in Annexure 1, treated, not going to landfill, no exclusion sought.",
+      "facts": {
+        "actor.generates_waste": true,
+        "waste.listed_in_annexure_1": false,
+        "waste.previously_classified": false,
+        "waste.has_been_treated": true,
+        "waste.intended_for_landfill_disposal": false,
+        "actor.is_group_of_generators_of_same_waste": false,
+        "actor.seeks_exclusion": false
+      },
+      "expect": {
+        "ZA-GNR634-r4-1": "conditions_not_met",
+        "ZA-GNR634-r4-2": "conditions_met",
+        "ZA-GNR634-r4-3": "conditions_met",
+        "ZA-GNR634-r4-4": "conditions_not_met",
+        "ZA-GNR634-r4-5": "conditions_met",
+        "ZA-GNR635-s3-1": "conditions_not_met",
+        "ZA-GNR715-r4": "conditions_met",
+        "ZA-GNR715-r5": "conditions_not_met",
+        "ZA-GNR715-r6-1": "cannot_decide",
+        "ZA-GNR715-r7": "cannot_decide"
+      }
+    },
+    {
+      "id": "listing-unknown",
+      "title": "Operator who has not yet checked Annexure 1",
+      "blurb": "Generates waste but does not know whether the waste is listed. The tool must abstain, not guess.",
+      "facts": {
+        "actor.generates_waste": true
+      },
+      "expect": {
+        "ZA-GNR634-r4-1": "cannot_decide",
+        "ZA-GNR634-r4-2": "cannot_decide",
+        "ZA-GNR634-r4-3": "conditions_met",
+        "ZA-GNR634-r4-4": "cannot_decide",
+        "ZA-GNR634-r4-5": "cannot_decide",
+        "ZA-GNR635-s3-1": "cannot_decide",
+        "ZA-GNR715-r4": "conditions_met",
+        "ZA-GNR715-r5": "cannot_decide",
+        "ZA-GNR715-r6-1": "cannot_decide",
+        "ZA-GNR715-r7": "cannot_decide"
+      }
+    },
+    {
+      "id": "annexure-listed-waste",
+      "title": "Waste that is listed in Annexure 1",
+      "blurb": "The classification exception applies and the general classification duty does not.",
+      "facts": {
+        "actor.generates_waste": true,
+        "waste.listed_in_annexure_1": true
+      },
+      "expect": {
+        "ZA-GNR634-r4-1": "conditions_met",
+        "ZA-GNR634-r4-2": "conditions_not_met",
+        "ZA-GNR634-r4-3": "conditions_met",
+        "ZA-GNR634-r4-4": "cannot_decide",
+        "ZA-GNR634-r4-5": "cannot_decide",
+        "ZA-GNR635-s3-1": "cannot_decide",
+        "ZA-GNR715-r4": "conditions_met",
+        "ZA-GNR715-r5": "cannot_decide",
+        "ZA-GNR715-r6-1": "cannot_decide",
+        "ZA-GNR715-r7": "cannot_decide"
+      }
+    },
+    {
+      "id": "exclusion-application",
+      "title": "A complete exclusion application",
+      "blurb": "The applicant seeks an exclusion; the application is received and includes beneficial use, a risk assessment and a risk management plan.",
+      "facts": {
+        "actor.generates_waste": true,
+        "actor.seeks_exclusion": true,
+        "application.received": true,
+        "application.shows_beneficial_use": true,
+        "application.includes_risk_assessment": true,
+        "application.includes_risk_management_plan": true
+      },
+      "expect": {
+        "ZA-GNR634-r4-1": "cannot_decide",
+        "ZA-GNR634-r4-2": "cannot_decide",
+        "ZA-GNR634-r4-3": "conditions_met",
+        "ZA-GNR634-r4-4": "cannot_decide",
+        "ZA-GNR634-r4-5": "cannot_decide",
+        "ZA-GNR635-s3-1": "cannot_decide",
+        "ZA-GNR715-r4": "conditions_met",
+        "ZA-GNR715-r5": "conditions_met",
+        "ZA-GNR715-r6-1": "conditions_met",
+        "ZA-GNR715-r7": "conditions_met"
+      }
+    }
+  ]
+}

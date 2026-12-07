@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Interactive early-prototype demo of the Open Waste Rules deterministic engine on synthetic scenarios.">
+<title>Demo: Open Waste Rules (early prototype, synthetic scenarios)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="draft-banner" role="note">Early prototype &middot; Concept stage &middot; Records transcribed, not yet legally reviewed <span>&middot; Examples are synthetic &middot; Not legal advice</span></div>
+<nav class="site-nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="./">Open Waste Rules</a>
+  <a class="nav" href="./">Overview</a>
+  <a class="nav" href="demo.html" aria-current="page">Try the demo</a>
+  <a class="nav" href="records.html">Rule records</a>
+  <a class="nav" href="https://github.com/fprvwyk/open-waste-rules" rel="noopener">GitHub</a>
+</div></nav>
+<main id="main" class="wrap">
+
+<section class="hero tight" >
+  <h1>Try the rules engine</h1>
+  <p class="lede">Pick a <strong>synthetic</strong> scenario or answer the questions yourself. The engine checks each of the 10 sample rules against only what you answered. Anything it cannot settle, it says so.</p>
+  <p class="note"><strong>Early prototype.</strong> Records are transcribed and not legally reviewed. Nothing here describes a real operator or is legal advice. Everything runs in your browser; your answers are not sent anywhere.</p>
+  <noscript><p class="load-error">This demo needs JavaScript. The rule data is also readable as plain JSON in <a href="https://github.com/fprvwyk/open-waste-rules/tree/main/data/za" rel="noopener">the repository</a>.</p></noscript>
+</section>
+<div class="demo">
+  <aside class="answers" aria-label="Scenarios and questions">
+    <p class="jump"><a href="#summary">Jump to results</a></p>
+    <h2 id="sc-h" class="h-sm">Synthetic scenarios</h2>
+    <div class="scen" id="scenarios" role="group" aria-labelledby="sc-h"></div>
+    <button type="button" class="btn secondary small" id="reset">Clear all answers</button>
+    <h2 class="h-sm gap">Or answer yourself</h2>
+    <form id="answers-form" aria-label="Questions"></form>
+  </aside>
+  <div class="results-col">
+    <div class="summary" id="summary" role="status" aria-live="polite">Loading&hellip;</div>
+    <div id="results"></div>
+    <section class="scope" aria-labelledby="scope-h">
+      <h2 id="scope-h">What this tool does not decide</h2>
+      <ul id="scope-list"></ul>
+    </section>
+    <section class="scope" aria-labelledby="trace-h">
+      <h2 id="trace-h">Decision trace</h2>
+      <p>Every result can be exported as an auditable JSON trace: answers, rule IDs, exact citations with hashes, and a dataset fingerprint. <span id="dataset-info"></span></p>
+      <p><button type="button" class="btn small" id="download">Download decision trace (JSON)</button></p>
+      <details><summary>Show the trace</summary><pre><code id="trace-json"></code></pre></details>
+    </section>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Code: <a href="https://github.com/fprvwyk/open-waste-rules/blob/main/LICENSE" rel="noopener">Apache-2.0</a>. Data, schema and documentation: <a href="https://github.com/fprvwyk/open-waste-rules/blob/main/LICENSE-DATA" rel="noopener">CC BY 4.0</a>. Copyright 2026 Francois Pieter Retief van Wyk.</p>
+<p>Not legal advice. Not endorsed by any government body. No cookies, no analytics, no third-party requests. Source: <a href="https://github.com/fprvwyk/open-waste-rules" rel="noopener">github.com/fprvwyk/open-waste-rules</a>.</p>
+</div></footer>
+<script type="module" src="assets/demo.js"></script>
+</body>
+</html>
