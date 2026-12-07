@@ -1,0 +1,371 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^MAT-[A-Z]+(?:-[A-Z]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "short_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "plastic",
+        "metal",
+        "fibre",
+        "glass",
+        "e-waste"
+      ]
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "cues": {
+      "type": "object",
+      "properties": {
+        "item_form": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "hard": {
+              "type": "boolean"
+            },
+            "neutral_values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "values",
+            "weight",
+            "hard"
+          ],
+          "additionalProperties": false
+        },
+        "resin_code": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "hard": {
+              "type": "boolean"
+            },
+            "neutral_values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "values",
+            "weight",
+            "hard"
+          ],
+          "additionalProperties": false
+        },
+        "look": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "hard": {
+              "type": "boolean"
+            },
+            "neutral_values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "values",
+            "weight",
+            "hard"
+          ],
+          "additionalProperties": false
+        },
+        "flex": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "hard": {
+              "type": "boolean"
+            },
+            "neutral_values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "values",
+            "weight",
+            "hard"
+          ],
+          "additionalProperties": false
+        },
+        "float_in_water": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "hard": {
+              "type": "boolean"
+            },
+            "neutral_values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "values",
+            "weight",
+            "hard"
+          ],
+          "additionalProperties": false
+        },
+        "magnet": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "hard": {
+              "type": "boolean"
+            },
+            "neutral_values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "values",
+            "weight",
+            "hard"
+          ],
+          "additionalProperties": false
+        },
+        "weight_for_size": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "hard": {
+              "type": "boolean"
+            },
+            "neutral_values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "values",
+            "weight",
+            "hard"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "handling_notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "common_confusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "material_id": {
+            "type": "string",
+            "pattern": "^MAT-[A-Z]+(?:-[A-Z]+)*$"
+          },
+          "cue_id": {
+            "enum": [
+              "item_form",
+              "resin_code",
+              "look",
+              "flex",
+              "float_in_water",
+              "magnet",
+              "weight_for_size"
+            ]
+          }
+        },
+        "required": [
+          "material_id",
+          "cue_id"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "subtypes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "review_status": {
+      "const": "draft-unreviewed"
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "short_name",
+    "category",
+    "aliases",
+    "cues",
+    "handling_notes",
+    "common_confusions",
+    "review_status",
+    "notes"
+  ],
+  "additionalProperties": false
+}

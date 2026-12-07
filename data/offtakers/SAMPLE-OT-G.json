@@ -1,0 +1,17 @@
+{
+  "id": "SAMPLE-OT-G",
+  "name": "Example Buyer G",
+  "is_sample": true,
+  "area": "Johannesburg",
+  "materials_accepted": [
+    "MAT-HDPE",
+    "MAT-PP",
+    "MAT-EWASTE"
+  ],
+  "prep_notes": [
+    "SAMPLE: sort electronics separately"
+  ],
+  "contact": "Sample entry: no real contact",
+  "price_info": "Not shown: this tool does not show prices",
+  "sample_notice": "SAMPLE / FICTIONAL. This entry represents no real buyer."
+}

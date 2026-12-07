@@ -1,0 +1,38 @@
+{
+  "id": "MAT-EWASTE",
+  "name": "E-waste",
+  "short_name": "E-waste",
+  "category": "e-waste",
+  "aliases": [
+    "Discarded electronics"
+  ],
+  "cues": {
+    "item_form": {
+      "values": [
+        "electronic_item"
+      ],
+      "weight": 4,
+      "hard": true
+    }
+  },
+  "handling_notes": [
+    "Keep batteries separate, dry and uncrushed. Keep built-in batteries in place if removal is unsafe.",
+    "Do not burn or crush devices.",
+    "Keep cables separate from circuit boards."
+  ],
+  "common_confusions": [
+    {
+      "material_id": "MAT-COPPER",
+      "cue_id": "item_form"
+    }
+  ],
+  "review_status": "draft-unreviewed",
+  "notes": "Sort complete devices separately from loose scrap.",
+  "subtypes": [
+    "small appliances",
+    "cables",
+    "circuit boards",
+    "batteries",
+    "phones & computers"
+  ]
+}

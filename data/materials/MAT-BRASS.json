@@ -1,0 +1,58 @@
+{
+  "id": "MAT-BRASS",
+  "name": "Brass",
+  "short_name": "Brass",
+  "category": "metal",
+  "aliases": [
+    "Brass fittings"
+  ],
+  "cues": {
+    "item_form": {
+      "values": [
+        "pipe_tap_fitting",
+        "other"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "look": {
+      "values": [
+        "yellow_gold_metal"
+      ],
+      "weight": 3,
+      "hard": false
+    },
+    "flex": {
+      "values": [
+        "hard_unbending"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "magnet": {
+      "values": [
+        "no_stick"
+      ],
+      "weight": 1,
+      "hard": true
+    },
+    "weight_for_size": {
+      "values": [
+        "heavy"
+      ],
+      "weight": 1,
+      "hard": false
+    }
+  },
+  "handling_notes": [
+    "Keep fittings separate from loose steel parts."
+  ],
+  "common_confusions": [
+    {
+      "material_id": "MAT-COPPER",
+      "cue_id": "look"
+    }
+  ],
+  "review_status": "draft-unreviewed",
+  "notes": "Plating and tarnish can hide the underlying colour."
+}

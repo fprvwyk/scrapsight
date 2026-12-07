@@ -1,0 +1,71 @@
+{
+  "id": "MAT-PP",
+  "name": "PP",
+  "short_name": "PP",
+  "category": "plastic",
+  "aliases": [
+    "Polypropylene"
+  ],
+  "cues": {
+    "item_form": {
+      "values": [
+        "rigid_container_crate",
+        "bottle_jar",
+        "other"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "resin_code": {
+      "values": [
+        "5"
+      ],
+      "weight": 3,
+      "hard": true,
+      "neutral_values": [
+        "none_or_unreadable"
+      ]
+    },
+    "look": {
+      "values": [
+        "white_milky_natural",
+        "coloured_opaque"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "flex": {
+      "values": [
+        "stiff_springy",
+        "squeezable"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "float_in_water": {
+      "values": [
+        "floats"
+      ],
+      "weight": 2,
+      "hard": true
+    },
+    "magnet": {
+      "values": [
+        "no_stick"
+      ],
+      "weight": 1,
+      "hard": true
+    }
+  },
+  "handling_notes": [
+    "Empty containers and separate loose pieces of other materials."
+  ],
+  "common_confusions": [
+    {
+      "material_id": "MAT-HDPE",
+      "cue_id": "resin_code"
+    }
+  ],
+  "review_status": "draft-unreviewed",
+  "notes": "Unmarked pieces can be hard to separate from HDPE."
+}

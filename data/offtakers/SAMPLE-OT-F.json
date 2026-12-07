@@ -1,0 +1,17 @@
+{
+  "id": "SAMPLE-OT-F",
+  "name": "Example Buyer F",
+  "is_sample": true,
+  "area": "Cape Town",
+  "materials_accepted": [
+    "MAT-PET",
+    "MAT-GLASS",
+    "MAT-EWASTE"
+  ],
+  "prep_notes": [
+    "SAMPLE: keep batteries separate"
+  ],
+  "contact": "Sample entry: no real contact",
+  "price_info": "Not shown: this tool does not show prices",
+  "sample_notice": "SAMPLE / FICTIONAL. This entry represents no real buyer."
+}

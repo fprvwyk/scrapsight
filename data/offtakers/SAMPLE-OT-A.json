@@ -1,0 +1,17 @@
+{
+  "id": "SAMPLE-OT-A",
+  "name": "Example Buyer A",
+  "is_sample": true,
+  "area": "Cape Town",
+  "materials_accepted": [
+    "MAT-PET",
+    "MAT-HDPE",
+    "MAT-AL-CAN"
+  ],
+  "prep_notes": [
+    "SAMPLE: empty, dry containers"
+  ],
+  "contact": "Sample entry: no real contact",
+  "price_info": "Not shown: this tool does not show prices",
+  "sample_notice": "SAMPLE / FICTIONAL. This entry represents no real buyer."
+}

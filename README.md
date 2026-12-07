@@ -1,97 +1,69 @@
-<p align="center">
-  <img src="assets/logo.svg" alt="Open Waste Rules" width="360">
-</p>
+<div align="center">
+  <img src="assets/logo.svg" width="350" alt="Open Material ID">
+</div>
 
-> **Early prototype. Concept stage. Records transcribed, not yet legally reviewed. Not legal advice. Not endorsed by any government body.**
+# Open Material ID
 
-**Live demo (early prototype, synthetic scenarios): <https://open-waste-rules.pages.dev/>**
+**Identify the material. Find a buyer. Know when you're not sure.**
 
-Open Waste Rules is an open, machine-readable record of waste regulation, plus a small **deterministic rules engine** that shows which rules apply to the facts a person gives, cites the exact legal text, and **abstains** ("not decided") when the answer is not in the rules. It starts with South Africa and is built so that other countries can fork the same schema.
+A concept with an early prototype for small recyclers and waste pickers in South Africa. The repository name and site address stay in place for stable links. [Open the live identifier](https://open-waste-rules.pages.dev/app.html)
 
-## The problem
-Small recyclers and scrap dealers must classify the waste they generate, keep streams separate, re-classify after treatment, and sometimes apply to have a waste stream excluded from the definition of waste. In South Africa those duties are spread across several Government Notices, and reading them correctly usually needs a consultant. A chatbot that paraphrases the law cannot be audited, and nobody (including regulators) can easily check how an answer was reached. The operators with the least capacity carry the most compliance risk.
+> Early prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.
 
-## The approach
-1. **Law as data, with the original text kept.** Each rule is a JSON record with the verbatim Gazette text, a SHA-256 hash of that text, a source URL, a review status and machine-readable applicability conditions. Plain-language readings are clearly labelled non-authoritative.
-2. **A deterministic engine decides.** Matching is a plain rules engine over named yes/no facts (`engine/engine.mjs`, roughly 150 lines, no dependencies). No language model is in the decision path. Any AI is optional, and only for helping people find and explain records.
-3. **Honest abstention.** An unanswered question stays *unknown* (never silently treated as "no"). Three-valued logic means a rule whose conditions cannot be settled reports `cannot_decide` and names exactly which answers are missing.
-4. **Auditable.** Every run can export a decision trace: the answers, rule IDs, verbatim citations with hashes, and a fingerprint of the dataset used. Same inputs give the same trace.
-
-## What exists now, and what does not
-| Exists now (early prototype) | Not yet |
-|---|---|
-| Rule-record schema v0.1 and a fact vocabulary (`schema/`) | Legal review of any record by an environmental-law expert |
-| 10 sample records from GN R634 and R635 of 2013 and GN R715 of 2018 | A person checking the pinpoints against the Gazette |
-| Verbatim texts machine-compared (2026-12-07) with the official gov.za Gazette PDFs; PDF hashes recorded in `docs/SOURCES.md` | Testing with real small operators |
-| Deterministic engine with abstention and trace export, with tests | Coverage beyond 10 records (silence from the tool is **not** evidence that no other rule applies) |
-| Validator (`scripts/validate.py`) | Hazardous / non-hazardous classification (needs lab evidence and SANS 10234, which is copyrighted and not reproduced here) |
-| [Browser demo](https://open-waste-rules.pages.dev/demo.html) using four **synthetic** scenarios; no tracking, no server | Offline installable app; a second country |
-
-Everything in the demo and in `examples/` is synthetic. No real operator, waste stream, lab result or regulator decision is described anywhere in this repository.
+| What exists | Still ahead |
+| --- | --- |
+| Question-based identification for 11 common scrap materials with explanations and manual confirmation | Field testing with small recyclers and waste pickers |
+| Eight SAMPLE/FICTIONAL buyers across five cities | A verified, opt-in directory of real buyers |
+| Synthetic examples and a device-only reference photo | Consent-based open labelled photos and an on-device image experiment |
+| An offline-capable app shell and exportable identification records | Offline hardening on low-end phones |
 
 ## Quick start
-You need Python 3 and Node 20+ (no packages to install).
+
+Run from the repository root. The site uses plain HTML and ES modules without a build step or npm dependencies.
+
 ```sh
-python3 scripts/validate.py          # check records: schema subset, hashes, related IDs, fact vocabulary
-node --test tests/*.test.mjs         # engine tests, including the four synthetic scenarios
-sh scripts/check.sh                  # both of the above
-python3 -m http.server 8000          # then open http://localhost:8000/  (the demo reads the JSON files)
+python3 -m http.server 8000
 ```
 
-Use the engine from your own code:
-```js
-import { loadDataset } from "./engine/node.mjs";
-import { evaluate } from "./engine/engine.mjs";
-const { records } = loadDataset();
-const { results, summary } = evaluate(records, { "actor.generates_waste": true });
-// results[i].status is "conditions_met" | "conditions_not_met" | "cannot_decide"
+Open `http://localhost:8000/app.html`. Use the checks or load a synthetic example, then confirm a material to see sample buyers. “Works offline after first load” appears after the service worker verifies its cache. Use your browser’s “Add to Home Screen” or “Install” option if available.
+
+```sh
+sh scripts/check.sh
+node scripts/make-example-trace.mjs
 ```
 
-## Repository layout
-| Path | What it is |
-|---|---|
-| `schema/rule.schema.json` | Rule-record schema (v0.1 draft). The core is jurisdiction-neutral. |
-| `schema/facts.json` | The vocabulary of facts the rules test, with plain-language questions, and what the tool refuses to decide. |
-| `data/manifest.json`, `data/za/*.json` | The dataset index and the 10 South African records. |
-| `engine/` | The deterministic engine (`engine.mjs`, browser and Node) and a Node loader. |
-| `tests/` | Engine and dataset tests (`node --test`). |
-| `examples/` | Synthetic scenarios and a decision trace generated by the engine from one of them. |
-| `scripts/` | `validate.py`, `check.sh`, `make-example-trace.mjs`. |
-| `index.html`, `demo.html`, `records.html`, `assets/` | The static demo site (plain HTML and ES modules; no build step; no third-party requests). |
-| `docs/` | `ENGINE.md` (how decisions are made), `SOURCES.md` (where the texts come from), `INDEPENDENCE.md` (conflict-of-interest rules). |
-| `ROADMAP.md` | Proposed plan for a 12-month fellowship year. |
-| `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | How to help, and how we treat each other. |
+The script prints a synthetic identification record with no human confirmation. The checks need Python 3 and Node 20 or newer.
 
-## What a record looks like (abridged)
-```json
-{
-  "id": "ZA-GNR634-r4-2",
-  "pinpoint": "reg 4(2)",
-  "kind": "obligation",
-  "verbatim_text": "Subject to subregulation (1), all waste generators must ensure ... within one hundred and eighty (180) days of generation.",
-  "text_sha256": "ae175a69...",
-  "plain_language_is_authoritative": false,
-  "applies_when": { "all": [
-    { "fact": "actor.generates_waste", "op": "==", "value": true },
-    { "fact": "waste.listed_in_annexure_1", "op": "==", "value": false } ] },
-  "outcome": { "type": "obligation", "action": "classify_waste", "deadline": { "amount": 180, "unit": "days", "from": "generation of the waste" } },
-  "source": { "url": "https://www.gov.za/...gon634.pdf", "retrieved_on": "2026-12-07" },
-  "verification": { "status": "transcribed-unreviewed", "checked_by": null, "checked_on": null }
-}
-```
+## Layout and data model
 
-## Verification status
-All 10 records are `transcribed-unreviewed`. On 2026-12-07 each verbatim text was compared by machine (whitespace-insensitive) with the text layer of the official Gazette PDF and found in it; this is recorded in each record's `source.retrieval_note`. **That is not legal review.** Pinpoints have not been checked by a person, and the plain-language readings and applicability conditions are interpretations that need expert review. Don't rely on this dataset for compliance decisions.
+| Path | Contents |
+| --- | --- |
+| `app.html`, `data.html`, `index.html` | Identifier, data browser and project overview |
+| `schema/` | Ordered cue vocabulary and material and buyer schemas |
+| `data/` | Versioned manifest, individual materials and fictional buyers |
+| `engine/` | Pure scoring, sample matching, record export and a Node loader |
+| `examples/` | Synthetic scenarios and expected outcomes |
+| `sw.js`, `manifest.webmanifest` | Offline cache and install metadata |
+| `scripts/`, `tests/` | Dataset validation and automated checks |
 
-## Roadmap and contributing
-See [ROADMAP.md](ROADMAP.md) (a proposal, not a commitment) and [CONTRIBUTING.md](CONTRIBUTING.md). In short: every new record needs the verbatim text, a pinpoint, an official source URL and a second reviewer; corrections are very welcome, especially from people who work with these rules every day.
+Each material profile records expected cue values, weights, handling notes, common confusions and a draft review status. The directory connects fictional buyers to material IDs and cities. An identification record includes the answers, result, any explicit confirmation and the matched sample buyer IDs. [Data formats](docs/DATA.md)
 
-## Licensing
-- Code (`engine/`, `scripts/`, `tests/`, `assets/`, the HTML pages): [Apache License 2.0](LICENSE). Copyright 2026 Francois Pieter Retief van Wyk.
-- Data, schema and documentation (`data/`, `schema/`, `docs/`, `examples/`): [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DATA), except official legislative texts (quoted for reference; copyright status should be confirmed by a lawyer) and any third-party standards.
-- **SANS 10234 and other SABS standards are copyrighted. This project only references them and must never reproduce them.**
+## How identification works
 
-## Who is behind it
-Started by [Francois Pieter Retief van Wyk](https://www.linkedin.com/in/francoisvwyk) (Stellenbosch, South Africa), who is Business Development Manager at Circular Edge (since January 2025), a circular-economy consultancy, and also runs Harvest Wings, an agricultural drone-spraying business. See [docs/INDEPENDENCE.md](docs/INDEPENDENCE.md) for how that interest is kept out of the rules.
+Matching checks add their weights, soft conflicts subtract them, and a hard conflict rules a material out. Remaining candidates sort by score, then ID. The confidence heuristic is transparent, uncalibrated and not a probability. High needs three answered cues, a score of six, a lead of three and no soft conflicts. Medium needs two answers, a score of four and a lead of two. Low needs two answers, a score of three and a lead of one. The single electronic-item cue can also suggest e-waste at low confidence. Other weak or tied results present “Not sure” and, when available, the unanswered question that best separates the leading candidates. [Method and limits](docs/METHOD.md)
 
-**Transparency on AI:** this repository and its demo site were built with AI coding assistance. The engine contains no AI, and every rule can be checked against the official text.
+## Privacy and neutral matching
+
+Photos are optional visual references in the current page. The photo stays on the device and the identifier uses only your answers. The app has no accounts, analytics, cookies or server-side processing. You choose whether to download, copy or print a photo-free record. [Privacy](docs/PRIVACY.md)
+
+The app shows fictional buyers only after you confirm a material. Accepting buyers in the selected city come first, then names A–Z within each group. Buyers in other cities appear under their own heading. Any area sorts all names A–Z. There is no paid placement, commission ranking or pricing. [Independence](docs/INDEPENDENCE.md)
+
+## Licences
+
+Apache-2.0 covers the code. CC BY 4.0 covers the data records, schemas and documentation. [Apache-2.0](LICENSE) · [CC BY 4.0](LICENSE-DATA)
+
+## Author
+
+Francois Pieter Retief van Wyk is Business Development Manager at Circular Edge (since January 2025) and also runs Harvest Wings (agricultural drone spraying). [LinkedIn](https://www.linkedin.com/in/francoisvwyk). How neutrality is protected: [docs/INDEPENDENCE.md](docs/INDEPENDENCE.md).
+
+Built with AI coding assistance. The identifier itself is plain deterministic code and uses no AI model. [Fellowship proposal](ROADMAP.md) · [Contributing](CONTRIBUTING.md)

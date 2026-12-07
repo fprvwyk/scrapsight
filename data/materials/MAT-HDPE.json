@@ -1,0 +1,70 @@
+{
+  "id": "MAT-HDPE",
+  "name": "HDPE",
+  "short_name": "HDPE",
+  "category": "plastic",
+  "aliases": [
+    "HDPE bottles"
+  ],
+  "cues": {
+    "item_form": {
+      "values": [
+        "bottle_jar",
+        "rigid_container_crate"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "resin_code": {
+      "values": [
+        "2"
+      ],
+      "weight": 3,
+      "hard": true,
+      "neutral_values": [
+        "none_or_unreadable"
+      ]
+    },
+    "look": {
+      "values": [
+        "white_milky_natural",
+        "coloured_opaque"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "flex": {
+      "values": [
+        "squeezable",
+        "stiff_springy"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "float_in_water": {
+      "values": [
+        "floats"
+      ],
+      "weight": 2,
+      "hard": true
+    },
+    "magnet": {
+      "values": [
+        "no_stick"
+      ],
+      "weight": 1,
+      "hard": true
+    }
+  },
+  "handling_notes": [
+    "Empty containers and sort by colour if your buyer asks."
+  ],
+  "common_confusions": [
+    {
+      "material_id": "MAT-PP",
+      "cue_id": "resin_code"
+    }
+  ],
+  "review_status": "draft-unreviewed",
+  "notes": "Unmarked pieces can be hard to separate from PP."
+}

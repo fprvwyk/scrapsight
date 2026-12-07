@@ -1,18 +1,27 @@
 {
-  "_notice": "Index of the records in this dataset. scripts/validate.py checks it against the files.",
-  "dataset_version": "0.2.0-draft",
-  "jurisdictions": {
-    "ZA": [
-      "ZA-GNR634-r4-1",
-      "ZA-GNR634-r4-2",
-      "ZA-GNR634-r4-3",
-      "ZA-GNR634-r4-4",
-      "ZA-GNR634-r4-5",
-      "ZA-GNR635-s3-1",
-      "ZA-GNR715-r4",
-      "ZA-GNR715-r5",
-      "ZA-GNR715-r6-1",
-      "ZA-GNR715-r7"
-    ]
-  }
+  "dataset_version": "0.3.0-draft",
+  "materials": [
+    "MAT-PET",
+    "MAT-HDPE",
+    "MAT-LDPE",
+    "MAT-PP",
+    "MAT-AL-CAN",
+    "MAT-STEEL",
+    "MAT-COPPER",
+    "MAT-BRASS",
+    "MAT-CARDBOARD",
+    "MAT-GLASS",
+    "MAT-EWASTE"
+  ],
+  "offtakers": [
+    "SAMPLE-OT-A",
+    "SAMPLE-OT-B",
+    "SAMPLE-OT-C",
+    "SAMPLE-OT-D",
+    "SAMPLE-OT-E",
+    "SAMPLE-OT-F",
+    "SAMPLE-OT-G",
+    "SAMPLE-OT-H"
+  ],
+  "sample_data_notice": "SAMPLE / FICTIONAL directory. All example inputs are synthetic."
 }

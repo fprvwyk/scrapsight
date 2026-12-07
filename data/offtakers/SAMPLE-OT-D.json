@@ -1,0 +1,16 @@
+{
+  "id": "SAMPLE-OT-D",
+  "name": "Example Buyer D",
+  "is_sample": true,
+  "area": "Gqeberha",
+  "materials_accepted": [
+    "MAT-CARDBOARD",
+    "MAT-GLASS"
+  ],
+  "prep_notes": [
+    "SAMPLE: keep cardboard dry"
+  ],
+  "contact": "Sample entry: no real contact",
+  "price_info": "Not shown: this tool does not show prices",
+  "sample_notice": "SAMPLE / FICTIONAL. This entry represents no real buyer."
+}

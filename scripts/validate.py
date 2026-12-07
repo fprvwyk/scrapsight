@@ -1,62 +1,123 @@
 #!/usr/bin/env python3
-"""Validate rule records with the Python standard library only (no installs, works offline).
-Checks: required fields and types from the schema (subset), enums, the text hash, that
-related IDs exist, that the filename matches the id, that no plain-language text is
-marked authoritative, that every fact used is in schema/facts.json, and that data/manifest.json
-lists exactly the record files. Usage: python3 scripts/validate.py
-"""
-import json, hashlib, glob, os, re, sys
-root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-schema = json.load(open(os.path.join(root, "schema", "rule.schema.json")))
-KINDS = set(schema["properties"]["kind"]["enum"])
-STATUS = set(schema["properties"]["verification"]["properties"]["status"]["enum"])
-OPS = {"==", "!=", ">", "<", ">=", "<=", "in"}
+"""Check the draft dataset using the standard library."""
+import json
+import re
+import sys
+from pathlib import Path
 
-def check_pred(p, where, errs):
-    if not isinstance(p, dict) or len(p) != 1 or next(iter(p)) not in ("all", "any"):
-        errs.append(f"{where}: predicate must have exactly one key, 'all' or 'any'"); return
-    for t in next(iter(p.values())):
-        if "fact" in t:
-            if set(t) != {"fact", "op", "value"} or t["op"] not in OPS:
-                errs.append(f"{where}: bad test {t}")
+ROOT = Path(__file__).resolve().parents[1]
+TYPES = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool}
+PRIVATE_PATTERNS = (
+    r"[\w.+-]+@[\w.-]+\.[a-z]{2,}",
+    r"(?<!\w)\+?\d(?:[ .()-]*\d){6,}(?!\w)",
+    r"(?:[a-z][a-z\d+.-]*://|\bwww\.|\b[\w-]+\.(?:com|org|net|co\.za|za)\b)",
+    r"\bR\s*\d",
+)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def validate(value, schema, where):
+    if "type" in schema:
+        require(type(value) is TYPES[schema["type"]], f"{where}: expected {schema['type']}")
+    if "const" in schema:
+        expected = schema["const"]
+        require(type(value) is type(expected) and value == expected, f"{where}: expected {expected!r}")
+    if "enum" in schema:
+        require(value in schema["enum"], f"{where}: unexpected value {value!r}")
+    if "pattern" in schema:
+        require(re.fullmatch(schema["pattern"], value) is not None, f"{where}: invalid format")
+    if "minLength" in schema:
+        require(len(value.strip()) >= schema["minLength"], f"{where}: missing text")
+    if "minimum" in schema:
+        require(schema["minimum"] <= value <= schema["maximum"], f"{where}: out of range")
+    if isinstance(value, list):
+        require(len(value) >= schema.get("minItems", 0), f"{where}: too few items")
+        if schema.get("uniqueItems"):
+            require(len({json.dumps(item, sort_keys=True) for item in value}) == len(value), f"{where}: repeated items")
+        for index, item in enumerate(value):
+            validate(item, schema.get("items", {}), f"{where}[{index}]")
+    if isinstance(value, dict):
+        properties = schema.get("properties", {})
+        require(set(schema.get("required", [])) <= value.keys(), f"{where}: missing fields")
+        require(len(value) >= schema.get("minProperties", 0), f"{where}: too few fields")
+        if schema.get("additionalProperties") is False:
+            require(value.keys() <= properties.keys(), f"{where}: unrecognised fields")
+        for key, item in value.items():
+            validate(item, properties.get(key, {}), f"{where}.{key}")
+
+
+def load_records(folder, ids, schema):
+    require(isinstance(ids, list) and all(isinstance(item, str) for item in ids), f"{folder}: invalid manifest list")
+    files = {path.stem for path in (ROOT / folder).glob("*.json")}
+    require(files == set(ids) and len(ids) == len(files), f"{folder}: files and manifest differ")
+    records = {}
+    for id_ in ids:
+        path = f"{folder}/{id_}.json"
+        row = read(path)
+        validate(row, schema, path)
+        require(row["id"] == id_, f"{path}: id must match filename")
+        records[id_] = row
+    return records
+
+
+def main():
+    expected = {
+        "item_form": "bottle_jar can film_bag wire_cable pipe_tap_fitting sheet_box_paper rigid_container_crate electronic_item other",
+        "resin_code": "1 2 4 5 other_number none_or_unreadable",
+        "look": "clear_colourless white_milky_natural coloured_opaque coloured_translucent red_orange_metal yellow_gold_metal silver_grey_metal brown_cardboard other",
+        "flex": "soft_stretchy squeezable stiff_springy hard_unbending bends_easily",
+        "float_in_water": "floats sinks not_tested",
+        "magnet": "sticks no_stick not_tested",
+        "weight_for_size": "light heavy not_sure",
+    }
+    cues = read("schema/cues.json")
+    require([cue["id"] for cue in cues] == list(expected), "Cue ids or order differ from the vocabulary")
+    for cue in cues:
+        require([value["id"] for value in cue["values"]] == expected[cue["id"]].split(), f"{cue['id']}: wrong value ids or order")
+        require(isinstance(cue["question"], str) and cue["question"].strip(), f"{cue['id']}: missing question")
+        require(all(isinstance(v["label"], str) and v["label"].strip() for v in cue["values"]), f"{cue['id']}: missing labels")
+    vocab = {key: set(value.split()) for key, value in expected.items()}
+
+    manifest = read("data/manifest.json")
+    require(manifest["dataset_version"] == "0.3.0-draft" and "FICTIONAL" in manifest["sample_data_notice"], "Invalid dataset metadata")
+    materials = load_records("data/materials", manifest["materials"], read("schema/material.schema.json"))
+    buyers = load_records("data/offtakers", manifest["offtakers"], read("schema/offtaker.schema.json"))
+    require(len(materials) == 11 and set(buyers) == {f"SAMPLE-OT-{letter}" for letter in "ABCDEFGH"}, "Unexpected material or sample buyer count")
+
+    for id_, material in materials.items():
+        for cue, profile in material["cues"].items():
+            values = set(profile["values"])
+            neutral = set(profile.get("neutral_values", []))
+            require((values | neutral) <= vocab[cue] and not (values & neutral), f"{id_}: invalid values for {cue}")
+        for confusion in material["common_confusions"]:
+            require(confusion["material_id"] in materials and confusion["material_id"] != id_, f"{id_}: unknown or self-referential confusion")
+        if material["category"] == "e-waste":
+            require(material.get("subtypes") == ["small appliances", "cables", "circuit boards", "batteries", "phones & computers"], f"{id_}: invalid subtypes")
         else:
-            check_pred(t, where, errs)
+            require("subtypes" not in material, f"{id_}: subtypes reserved for electronics")
 
-facts_vocab = json.load(open(os.path.join(root, "schema", "facts.json")))["facts"]
+    for id_, buyer in buyers.items():
+        require(buyer["name"] == f"Example Buyer {id_[-1]}", f"{id_}: buyer name does not match id")
+        require(set(buyer["materials_accepted"]) <= materials.keys(), f"{id_}: unknown material")
+        require(not any(re.search(pattern, json.dumps(buyer), re.I) for pattern in PRIVATE_PATTERNS), f"{id_}: contact or currency pattern found")
 
-def used_facts(p, out):
-    for t in next(iter(p.values())):
-        if "fact" in t: out.add(t["fact"])
-        else: used_facts(t, out)
+    for scenario in read("examples/scenarios.json"):
+        require(scenario["synthetic"] is True, "Examples must be synthetic")
+        for cue, value in scenario["answers"].items():
+            require(cue in vocab and (value == "skip" or value in vocab[cue]), f"{scenario['id']}: unknown cue or value")
+    print(f"Validated {len(materials)} materials, {len(buyers)} fictional buyers and the cue vocabulary.")
 
-records, errs = {}, []
-for f in sorted(glob.glob(os.path.join(root, "data", "*", "*.json"))):
-    r = json.load(open(f)); name = os.path.basename(f)
-    for k in schema["required"]:
-        if k not in r: errs.append(f"{name}: missing '{k}'")
-    for k in r:
-        if k not in schema["properties"]: errs.append(f"{name}: unknown field '{k}'")
-    if r.get("id") != name[:-5]: errs.append(f"{name}: id does not match filename")
-    if not re.match(schema["properties"]["id"]["pattern"], r.get("id", "")): errs.append(f"{name}: bad id")
-    if r.get("kind") not in KINDS: errs.append(f"{name}: bad kind")
-    if r.get("verification", {}).get("status") not in STATUS: errs.append(f"{name}: bad verification status")
-    if r.get("plain_language_is_authoritative") is not False: errs.append(f"{name}: plain language must not be authoritative")
-    if hashlib.sha256(r.get("verbatim_text", "").encode()).hexdigest() != r.get("text_sha256"): errs.append(f"{name}: text_sha256 does not match verbatim_text")
-    if "applies_when" in r:
-        check_pred(r["applies_when"], name, errs)
-        used = set()
-        try: used_facts(r["applies_when"], used)
-        except Exception: used = set()
-        for fact in sorted(used - set(facts_vocab)): errs.append(f"{name}: fact '{fact}' is not in schema/facts.json")
-    records[r.get("id")] = r
-for i, r in records.items():
-    for rel in r.get("related", []):
-        if rel not in records: errs.append(f"{i}: related id '{rel}' not found")
-manifest = json.load(open(os.path.join(root, "data", "manifest.json")))
-listed = sorted(i for ids in manifest["jurisdictions"].values() for i in ids)
-if listed != sorted(i for i in records): errs.append("data/manifest.json does not list exactly the record files")
-unrev = sum(1 for r in records.values() if r["verification"]["status"] == "transcribed-unreviewed")
-print(f"{len(records)} records checked; {unrev} still 'transcribed-unreviewed'.")
-if errs:
-    print("\n".join("ERROR: " + e for e in errs)); sys.exit(1)
-print("OK")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        sys.exit(f"Dataset check failed: {exc}")

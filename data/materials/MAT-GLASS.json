@@ -1,0 +1,59 @@
+{
+  "id": "MAT-GLASS",
+  "name": "Glass",
+  "short_name": "Glass",
+  "category": "glass",
+  "aliases": [
+    "Glass bottles and jars"
+  ],
+  "cues": {
+    "item_form": {
+      "values": [
+        "bottle_jar",
+        "other"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "look": {
+      "values": [
+        "clear_colourless",
+        "coloured_translucent"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "flex": {
+      "values": [
+        "hard_unbending"
+      ],
+      "weight": 2,
+      "hard": false
+    },
+    "float_in_water": {
+      "values": [
+        "sinks"
+      ],
+      "weight": 1,
+      "hard": true
+    },
+    "magnet": {
+      "values": [
+        "no_stick"
+      ],
+      "weight": 1,
+      "hard": true
+    }
+  },
+  "handling_notes": [
+    "Keep broken glass contained and check which glass types your buyer accepts."
+  ],
+  "common_confusions": [
+    {
+      "material_id": "MAT-PET",
+      "cue_id": "flex"
+    }
+  ],
+  "review_status": "draft-unreviewed",
+  "notes": "Mainly describes container glass."
+}

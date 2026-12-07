@@ -1,8 +1,8 @@
-# Open Waste Rules brand
+# Open Material ID brand
 
-Early prototype · synthetic examples · not legal advice
+Early prototype · synthetic examples · sample buyers only
 
-The rule record mark shows a branching decision inside a folded document. One branch ends in a check and the other in an open node for an unknown answer.
+The cream scan frame sits on a rounded deep-green tile. Inside it, a branching mark ends in a check and an open ring for an unsure answer.
 
 Use the [wordmark lockup](../assets/logo.svg) when the project name needs to travel with the mark. Use the [square mark](../assets/logo-mark.svg) beside a live project name, as in site navigation. The [favicon](../assets/favicon.svg) uses the same silhouette.
 
@@ -30,14 +30,14 @@ The [palette](../assets/style.css) uses cream for the page, deep green for the m
 | Dark cream `#efe8d8` | Muted ink `#55504a` | 6.54:1 |
 | Dark cream `#efe8d8` | Deep green `#1f4a3a` | 8.20:1 |
 | Notice `#f3e0c4` | Notice ink `#5c2b0c` | 9.01:1 |
-| Conditions met `#dcefe3` | Met ink `#14472d` | 8.89:1 |
-| Conditions met `#dcefe3` | Ink `#1c1915` | 14.59:1 |
-| Conditions met `#dcefe3` | Muted ink `#55504a` | 6.65:1 |
-| Conditions not met `#ece8df` | Not-met ink `#3f3a33` | 9.21:1 |
-| Cannot decide `#fbe8b8` | Abstention ink `#5a3b00` | 8.41:1 |
-| Verbatim text `#f4f1ea` | Ink `#1c1915` | 15.52:1 |
-| Plain-language reading `#eef4f0` | Ink `#1c1915` | 15.70:1 |
-| Trace `#211e1a` | Trace ink `#f3eee3` | 14.34:1 |
+| Evidence `#dcefe3` | Met ink `#14472d` | 8.89:1 |
+| Evidence `#dcefe3` | Ink `#1c1915` | 14.59:1 |
+| Evidence `#dcefe3` | Muted ink `#55504a` | 6.65:1 |
+| Neutral status `#ece8df` | Not-met ink `#3f3a33` | 9.21:1 |
+| Unsure `#fbe8b8` | Abstention ink `#5a3b00` | 8.41:1 |
+| Warm neutral `#f4f1ea` | Ink `#1c1915` | 15.52:1 |
+| Result panel `#eef4f0` | Ink `#1c1915` | 15.70:1 |
+| Dark surface `#211e1a` | Light ink `#f3eee3` | 14.34:1 |
 | Load error `#f8e4e0` | Load error ink `#6b1c14` | 9.53:1 |
 | Load error `#f8e4e0` | Link green `#25604a` | 6.02:1 |
 | Load error `#f8e4e0` | Deep green `#1f4a3a` | 8.18:1 |

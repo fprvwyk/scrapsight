@@ -1,0 +1,210 @@
+[
+  {
+    "id": "item_form",
+    "question": "What shape is the item?",
+    "hint": "Look at the piece you want to sort.",
+    "values": [
+      {
+        "id": "bottle_jar",
+        "label": "Bottle or jar"
+      },
+      {
+        "id": "can",
+        "label": "Can"
+      },
+      {
+        "id": "film_bag",
+        "label": "Film or bag",
+        "help": "Thin wrapping or flexible bag."
+      },
+      {
+        "id": "wire_cable",
+        "label": "Wire or cable"
+      },
+      {
+        "id": "pipe_tap_fitting",
+        "label": "Pipe, tap or fitting"
+      },
+      {
+        "id": "sheet_box_paper",
+        "label": "Sheet, box or paper"
+      },
+      {
+        "id": "rigid_container_crate",
+        "label": "Rigid container or crate",
+        "help": "A hard-sided tub, bucket or crate."
+      },
+      {
+        "id": "electronic_item",
+        "label": "Electronic item",
+        "help": "A complete device, circuit board or battery."
+      },
+      {
+        "id": "other",
+        "label": "Other shape"
+      }
+    ]
+  },
+  {
+    "id": "resin_code",
+    "question": "What number is inside the recycling triangle?",
+    "hint": "Check the plastic itself, often underneath. Look at the body separately from its cap.",
+    "values": [
+      {
+        "id": "1",
+        "label": "1"
+      },
+      {
+        "id": "2",
+        "label": "2"
+      },
+      {
+        "id": "4",
+        "label": "4"
+      },
+      {
+        "id": "5",
+        "label": "5"
+      },
+      {
+        "id": "other_number",
+        "label": "Another number"
+      },
+      {
+        "id": "none_or_unreadable",
+        "label": "Missing or too difficult to read",
+        "help": "Choose this if the triangle has no readable number."
+      }
+    ]
+  },
+  {
+    "id": "look",
+    "question": "What does the material look like?",
+    "hint": "Look at a clean visible part in good light. Coatings and dirt can hide its colour.",
+    "values": [
+      {
+        "id": "clear_colourless",
+        "label": "Clear and colourless"
+      },
+      {
+        "id": "white_milky_natural",
+        "label": "White or milky"
+      },
+      {
+        "id": "coloured_opaque",
+        "label": "Coloured, cannot see through"
+      },
+      {
+        "id": "coloured_translucent",
+        "label": "Coloured, light passes through"
+      },
+      {
+        "id": "red_orange_metal",
+        "label": "Red-orange metal"
+      },
+      {
+        "id": "yellow_gold_metal",
+        "label": "Yellow-gold metal"
+      },
+      {
+        "id": "silver_grey_metal",
+        "label": "Silver-grey metal"
+      },
+      {
+        "id": "brown_cardboard",
+        "label": "Brown cardboard"
+      },
+      {
+        "id": "other",
+        "label": "Other appearance"
+      }
+    ]
+  },
+  {
+    "id": "flex",
+    "question": "How easily does it flex?",
+    "hint": "Use what you already know if it is sharp, broken or unsafe to handle.",
+    "values": [
+      {
+        "id": "soft_stretchy",
+        "label": "Soft and stretchy"
+      },
+      {
+        "id": "squeezable",
+        "label": "Squeezable"
+      },
+      {
+        "id": "stiff_springy",
+        "label": "Stiff but springs back"
+      },
+      {
+        "id": "hard_unbending",
+        "label": "Hard and does not bend"
+      },
+      {
+        "id": "bends_easily",
+        "label": "Bends and holds its shape",
+        "help": "For example, bare wire that stays bent."
+      }
+    ]
+  },
+  {
+    "id": "float_in_water",
+    "question": "Does the material float in water?",
+    "hint": "Use only a safe, clean piece without trapped air. Skip sealed containers, sharp pieces and electronics.",
+    "values": [
+      {
+        "id": "floats",
+        "label": "Floats"
+      },
+      {
+        "id": "sinks",
+        "label": "Sinks"
+      },
+      {
+        "id": "not_tested",
+        "label": "Did not test",
+        "help": "Use this if you could not do the check safely."
+      }
+    ]
+  },
+  {
+    "id": "magnet",
+    "question": "Does a magnet stick to it?",
+    "hint": "Check the actual material away from other metal.",
+    "values": [
+      {
+        "id": "sticks",
+        "label": "Sticks"
+      },
+      {
+        "id": "no_stick",
+        "label": "Does not stick"
+      },
+      {
+        "id": "not_tested",
+        "label": "Did not test",
+        "help": "Use this if you could not do the check safely."
+      }
+    ]
+  },
+  {
+    "id": "weight_for_size",
+    "question": "Does it feel light or heavy for its size?",
+    "hint": "Thickness and shape can change how heavy an item feels.",
+    "values": [
+      {
+        "id": "light",
+        "label": "Light"
+      },
+      {
+        "id": "heavy",
+        "label": "Heavy"
+      },
+      {
+        "id": "not_sure",
+        "label": "Unsure about weight"
+      }
+    ]
+  }
+]

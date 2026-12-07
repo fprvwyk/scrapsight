@@ -1,0 +1,58 @@
+{
+  "id": "MAT-COPPER",
+  "name": "Copper wire or pipe",
+  "short_name": "Copper",
+  "category": "metal",
+  "aliases": [
+    "Copper tubing"
+  ],
+  "cues": {
+    "item_form": {
+      "values": [
+        "wire_cable",
+        "pipe_tap_fitting"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "look": {
+      "values": [
+        "red_orange_metal"
+      ],
+      "weight": 3,
+      "hard": false
+    },
+    "flex": {
+      "values": [
+        "bends_easily"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "magnet": {
+      "values": [
+        "no_stick"
+      ],
+      "weight": 1,
+      "hard": true
+    },
+    "weight_for_size": {
+      "values": [
+        "heavy"
+      ],
+      "weight": 1,
+      "hard": false
+    }
+  },
+  "handling_notes": [
+    "Keep insulated and bare wire separate. Do not burn insulation."
+  ],
+  "common_confusions": [
+    {
+      "material_id": "MAT-BRASS",
+      "cue_id": "look"
+    }
+  ],
+  "review_status": "draft-unreviewed",
+  "notes": "Coatings and tarnish can hide the underlying colour."
+}

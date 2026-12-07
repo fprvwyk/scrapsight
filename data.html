@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f4a3a">
+
+  <title>Browse data | Open Material ID</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/pwa.js"></script>
+  <script type="module" src="assets/browse.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt="" width="34" height="34">Open Material ID</a>
+      <a class="nav" href="index.html">Home</a><a class="nav" href="app.html">Identify</a><a class="nav" href="data.html" aria-current="page">Data</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="hero">
+      <p class="eyebrow">Early prototype · open dataset</p>
+      <h1>Browse material data</h1>
+      <p>Inspect the material profiles, question vocabulary and fictional directory.</p>
+      <div class="actions"><button id="download-data" class="primary" type="button" disabled>Download all data (JSON)</button><a class="button" href="https://github.com/fprvwyk/open-waste-rules/tree/main/data">Dataset on GitHub</a><a class="button" href="https://github.com/fprvwyk/open-waste-rules/raw/refs/heads/main/schema/cues.json">Raw cue JSON</a><a class="button" href="https://github.com/fprvwyk/open-waste-rules/raw/refs/heads/main/data/manifest.json">Raw manifest JSON</a></div>
+    </div>
+    <noscript><p>Turn on JavaScript to browse data on this page.</p></noscript>
+    <p id="data-status" role="status">Loading dataset…</p>
+    <section class="panel"><h2>Materials</h2><div id="materials"></div></section>
+    <section class="panel"><h2>Cue vocabulary</h2><div id="cues"></div></section>
+    <section class="panel"><h2>Sample buyer directory</h2><p class="badge sample">SAMPLE / FICTIONAL · no real buyers</p><div id="directory"></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-offline-status hidden></p>
+      <p>Early prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.</p>
+      <p>No cookies, no analytics, no third-party requests; photos never leave your device.</p>
+      <p><a href="LICENSE">Apache-2.0 code</a> · <a href="LICENSE-DATA">CC BY 4.0 data, schemas and documentation</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,106 +1,84 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-ZA">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Open, machine-readable South African waste regulation with a deterministic, auditable rules engine that abstains when it cannot decide. Early prototype.">
-<title>Open Waste Rules: waste rules small recyclers can check</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Open Waste Rules">
-<meta property="og:description" content="Waste rules small recyclers can check, not just trust. Early prototype. Synthetic examples. Not legal advice.">
-<meta property="og:image" content="https://open-waste-rules.pages.dev/assets/social-preview.png">
-<meta property="og:image:alt" content="Open Waste Rules rule record mark and wordmark. Waste rules small recyclers can check, not just trust. Early prototype, synthetic examples, not legal advice.">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image:alt" content="Open Waste Rules rule record mark and wordmark. Waste rules small recyclers can check, not just trust. Early prototype, synthetic examples, not legal advice.">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f4a3a">
+
+  <title>Open Material ID</title>
+  <meta property="og:title" content="Open Material ID">
+  <meta property="og:description" content="Identify the material. Find a buyer. Know when you're not sure.">
+  <meta property="og:image" content="https://open-waste-rules.pages.dev/assets/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/pwa.js"></script>
+
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="draft-banner" role="note">Early prototype &middot; Concept stage &middot; Records transcribed, not yet legally reviewed <span>&middot; Examples are synthetic &middot; Not legal advice</span></div>
-<nav class="site-nav" aria-label="Main"><div class="wrap">
-  <a class="brand" href="./"><img src="assets/logo-mark.svg" alt="" width="32" height="32">Open Waste Rules</a>
-  <a class="nav" href="./" aria-current="page">Overview</a>
-  <a class="nav" href="demo.html">Try the demo</a>
-  <a class="nav" href="records.html">Rule records</a>
-  <a class="nav" href="https://github.com/fprvwyk/open-waste-rules" rel="noopener">GitHub</a>
-</div></nav>
-<main id="main" class="wrap">
-
-<section class="hero">
-  <p class="eyebrow">Open source &middot; South Africa first &middot; Fork-able for other countries</p>
-  <h1>Waste rules that small recyclers can check, not just trust.</h1>
-  <p class="lede">Open Waste Rules turns waste regulation into open data that keeps the exact legal text, and pairs it with a plain rules engine that shows which rules apply, cites the wording, and says <strong>&ldquo;not decided&rdquo;</strong> when the answer is not in the rules.</p>
-  <ul class="chips" aria-label="Project status">
-    <li>Stage: concept</li><li>Early prototype</li><li>10 sample records</li><li>None legally reviewed yet</li><li>Synthetic examples only</li>
-  </ul>
-  <div class="cta">
-    <a class="btn" href="demo.html">Try the demo (2 minutes)</a>
-    <a class="btn secondary" href="records.html">Browse the rule records</a>
-    <a class="btn secondary" href="https://github.com/fprvwyk/open-waste-rules" rel="noopener">Read the code</a>
-  </div>
-</section>
-
-<section class="block" aria-labelledby="problem">
-  <h2 id="problem">The problem</h2>
-  <p>Small recyclers and scrap dealers have to classify the waste they generate, keep streams separate, re-classify after treatment, and sometimes apply to have a stream excluded from the definition of waste. In South Africa those duties sit across several Government Notices. Reading them correctly usually needs a consultant, and a chatbot that paraphrases the law cannot be audited.</p>
-  <p>The result: the people with the least capacity carry the most compliance risk, and nobody, including regulators, can easily check how an answer was reached.</p>
-</section>
-
-<section class="block" aria-labelledby="approach">
-  <h2 id="approach">The approach</h2>
-  <div class="grid">
-    <div class="card"><span class="num" aria-hidden="true">1</span><h3>Law as data</h3><p>Each rule is a record with the <strong>verbatim Gazette text</strong>, a SHA-256 hash of it, a source link, a review status and machine-readable conditions. Plain-language summaries are labelled non-authoritative.</p></div>
-    <div class="card"><span class="num" aria-hidden="true">2</span><h3>A deterministic engine decides</h3><p>Matching is a small, open rules engine over named yes/no facts. No language model is in the decision path. Any AI is optional, only for finding and explaining records.</p></div>
-    <div class="card"><span class="num" aria-hidden="true">3</span><h3>Abstain and show the working</h3><p>An unanswered question stays unknown, never guessed. Every result exports a <strong>decision trace</strong>: answers, rule IDs, exact citations and a dataset fingerprint.</p></div>
-  </div>
-</section>
-
-<section class="block" aria-labelledby="exists">
-  <h2 id="exists">What exists today, and what does not</h2>
-  <div class="two">
-    <div class="card"><h3>Built (early prototype)</h3>
-      <ul class="ticks yes">
-        <li>Rule-record schema v0.1 and a fact vocabulary</li>
-        <li>10 sample records from GN R634 and R635 of 2013 and GN R715 of 2018</li>
-        <li>On 2026-12-07 every record&rsquo;s text was machine-matched to the official gov.za Gazette PDF; hashes are re-checked <a href="records.html">in your browser</a></li>
-        <li>A deterministic engine with three-valued logic, abstention and exportable traces, in roughly 150 lines of dependency-free JavaScript</li>
-        <li>Automated tests and a validator, run on every change</li>
-        <li><a href="demo.html">This demo</a>, using four <strong>synthetic</strong> scenarios</li>
-      </ul></div>
-    <div class="card"><h3>Not yet (be sceptical)</h3>
-      <ul class="ticks no">
-        <li>No record has been reviewed by an environmental-law expert</li>
-        <li>Pinpoints have not been checked by a person</li>
-        <li>No testing with real small operators yet</li>
-        <li>Only 10 records: silence from the tool is not evidence that nothing else applies</li>
-        <li>Hazardous vs non-hazardous classification is out of scope (it needs lab evidence and SANS 10234, which is copyrighted and not reproduced)</li>
-        <li>No offline installable app, and no second country yet</li>
-      </ul></div>
-  </div>
-</section>
-
-<section class="block" aria-labelledby="plan">
-  <h2 id="plan">Proposed 12-month plan</h2>
-  <p class="note">A plan for a possible fellowship year starting June 2027. It is a proposal, not a commitment, and nothing here has been funded.</p>
-  <div class="phase"><span class="when">Months 1&ndash;3</span><h3>Make the rules trustworthy</h3><p>Independent legal review of the records; form a small review group (environmental-law expert, small recyclers, a regulator or academic); grow the dataset to cover the core classification and exclusion duties.</p></div>
-  <div class="phase"><span class="when">Months 4&ndash;6</span><h3>Test with real operators</h3><p>Guided sessions with small recyclers; fix what confuses them; public prototype for MozFest 2027.</p></div>
-  <div class="phase"><span class="when">Months 7&ndash;9</span><h3>Work offline, stay auditable</h3><p>Installable offline web app; trace export that a regulator or consultant can re-run and check.</p></div>
-  <div class="phase"><span class="when">Months 10&ndash;12</span><h3>Make it forkable and independent</h3><p>Guide for adding another country; governance and a long-term home that does not depend on the founder; publish what was learned. See the <a href="https://github.com/fprvwyk/open-waste-rules/blob/main/ROADMAP.md" rel="noopener">roadmap</a>.</p></div>
-</section>
-
-<section class="block" aria-labelledby="who">
-  <h2 id="who">Who is behind it, and independence</h2>
-  <p>Started by <a href="https://www.linkedin.com/in/francoisvwyk" rel="noopener">Francois Pieter Retief van Wyk</a> (Stellenbosch, South Africa), who is Business Development Manager at Circular Edge (since January 2025), a circular-economy consultancy, and also runs Harvest Wings, an agricultural drone-spraying business. Because Circular Edge advises on waste matters, the project publishes <a href="https://github.com/fprvwyk/open-waste-rules/blob/main/docs/INDEPENDENCE.md" rel="noopener">independence rules</a>: no product dependence, no self-promotion in the tool, no company or client data in the dataset, and second-person review of any interpretation a founder&rsquo;s company could benefit from.</p>
-  <p>Transparency: this repository and site were built with AI coding assistance. The decision engine itself contains no AI, and every rule shown is checkable against the official text.</p>
-</section>
-
-</main>
-<footer class="site-footer"><div class="wrap">
-<p>Code: <a href="https://github.com/fprvwyk/open-waste-rules/blob/main/LICENSE" rel="noopener">Apache-2.0</a>. Data, schema and documentation: <a href="https://github.com/fprvwyk/open-waste-rules/blob/main/LICENSE-DATA" rel="noopener">CC BY 4.0</a>. Copyright 2026 Francois Pieter Retief van Wyk.</p>
-<p>Not legal advice. Not endorsed by any government body. No cookies, no analytics, no third-party requests. Source: <a href="https://github.com/fprvwyk/open-waste-rules" rel="noopener">github.com/fprvwyk/open-waste-rules</a>.</p>
-</div></footer>
-
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt="" width="34" height="34">Open Material ID</a>
+      <a class="nav" href="index.html" aria-current="page">Home</a><a class="nav" href="app.html">Identify</a><a class="nav" href="data.html">Data</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="hero">
+      <p class="eyebrow">Early prototype · synthetic examples · sample buyers only</p>
+      <h1>Identify the material. Find a buyer. Know when you're not sure.</h1>
+      <p class="lede">A concept with an early prototype for small recyclers and waste pickers in South Africa.</p>
+      <div class="actions"><a class="button primary" href="app.html">Try the identifier</a><a class="button" href="data.html">Browse data</a><a class="button" href="https://github.com/fprvwyk/open-waste-rules">GitHub</a></div>
+    </section>
+    <section class="panel">
+      <h2>Sorting scrap with more confidence</h2>
+      <p>Sorting mistakes can cost income. Buyers want clean, sorted material, and it can be hard to find out who buys what nearby.</p>
+      <ol class="steps">
+        <li><strong>Look and answer.</strong> Use a few quick checks. An optional reference photo stays on your phone.</li>
+        <li><strong>Check the suggestion.</strong> See a confidence level or “Not sure” and the one question that helps most. You confirm the material.</li>
+        <li><strong>See sample buyers.</strong> Browse fictional buyers for the confirmed material, with your selected city first and names in alphabetical order.</li>
+      </ol>
+    </section>
+    <section class="panel">
+      <h2>What exists today</h2>
+      <p>The question-based identifier covers 11 common materials. The directory contains fictional sample buyers, and all example inputs are synthetic. Field testing and a real buyer directory are still ahead. Photo-based identification is planned only with a consent-based open labelled dataset.</p>
+    </section>
+    <section class="panel">
+      <h2>Private by design</h2>
+      <p>The identifier runs on your device using your answers. Photos stay in the open page. There are no accounts, photo uploads, cookies or analytics. You decide whether to save or share an identification record.</p>
+      <h3>Install on your phone</h3>
+      <p>If your browser offers “Add to Home Screen” or “Install”, use it to open the tool from your home screen. Wait for “Works offline after first load” before relying on it offline.</p>
+    </section>
+    <section class="panel">
+      <h2>How buyers are ordered</h2>
+      <p>Buyers must accept the confirmed material to appear. The selected city comes first, then names A–Z within each group. There is no paid placement or ranking by commission.</p>
+    </section>
+    <section class="panel">
+      <h2>12-month fellowship proposal</h2>
+      <p>Proposed start in June 2027. These phases are a proposal, with timing and delivery open.</p>
+      <ol class="steps">
+        <li><strong>Months 1–3.</strong> Improve the identifier with recycler feedback, expand material coverage and define rules for consent and photo contributions.</li>
+        <li><strong>Months 4–6.</strong> Build a consent-based labelled dataset, field-test quick checks, develop an opt-in buyer directory and prepare a MozFest 2027 prototype.</li>
+        <li><strong>Months 7–9.</strong> Compare an on-device image experiment with the question-based tool and improve offline use on low-end phones. Publishing evaluation results is proposed pending maintainer confirmation.</li>
+        <li><strong>Months 10–12.</strong> Propose pilots with small recyclers, establish independent governance, write a guide others can fork and publish what was learned.</li>
+      </ol>
+    </section>
+    <section class="panel">
+      <h2>Who is behind it</h2>
+      <p>Francois Pieter Retief van Wyk is Business Development Manager at Circular Edge (since January 2025) and also runs Harvest Wings (agricultural drone spraying). This is a personal open-source project. The dataset contains no company or client data. <a href="https://www.linkedin.com/in/francoisvwyk">LinkedIn profile</a></p>
+      <p>Built with AI coding assistance. The identifier itself is plain deterministic code and uses no AI model.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-offline-status hidden></p>
+      <p>Early prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.</p>
+      <p>No cookies, no analytics, no third-party requests; photos never leave your device.</p>
+      <p><a href="LICENSE">Apache-2.0 code</a> · <a href="LICENSE-DATA">CC BY 4.0 data, schemas and documentation</a></p>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,11 +1,11 @@
 # Code of Conduct
 
-This project is for people who want waste rules to be clearer and fairer for small operators. We want it to be a respectful place for everyone, whatever their experience, language, background or role.
+This project is for people who want scrap identification and buyer matching to be clearer and fairer for small recyclers and waste pickers. We want it to be a respectful place for everyone, whatever their experience, language, background or role.
 
 ## What we expect
 * Be respectful and patient. Assume good faith. Disagree about ideas, not about people.
 * Welcome newcomers and people who are not technical. Explain things plainly.
-* Be honest about what is known and what is not. Say "I don't know" or "this needs a legal review" when that is true.
+* Be honest about what is known and what is not. Say "I don't know" or "this needs a closer look" when that is true.
 * Give credit. Respect confidentiality: do not share other people's private information, or any client's or employer's confidential material.
 
 ## What is not acceptable

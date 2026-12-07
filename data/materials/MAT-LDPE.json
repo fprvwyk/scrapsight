@@ -1,0 +1,60 @@
+{
+  "id": "MAT-LDPE",
+  "name": "LDPE film",
+  "short_name": "LDPE film",
+  "category": "plastic",
+  "aliases": [
+    "Stretchy film"
+  ],
+  "cues": {
+    "item_form": {
+      "values": [
+        "film_bag"
+      ],
+      "weight": 2,
+      "hard": true
+    },
+    "resin_code": {
+      "values": [
+        "4"
+      ],
+      "weight": 3,
+      "hard": true,
+      "neutral_values": [
+        "none_or_unreadable"
+      ]
+    },
+    "flex": {
+      "values": [
+        "soft_stretchy"
+      ],
+      "weight": 2,
+      "hard": false
+    },
+    "float_in_water": {
+      "values": [
+        "floats"
+      ],
+      "weight": 1,
+      "hard": true
+    },
+    "magnet": {
+      "values": [
+        "no_stick"
+      ],
+      "weight": 1,
+      "hard": true
+    }
+  },
+  "handling_notes": [
+    "Keep film clean, dry and separate from rigid plastics."
+  ],
+  "common_confusions": [
+    {
+      "material_id": "MAT-PP",
+      "cue_id": "resin_code"
+    }
+  ],
+  "review_status": "draft-unreviewed",
+  "notes": "This entry covers film. Other plastics can also come as film."
+}

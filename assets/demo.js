@@ -1,179 +1,253 @@
-import { loadAll, h, showError, sourceLabel, rawUrl } from "./data.js";
-import { evaluate, buildTrace, STATUS } from "../engine/engine.mjs";
+import {AREAS, DISCLAIMER, buildRecord, identify, matchOfftakers} from "../engine/identify.mjs";
+import {loadDataset, loadScenarios} from "./data.js";
+import {addOption, buyerCard, downloadJSON, element, list} from "./dom.js";
 
-const $ = (id) => document.getElementById(id);
-const state = { ds: null, answers: {}, scenario: null };
+const byId = id => document.getElementById(id);
+const photo = byId("photo");
+const preview = byId("photo-preview");
+const remove = byId("remove-photo");
+let photoURL;
 
-const STATUS_UI = {
-  [STATUS.MET]: { cls: "met", badge: "b-met", label: "\u2713 Conditions met" },
-  [STATUS.NOT_MET]: { cls: "no", badge: "b-no", label: "\u2717 Conditions not met" },
-  [STATUS.ABSTAIN]: { cls: "ab", badge: "b-ab", label: "? Cannot decide" },
+function clearPhoto(clearInput = true) {
+  if (photoURL) URL.revokeObjectURL(photoURL);
+  photoURL = undefined;
+  preview.removeAttribute("src");
+  preview.hidden = remove.hidden = true;
+  if (clearInput) photo.value = "";
+}
+
+photo.addEventListener("change", () => {
+  const file = photo.files[0];
+  clearPhoto(false);
+  if (!file) return;
+  photoURL = URL.createObjectURL(file);
+  preview.src = photoURL;
+  preview.hidden = remove.hidden = false;
+});
+remove.addEventListener("click", () => {
+  clearPhoto();
+  photo.focus();
+});
+window.addEventListener("pagehide", clearPhoto);
+
+const indicators = {
+  high: "✓ High confidence",
+  medium: "◐ Medium confidence",
+  low: "△ Low confidence",
+  not_sure: "? Not sure",
 };
-const prettyAction = (s) => String(s).replace(/_/g, " ");
-const VERIFY = { "transcribed-unreviewed": "Transcribed, not legally reviewed", "source-checked": "Source checked", "expert-reviewed": "Expert reviewed", superseded: "Superseded" };
 
-function effectText(o) {
-  if (o.effect) return o.effect;
-  const parts = [prettyAction(o.action || o.type)];
-  if (o.deadline) parts.push(`within ${o.deadline.amount} ${o.deadline.unit} from ${o.deadline.from}`);
-  if (o.decision_maker) parts.push(`decision maker: ${o.decision_maker}`);
-  return parts.join(", ");
-}
-const fmt = (v) => (v === null || v === undefined ? "not answered" : v === true ? "Yes" : v === false ? "No" : String(v));
-const promptOf = (f) => state.ds.facts.facts[f]?.prompt || f;
+function start({manifest, cues, materials, offtakers}, scenarios) {
+  const materialPicker = byId("material");
+  const examplePicker = byId("example");
+  const areaPicker = byId("area");
+  const materialById = new Map(materials.map(material => [material.id, material]));
+  const confirmBest = byId("confirm-best");
+  const confirmSelected = byId("confirm-selected");
+  const jump = byId("jump");
+  let answers = {};
+  let result;
+  let cueIndex = 0;
+  let confirmed = null;
+  let example = null;
 
-function buildForm() {
-  const { facts } = state.ds;
-  const form = $("answers-form");
-  const groups = facts.groups.map((g) => {
-    const names = Object.keys(facts.facts).filter((n) => facts.facts[n].group === g.id);
-    return h("fieldset", { class: "group" }, h("legend", {}, g.title), names.map((n) => {
-      const f = facts.facts[n];
-      const hintId = "hint-" + n.replace(/\./g, "-");
-      return h("fieldset", { class: "q", "aria-describedby": f.hint ? hintId : false },
-        h("legend", {}, f.prompt), f.hint ? h("p", { class: "hint", id: hintId }, f.hint) : null,
-        h("div", { class: "opts" }, [["true", "Yes"], ["false", "No"], ["unknown", "Not sure"]].map(([v, label]) =>
-          h("label", {}, h("input", { type: "radio", name: n, value: v, checked: v === "unknown" }), label))));
-    }));
-  });
-  form.replaceChildren(...groups);
-  form.addEventListener("change", () => {
-    if (state.scenario) history.replaceState(null, "", location.pathname);
-    state.scenario = null;
-    syncScenarioButtons();
-    readForm();
-    render();
-  });
-}
+  for (const material of materials) addOption(materialPicker, material.name, material.id);
+  for (const scenario of scenarios) addOption(examplePicker, "SYNTHETIC · " + scenario.label, scenario.id);
+  for (const area of AREAS) addOption(areaPicker, area, area);
 
-function readForm() {
-  const a = {};
-  for (const el of document.querySelectorAll("#answers-form input[type=radio]:checked")) {
-    if (el.value !== "unknown") a[el.name] = el.value === "true";
-  }
-  state.answers = a;
-}
-function writeForm(answers) {
-  for (const el of document.querySelectorAll("#answers-form input[type=radio]")) {
-    const v = Object.prototype.hasOwnProperty.call(answers, el.name) ? String(answers[el.name]) : "unknown";
-    el.checked = el.value === v;
-  }
-  readForm();
-}
-function syncScenarioButtons() {
-  for (const b of document.querySelectorAll(".scen button")) b.setAttribute("aria-pressed", String(b.dataset.id === state.scenario?.id));
-}
-function loadScenario(scenario) {
-  state.scenario = scenario;
-  writeForm(scenario.facts);
-  syncScenarioButtons();
-  render();
-}
-function buildScenarios() {
-  const box = $("scenarios");
-  box.replaceChildren(...state.ds.scenarios.map((s) => {
-    const b = h("button", { type: "button", "data-id": s.id, "aria-pressed": "false" }, h("strong", {}, s.title), h("span", {}, s.blurb));
-    b.addEventListener("click", () => {
-      loadScenario(s);
-      history.replaceState(null, "", "#scenario=" + s.id);
+  function showQuestion(focus = false) {
+    const cue = cues[cueIndex];
+    const question = byId("question");
+    question.textContent = cue.question;
+    byId("question-hint").textContent = cue.hint ?? "";
+    const choices = cue.values.map(value => {
+      const button = element("button", value.label);
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(answers[cue.id] === value.id));
+      if (value.help) button.append(element("small", value.help));
+      button.addEventListener("click", () => answer(value.id));
+      return button;
     });
-    return b;
-  }));
-  $("reset").addEventListener("click", () => { state.scenario = null; writeForm({}); syncScenarioButtons(); render(); history.replaceState(null, "", location.pathname); });
-}
+    byId("choices").replaceChildren(...choices);
+    byId("check-progress").textContent = `Check ${cueIndex + 1} of ${cues.length} · ${result.answered_count} answered`;
+    byId("back").disabled = cueIndex === 0;
+    if (focus) question.focus();
+  }
 
-function ruleCard(r, rec) {
-  const ui = STATUS_UI[r.status];
-  const tests = h("div", { class: "table-scroll" }, h("table", {},
-    h("caption", { class: "sr" }, "Conditions tested"),
-    h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Condition"), h("th", { scope: "col" }, "Rule needs"), h("th", { scope: "col" }, "Your answer"))),
-    h("tbody", {}, r.tests.map((t) => h("tr", {}, h("td", {}, promptOf(t.fact)), h("td", {}, `${t.op === "==" ? "" : t.op + " "}${fmt(t.expected)}`), h("td", {}, fmt(t.actual)))))));
-  return h("article", { class: `rule ${ui.cls}` },
-    h("header", {}, h("h3", {}, sourceLabel(rec)), h("span", { class: `badge ${ui.badge}` }, ui.label)),
-    h("p", { class: "meta" }, h("code", {}, r.id), ` \u00b7 ${r.kind.replace(/_/g, " ")} \u00b7 `, VERIFY[r.verification_status] || r.verification_status),
-    r.status === STATUS.MET ? h("p", { class: "effect" }, h("strong", {}, "What the rule records: "), effectText(r.outcome)) : null,
-    r.status === STATUS.ABSTAIN ? h("div", { class: "need" }, "The tool will not guess. It needs an answer to:", h("ul", {}, r.missing_facts.map((f) => h("li", {}, promptOf(f))))) : null,
-    h("details", {}, h("summary", {}, "Show the working and the exact legal text"),
-      tests,
-      h("p", { class: "meta" }, "Verbatim text from the Gazette (this is the authoritative text):"),
-      h("blockquote", { class: "verbatim" }, r.verbatim_text),
-      h("p", { class: "plain" }, h("strong", {}, "Plain-language reading (not authoritative): "), r.plain_language),
-      h("p", { class: "meta" }, "SHA-256 of the text: ", h("span", { class: "hash" }, r.text_sha256)),
-      h("p", { class: "meta" }, h("a", { href: r.source_url, rel: "noopener" }, "Official Gazette PDF (gov.za)"), " \u00b7 ", h("a", { href: rawUrl(rec), rel: "noopener" }, "Record on GitHub"))));
-}
+  function showResult() {
+    const best = result.candidates[0];
+    const suggestion = result.status === "suggestion";
+    const status = byId("result-status");
+    const label = result.status === "no_match"
+      ? "× No match"
+      : indicators[result.confidence] + (suggestion ? ` · ${best.name}` : "");
+    if (status.textContent !== label) status.textContent = label;
+    status.dataset.confidence = result.confidence;
 
-function render() {
-  const { ds } = state;
-  const ev = evaluate(ds.records, state.answers);
-  const byId = Object.fromEntries(ds.records.map((r) => [r.id, r]));
-  const answered = Object.keys(state.answers).length;
-  $("summary").replaceChildren(
-    ...(state.scenario ? [h("p", { class: "print-context" }, `Loaded synthetic scenario: ${state.scenario.title}`)] : []),
-    h("p", {}, h("strong", {}, answered ? `${answered} answer${answered === 1 ? "" : "s"} given. ` : "No answers yet, so every rule abstains. "), "Each rule is checked only against what you have answered."),
-    h("div", { class: "counts" },
-      h("span", { class: "badge b-met" }, `${ev.summary.met} conditions met`),
-      h("span", { class: "badge b-no" }, `${ev.summary.not_met} not met`),
-      h("span", { class: "badge b-ab" }, `${ev.summary.cannot_decide} cannot decide`)));
-  const sections = [
-    [STATUS.MET, "Conditions met on these answers"],
-    [STATUS.ABSTAIN, "Cannot decide: more answers needed"],
-    [STATUS.NOT_MET, "Conditions not met on these answers"],
-  ];
-  $("results").replaceChildren(...sections.flatMap(([s, title]) => {
-    const items = ev.results.filter((r) => r.status === s);
-    return items.length ? [h("h2", {}, `${title} (${items.length})`), ...items.map((r) => ruleCard(r, byId[r.id]))] : [];
-  }));
-  const trace = buildTrace(ds.records, state.answers, { createdAt: new Date().toISOString(), datasetVersion: ds.manifest.dataset_version, datasetDigest: ds.digest, notDecided: ds.facts.not_decided_by_this_tool,
-    notice: state.scenario ? `Exported from the early-prototype browser demo using SYNTHETIC scenario '${state.scenario.id}'. Not advice.` : "Exported from the early-prototype browser demo. Answers are whatever the user chose. Not advice." });
-  const json = JSON.stringify(trace, null, 2);
-  $("trace-json").textContent = json;
-  state.traceJson = json;
-  $("copy-status").textContent = "";
-}
+    const evidence = byId("evidence");
+    evidence.replaceChildren();
+    if (result.status === "no_match") {
+      evidence.append(element("p", "This does not fit any material in this tool's list. Do not guess."));
+    } else {
+      const visible = suggestion ? [best] : result.candidates.filter(candidate => best.score - candidate.score <= 2);
+      const details = element("details");
+      details.open = evidenceOpen;
+      details.addEventListener("toggle", () => { evidenceOpen = details.open; });
+      details.append(element("summary", suggestion ? "Why this suggestion?" : "Close possibilities"));
+      for (const candidate of visible) {
+        const lines = [...candidate.matched, ...candidate.contradictions];
+        details.append(element("h4", candidate.name), lines.length ? list(lines) : element("p", "No scored checks yet."));
+      }
+      if (!suggestion) {
+        evidence.append(element("p", visible.map(candidate => candidate.name).join(", ")));
+      }
+      evidence.append(details);
+    }
 
-function wireResultActions() {
-  $("download").addEventListener("click", () => {
-    const url = URL.createObjectURL(new Blob([state.traceJson], { type: "application/json" }));
-    const a = h("a", { href: url, download: "open-waste-rules-decision-trace.json" });
-    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const next = cues.find(cue => cue.id === result.next_question?.cue_id);
+    const nextText = byId("next-question");
+    jump.hidden = nextText.hidden = !next;
+    nextText.textContent = next ? `Next best question: ${next.question} ${result.next_question.why}` : "";
+    confirmBest.hidden = !suggestion;
+    confirmBest.textContent = suggestion ? `Yes, this is ${best.name}` : "";
+    byId("confirm-hint").textContent = suggestion
+      ? "Check the material yourself before confirming."
+      : "If you're unsure, ask a buyer or colleague to check before selling.";
+  }
+
+  let evidenceOpen = false;
+  function showBuyers() {
+    const buyers = byId("buyers");
+    buyers.replaceChildren();
+    if (!confirmed) {
+      buyers.append(element("p", "Confirm a material first to see its sample buyers."));
+      return;
+    }
+    const area = areaPicker.value;
+    const matches = matchOfftakers(offtakers, confirmed, area);
+    if (area === "Any") {
+      buyers.append(...matches.map(buyer => buyerCard(buyer)));
+      if (!matches.length) buyers.append(element("p", "No sample buyers for this material."));
+      return;
+    }
+    const local = matches.filter(buyer => buyer.area === area);
+    const elsewhere = matches.filter(buyer => buyer.area !== area);
+    if (local.length) buyers.append(element("h3", `Sample buyers in ${area}`), ...local.map(buyer => buyerCard(buyer)));
+    else buyers.append(element("p", `No sample buyer in your area (${area}) for this material.`));
+    if (elsewhere.length) buyers.append(element("h3", "Sample buyers in other areas"), ...elsewhere.map(buyer => buyerCard(buyer)));
+  }
+
+  function setConfirmation(id, explicitUnsure = false) {
+    confirmed = id;
+    materialPicker.value = id ?? "";
+    confirmSelected.disabled = !id;
+    const material = materialById.get(id);
+    byId("confirmation").textContent = material ? `You confirmed ${material.name}.` : explicitUnsure
+      ? "Not sure. Ask a buyer or colleague to check before selling."
+      : "No material confirmed yet.";
+    const handling = byId("handling");
+    handling.replaceChildren();
+    if (material) handling.append(element("h3", "Handling notes"), list(material.handling_notes));
+    invalidateExport();
+    showBuyers();
+  }
+
+  function update(focus = false) {
+    result = identify(materials, answers);
+    setConfirmation(null);
+    showQuestion(focus);
+    showResult();
+    const active = byId("example-active");
+    active.hidden = !example;
+    active.textContent = example ? `SYNTHETIC example loaded · ${example.label}` : "";
+  }
+
+  function answer(value) {
+    answers[cues[cueIndex].id] = value;
+    const last = cueIndex === cues.length - 1;
+    if (!last) cueIndex += 1;
+    update(!last);
+    if (last) byId("confirm-title").focus();
+  }
+
+  byId("back").addEventListener("click", () => { cueIndex -= 1; showQuestion(true); });
+  byId("skip-check").addEventListener("click", () => answer("skip"));
+  jump.addEventListener("click", () => {
+    cueIndex = cues.findIndex(cue => cue.id === result.next_question.cue_id);
+    showQuestion(true);
   });
-  $("copy").addEventListener("click", async () => {
-    const json = state.traceJson;
-    $("copy-status").textContent = "";
+  byId("load-example").addEventListener("click", () => {
+    const selected = scenarios.find(scenario => scenario.id === examplePicker.value);
+    if (!selected) return;
+    example = selected;
+    answers = {...selected.answers};
+    cueIndex = 0;
+    clearPhoto();
+    update(true);
+  });
+  byId("reset").addEventListener("click", () => {
+    example = null;
+    examplePicker.value = "";
+    areaPicker.value = "Any";
+    answers = {};
+    cueIndex = 0;
+    clearPhoto();
+    update(true);
+  });
+  materialPicker.addEventListener("change", () => { confirmSelected.disabled = !materialPicker.value; });
+  confirmSelected.addEventListener("click", () => { if (materialPicker.value) setConfirmation(materialPicker.value); });
+  confirmBest.addEventListener("click", () => {
+    if (result.status === "suggestion") setConfirmation(result.candidates[0].id);
+  });
+  byId("unsure").addEventListener("click", () => setConfirmation(null, true));
+  areaPicker.addEventListener("change", () => { invalidateExport(); showBuyers(); });
+
+  const record = () => buildRecord({
+    datasetVersion: manifest.dataset_version, createdAt: new Date().toISOString(), synthetic: Boolean(example),
+    answers, result, confirmedMaterial: confirmed, area: areaPicker.value, offtakers,
+  });
+  const copyBox = byId("copy-text");
+  const copyLabel = byId("copy-label");
+  const exportStatus = byId("export-status");
+  let exportRevision = 0;
+
+  function invalidateExport() {
+    exportRevision += 1;
+    copyBox.hidden = copyLabel.hidden = true;
+    copyBox.value = "";
+    exportStatus.textContent = "";
+  }
+
+  byId("download").addEventListener("click", () => downloadJSON("material-identification.json", record()));
+  byId("copy").addEventListener("click", async () => {
+    invalidateExport();
+    const revision = exportRevision;
+    const json = JSON.stringify(record(), null, 2);
     try {
       await navigator.clipboard.writeText(json);
-      if (state.traceJson === json) $("copy-status").textContent = "Decision trace copied.";
+      if (revision === exportRevision) exportStatus.textContent = "Record copied.";
     } catch {
-      if (state.traceJson !== json) return;
-      $("trace-details").open = true;
-      $("copy-status").textContent = "Clipboard unavailable. Copy the JSON below or use Download decision trace.";
+      if (revision !== exportRevision) return;
+      copyBox.value = json;
+      copyBox.hidden = copyLabel.hidden = false;
+      copyBox.focus();
+      copyBox.select();
     }
   });
+  const printView = byId("print-view");
+  window.addEventListener("afterprint", () => { printView.hidden = true; printView.replaceChildren(); });
+  byId("print").addEventListener("click", () => {
+    printView.replaceChildren(element("h1", "Identification record"), element("p", DISCLAIMER),
+      element("pre", JSON.stringify(record(), null, 2)));
+    printView.hidden = false;
+    window.print();
+  });
 
-  let expandedForPrint = [];
-  window.addEventListener("beforeprint", () => {
-    expandedForPrint = [...$("results").querySelectorAll("details:not([open])")];
-    for (const details of expandedForPrint) details.open = true;
-  });
-  window.addEventListener("afterprint", () => {
-    for (const details of expandedForPrint) details.open = false;
-    expandedForPrint = [];
-  });
-  $("print").addEventListener("click", () => window.print());
-  for (const id of ["download", "copy", "print"]) $(id).disabled = false;
+  byId("tool").hidden = false;
+  byId("app-loading").hidden = true;
+  update();
 }
 
-async function main() {
-  try {
-    state.ds = await loadAll();
-  } catch (err) { showError($("results"), err); return; }
-  $("scope-list").replaceChildren(...state.ds.facts.not_decided_by_this_tool.map((n) => h("li", {}, h("strong", {}, n.topic + ". "), n.reason)));
-  $("dataset-info").textContent = `Dataset ${state.ds.manifest.dataset_version}, ${state.ds.records.length} records, fingerprint ${state.ds.digest.slice(0, 16)}\u2026`;
-  buildForm(); buildScenarios();
-  const m = /scenario=([\w-]+)/.exec(location.hash);
-  const s = m && state.ds.scenarios.find((x) => x.id === m[1]);
-  if (s) loadScenario(s);
-  else render();
-  wireResultActions();
-}
-main();
+Promise.all([loadDataset(), loadScenarios()])
+  .then(([dataset, scenarios]) => start(dataset, scenarios))
+  .catch(() => { byId("app-loading").textContent = "Material data could not load. Reopen this page while connected and try again."; });

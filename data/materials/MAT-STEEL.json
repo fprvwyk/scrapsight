@@ -1,0 +1,61 @@
+{
+  "id": "MAT-STEEL",
+  "name": "Steel",
+  "short_name": "Steel",
+  "category": "metal",
+  "aliases": [
+    "Tin-plated food cans"
+  ],
+  "cues": {
+    "item_form": {
+      "values": [
+        "can",
+        "pipe_tap_fitting",
+        "sheet_box_paper",
+        "other"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "look": {
+      "values": [
+        "silver_grey_metal",
+        "other"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "flex": {
+      "values": [
+        "hard_unbending"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "magnet": {
+      "values": [
+        "sticks"
+      ],
+      "weight": 3,
+      "hard": true
+    },
+    "weight_for_size": {
+      "values": [
+        "heavy"
+      ],
+      "weight": 1,
+      "hard": false
+    }
+  },
+  "handling_notes": [
+    "Empty food cans and handle cut edges carefully."
+  ],
+  "common_confusions": [
+    {
+      "material_id": "MAT-AL-CAN",
+      "cue_id": "magnet"
+    }
+  ],
+  "review_status": "draft-unreviewed",
+  "notes": "This profile covers common magnetic steel."
+}

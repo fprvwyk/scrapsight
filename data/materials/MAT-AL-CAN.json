@@ -1,0 +1,57 @@
+{
+  "id": "MAT-AL-CAN",
+  "name": "Aluminium cans",
+  "short_name": "Aluminium cans",
+  "category": "metal",
+  "aliases": [
+    "Aluminium drink cans"
+  ],
+  "cues": {
+    "item_form": {
+      "values": [
+        "can"
+      ],
+      "weight": 2,
+      "hard": true
+    },
+    "look": {
+      "values": [
+        "silver_grey_metal"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "flex": {
+      "values": [
+        "squeezable"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "magnet": {
+      "values": [
+        "no_stick"
+      ],
+      "weight": 2,
+      "hard": true
+    },
+    "weight_for_size": {
+      "values": [
+        "light"
+      ],
+      "weight": 2,
+      "hard": false
+    }
+  },
+  "handling_notes": [
+    "Empty cans and take care around sharp rims."
+  ],
+  "common_confusions": [
+    {
+      "material_id": "MAT-STEEL",
+      "cue_id": "magnet"
+    }
+  ],
+  "review_status": "draft-unreviewed",
+  "notes": "Some stainless items also fail to attract a magnet."
+}

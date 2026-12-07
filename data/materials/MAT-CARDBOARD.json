@@ -1,0 +1,43 @@
+{
+  "id": "MAT-CARDBOARD",
+  "name": "Cardboard",
+  "short_name": "Cardboard",
+  "category": "fibre",
+  "aliases": [
+    "Corrugated boxes"
+  ],
+  "cues": {
+    "item_form": {
+      "values": [
+        "sheet_box_paper"
+      ],
+      "weight": 2,
+      "hard": true
+    },
+    "look": {
+      "values": [
+        "brown_cardboard"
+      ],
+      "weight": 2,
+      "hard": false
+    },
+    "magnet": {
+      "values": [
+        "no_stick"
+      ],
+      "weight": 1,
+      "hard": true
+    }
+  },
+  "handling_notes": [
+    "Flatten boxes and keep them dry."
+  ],
+  "common_confusions": [
+    {
+      "material_id": "MAT-STEEL",
+      "cue_id": "magnet"
+    }
+  ],
+  "review_status": "draft-unreviewed",
+  "notes": "Wet or coated board may need separate sorting."
+}
