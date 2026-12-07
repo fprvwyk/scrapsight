@@ -31,13 +31,19 @@ async function download(progress) {
   const reader = res.body.getReader();
   const out = new Uint8Array(MODEL.bytes);
   let got = 0;
-  for (;;) {
-    const {done, value} = await reader.read();
-    if (done) break;
-    if (got + value.length > out.length) throw new Error("Model download larger than expected");
-    out.set(value, got);
-    got += value.length;
-    progress({phase: "download", loaded: got, total: MODEL.bytes});
+  try {
+    while (got < MODEL.bytes) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      if (got + value.length > out.length) throw new Error("Model download larger than expected");
+      out.set(value, got);
+      got += value.length;
+      progress({phase: "download", loaded: got, total: MODEL.bytes});
+    }
+  } finally {
+    // The pinned digest authenticates the complete file. A late stream close
+    // must not delay verification after we have received every expected byte.
+    reader.cancel().catch(() => {});
   }
   if (got !== MODEL.bytes) throw new Error("Model download incomplete");
   progress({phase: "verify"});
