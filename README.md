@@ -32,7 +32,7 @@ TrashNet shows single household items against white backgrounds. South African s
 
 ## Privacy and offline use
 
-Photos are processed on your device and never uploaded. On the first photo, the app downloads the model from Hugging Face (about 89 MB) and the model runtime (about 14 MB, from jsDelivr when the site does not serve it), both checked against fixed SHA-256 digests. Photo identification works offline once the app and model are cached. Manual checks work without the model. You can copy, download or print a record without the photo. There are no analytics. [Privacy](docs/PRIVACY.md)
+Photos are processed on your device and never uploaded. On the first photo, the app downloads the model from Hugging Face (about 89 MB) and the model runtime (about 4 MB compressed, or 14 MB with the fallback), both checked against fixed SHA-256 digests. Photo identification works offline once the app and model are cached. Manual checks work without the model. You can copy, download or print a record without the photo. There are no analytics. [Privacy](docs/PRIVACY.md)
 
 ## Sources and licences
 

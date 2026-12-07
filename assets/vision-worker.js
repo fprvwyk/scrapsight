@@ -8,9 +8,10 @@ const MODEL = {
   cache: "scrapsight-model-v1",
 };
 
-// The 14 MB WebAssembly runtime is served by the site when present (it is in the repo), otherwise
-// fetched from jsDelivr (same npm release). Either way it is checked against this SHA-256 before use.
+// Prefer the smaller gzip file. Keep the original runtime for browsers without
+// DecompressionStream and jsDelivr as a last resort. Verify the same decoded bytes.
 const RUNTIME = {
+  compressed: new URL("./vendor/ort/ort-wasm-simd-threaded.wasm.gz", import.meta.url).href,
   local: new URL("./vendor/ort/ort-wasm-simd-threaded.wasm", import.meta.url).href,
   cdn: "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.wasm",
   sha256: "06ba057753da3847e4c24f02d91ab133455b0817c69a44993a9a53a2146df9e3",
@@ -70,11 +71,16 @@ async function runtimeBytes(progress) {
   const hit = cache && await cache.match(RUNTIME.cdn);
   if (hit) return new Uint8Array(await hit.arrayBuffer());
   progress({phase: "runtime"});
-  for (const url of [RUNTIME.local, RUNTIME.cdn]) {
+  const sources = [RUNTIME.local, RUNTIME.cdn];
+  if (typeof DecompressionStream === "function") sources.unshift(RUNTIME.compressed);
+  for (const url of sources) {
     try {
       const res = await fetch(url, {credentials: "omit", referrerPolicy: "no-referrer"});
       if (!res.ok) continue;
-      const bytes = new Uint8Array(await res.arrayBuffer());
+      const body = url === RUNTIME.compressed
+        ? new Response(res.body.pipeThrough(new DecompressionStream("gzip")))
+        : res;
+      const bytes = new Uint8Array(await body.arrayBuffer());
       if (hex(await crypto.subtle.digest("SHA-256", bytes)) !== RUNTIME.sha256) continue;
       if (cache) {
         try { await cache.put(RUNTIME.cdn, new Response(bytes, {headers: {"content-type": "application/wasm"}})); } catch { /* still usable */ }
@@ -104,7 +110,11 @@ self.onmessage = async ({data}) => {
   try {
     if (type === "status") {
       let cached = false;
-      try { cached = !!(await (await caches.open(MODEL.cache)).match(MODEL.url)); } catch { cached = false; }
+      try {
+        const cache = await caches.open(MODEL.cache);
+        const entries = await Promise.all([cache.match(MODEL.url), cache.match(RUNTIME.cdn)]);
+        cached = entries.every(Boolean);
+      } catch { cached = false; }
       self.postMessage({id, type: "status", cached, bytes: MODEL.bytes});
       return;
     }
