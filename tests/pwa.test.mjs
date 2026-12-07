@@ -44,6 +44,10 @@ function worker() {
               installs.push(href);
             }
           },
+          put: async (href, response) => {
+            entries.set(href, Buffer.from(await response.arrayBuffer()));
+            installs.push(href);
+          },
           keys: async () => [...entries.keys()].map(href => ({url: href})),
           match: async (href, options) => {
             const key = options?.ignoreSearch ? href.split("?")[0] : href;
@@ -54,6 +58,11 @@ function worker() {
       },
     },
     fetch: async request => {
+      if (request.cache === "reload") {
+        // Install-time precache fetch: serve the file from disk, not counted as a runtime network call.
+        assert.ok(request.url.startsWith(scope));
+        return new Response(await readFile(new URL(request.url.slice(scope.length), root)));
+      }
       network.push(request.url);
       if (offline) throw new TypeError("Network unavailable");
       return new Response("Network response");
@@ -108,6 +117,8 @@ test("cached checks work offline and private URLs bypass the worker", async () =
   sim.goOffline();
   assert.match(await (await sim.request(url("./"), "navigate")).text(), /Identify the material/);
   assert.match(await (await sim.request(url("app.html?source=home"), "navigate")).text(), /Identify your material/);
+  assert.match(await (await sim.request(url("app"), "navigate")).text(), /Identify your material/, "clean URL /app");
+  assert.match(await (await sim.request(url("data"), "navigate")).text(), /Browse material data/, "clean URL /data");
   assert.equal((await (await sim.request(url("data/materials/MAT-PET.json"))).json()).id, "MAT-PET");
   assert.match(await (await sim.request(url("unknown"), "navigate")).text(), /Identify your material/);
   const nested = await sim.request(url("unknown/page"), "navigate");

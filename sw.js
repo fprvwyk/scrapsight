@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "open-material-id-";
-const CACHE_NAME = CACHE_PREFIX + "0.3.0-v1";
+const CACHE_NAME = CACHE_PREFIX + "0.3.0-v2";
 const PRECACHE = [
   "./index.html",
   "./app.html",
@@ -56,7 +56,16 @@ const shell = new Set(PRECACHE.map(scoped));
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(PRECACHE.map(path => new Request(scoped(path), {cache: "reload"})));
+    // Static hosts may answer a page with a redirect (for example app.html -> /app). Browsers refuse to use
+    // a redirected response for a navigation, so every response is stored as a clean copy.
+    await Promise.all(PRECACHE.map(async path => {
+      const response = await fetch(new Request(scoped(path), {cache: "reload"}));
+      if (!response.ok) throw new Error(`Could not cache ${path}`);
+      const clean = response.redirected
+        ? new Response(await response.blob(), {status: 200, statusText: "OK", headers: response.headers})
+        : response;
+      await cache.put(scoped(path), clean);
+    }));
     await self.skipWaiting();
   })());
 });
@@ -88,7 +97,10 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const home = url.origin + url.pathname === self.registration.scope;
-    const cached = await cache.match(home ? scoped("./index.html") : url.href, {ignoreSearch: navigation});
+    // Clean URLs: /app is served from the cached app.html, /data from data.html.
+    const lastSegment = url.pathname.split("/").pop();
+    const cleanPage = navigation && lastSegment && !lastSegment.includes(".") ? scoped(`./${lastSegment}.html`) : null;
+    const cached = await cache.match(home ? scoped("./index.html") : (cleanPage && shell.has(cleanPage) ? cleanPage : url.href), {ignoreSearch: navigation});
     if (cached) return cached;
     try {
       return await fetch(request);
