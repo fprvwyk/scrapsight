@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-07",
+  "measured_with": "Headless Chrome 156.0.8078.47, Chromium WASM, assets/vision.js and assets/vision-worker.js",
+  "encoder_revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+  "prompts_version": "0.4.0",
+  "method": "Full photos, app centre crop and frozen text embeddings; rank all 13 app labels, count matching top-1 and top-3.",
+  "datasets": {
+    "plastics": {
+      "name": "Drinking Waste Classification v2",
+      "source": "https://www.kaggle.com/datasets/arkadiyhacks/drinking-waste-classification",
+      "licence": "CC0 1.0 (archive listing; the archive may contain reused images)",
+      "split": "Deterministic sample of 60 unique raw JPEGs per supported resin, no official split used.",
+      "class_labels": {
+        "HDPEM": "MAT-HDPE",
+        "PET": "MAT-PET"
+      },
+      "overall": {
+        "n": 120,
+        "top1": 73,
+        "top3": 107
+      },
+      "groups": {
+        "HDPEM": {
+          "n": 60,
+          "top1": 16,
+          "top3": 48
+        },
+        "PET": {
+          "n": 60,
+          "top1": 57,
+          "top3": 59
+        }
+      }
+    },
+    "ewaste": {
+      "name": "E Waste Image Dataset v1",
+      "source": "https://www.kaggle.com/datasets/akshat103/e-waste-image-dataset",
+      "licence": "Apache-2.0 (Kaggle dataset API listing)",
+      "split": "Complete supplied test split, 30 images per source class. All are positive examples.",
+      "overall": {
+        "n": 300,
+        "top1": 129,
+        "top3": 193
+      },
+      "groups": {
+        "Battery": {
+          "n": 30,
+          "top1": 7,
+          "top3": 13
+        },
+        "Keyboard": {
+          "n": 30,
+          "top1": 19,
+          "top3": 23
+        },
+        "Microwave": {
+          "n": 30,
+          "top1": 17,
+          "top3": 23
+        },
+        "Mobile": {
+          "n": 30,
+          "top1": 10,
+          "top3": 17
+        },
+        "Mouse": {
+          "n": 30,
+          "top1": 11,
+          "top3": 19
+        },
+        "PCB": {
+          "n": 30,
+          "top1": 29,
+          "top3": 30
+        },
+        "Player": {
+          "n": 30,
+          "top1": 11,
+          "top3": 21
+        },
+        "Printer": {
+          "n": 30,
+          "top1": 5,
+          "top3": 13
+        },
+        "Television": {
+          "n": 30,
+          "top1": 18,
+          "top3": 27
+        },
+        "Washing Machine": {
+          "n": 30,
+          "top1": 2,
+          "top3": 7
+        }
+      }
+    }
+  }
+}

@@ -51,6 +51,7 @@ const PRECACHE = [
   "./model/prompts.json",
   "./model/text-embeddings.json",
   "./model/accuracy-trashnet.json",
+  "./model/accuracy-exact.json",
 ];
 
 const scoped = path => new URL(path, self.registration.scope).href;

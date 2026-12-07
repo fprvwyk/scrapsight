@@ -132,7 +132,29 @@ function start({manifest, cues, materials, buyers}) {
   byId("manual").addEventListener("click", openChecks);
   byId("manual-after-error").addEventListener("click", openChecks);
 
+  let exactAccuracy;
+
+  function showExactAccuracy(top) {
+    const target = byId("exact-accuracy");
+    target.hidden = true;
+    const groups = {"MAT-PET": "PET", "MAT-HDPE": "HDPEM", "MAT-EWASTE": "e-waste"};
+    const group = groups[top.id];
+    if (!group) return;
+
+    const revision = request;
+    exactAccuracy ??= read("model/accuracy-exact.json");
+    exactAccuracy.then(({datasets}) => {
+      if (revision !== request) return;
+      const dataset = group === "e-waste" ? datasets.ewaste : datasets.plastics;
+      const row = group === "e-waste" ? dataset.overall : dataset.groups[group];
+      const name = group === "HDPEM" ? "HDPE milk bottles" : group;
+      target.textContent = `In ${dataset.name}, ${row.top1} of ${row.n} known ${name} examples ranked first and ${row.top3} appeared in the top three. Local scrap accuracy still needs testing.`;
+      target.hidden = false;
+    }).catch(() => { exactAccuracy = undefined; });
+  }
+
   function showAccuracy(top) {
+    showExactAccuracy(top);
     const bucket = top.confidence < 0.5 ? "<50%" : top.confidence < 0.8 ? "50-80%" : ">=80%";
     const target = byId("accuracy-summary");
     const revision = request;

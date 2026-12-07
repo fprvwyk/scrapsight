@@ -35,9 +35,10 @@ const root = new URL("../", import.meta.url);
 const source = path => readFile(new URL(path, root), "utf8");
 
 async function appSession({predictions, failFirst = false}) {
-  const [html, helpers, app, dataset, accuracy] = await Promise.all([
+  const [html, helpers, app, dataset, accuracy, exactAccuracy] = await Promise.all([
     source("app.html"), source("assets/dom.js"), source("assets/demo.js"), loadDataset(),
     source("model/accuracy-trashnet.json").then(JSON.parse),
+    source("model/accuracy-exact.json").then(JSON.parse),
   ]);
   const nodes = new Map(Array.from(html.matchAll(/<[^>]+\sid="([^"]+)"[^>]*>/g), ([tag, id]) => {
     const node = new Node();
@@ -67,7 +68,7 @@ async function appSession({predictions, failFirst = false}) {
     navigator: {clipboard: {writeText: async () => { throw new Error("Clipboard unavailable"); }}},
     localStorage: {getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value)},
     loadDataset: async () => dataset,
-    read: async path => path.includes("accuracy") ? accuracy : {},
+    read: async path => path.includes("accuracy-exact") ? exactAccuracy : path.includes("accuracy") ? accuracy : {},
     modelStatus: async () => ({cached: attempts > 0}),
     identifyPhoto: async (_file, _embeddings, onProgress) => {
       attempts++;
@@ -117,6 +118,7 @@ test("photo results require confirmation and export the chosen material without 
   assert.equal(node("predictions").children.length, 3);
   assert.match(node("predictions").text, /PET — 82% model confidence/);
   assert.match(node("accuracy-summary").text, /96% of the time \(144 of 150\)/);
+  assert.match(node("exact-accuracy").text, /57 of 60 known PET examples ranked first and 59 appeared in the top three/);
   assert.equal(node("buyer-panel").hidden, true);
 
   node("predictions").children[1].children[0].click();

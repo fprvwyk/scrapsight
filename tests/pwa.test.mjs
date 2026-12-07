@@ -110,7 +110,7 @@ test("precache paths exist and include the app shell, icons and entire dataset",
     ...manifest.materials.map(id => `data/materials/${id}.json`),
     manifest.buyers, "schema/buyer.schema.json", "engine/buyers.mjs", "assets/vision.js", "assets/vision-worker.js",
     "assets/vendor/ort/ort.wasm.min.mjs", "assets/vendor/ort/ort-wasm-simd-threaded.mjs",
-    "model/prompts.json", "model/text-embeddings.json", "model/accuracy-trashnet.json",
+    "model/prompts.json", "model/text-embeddings.json", "model/accuracy-trashnet.json", "model/accuracy-exact.json",
   ];
   for (const path of paths) assert.ok(sim.installs.includes(url(path)), path);
 });
