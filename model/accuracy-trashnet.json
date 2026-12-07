@@ -1,0 +1,123 @@
+{
+ "model": "Xenova/clip-vit-base-patch32, onnx/vision_model_quantized.onnx (8-bit, MIT licence), pinned to commit 6b7c523703ae26e39be4b03774966f8571c7f523; text embeddings precomputed once with text_model.onnx (fp32)",
+ "prompts_version": "0.4.0",
+ "dataset": "TrashNet dataset-resized, Gary Thung and Mindy Yang (2016), MIT licence, https://github.com/garythung/trashnet",
+ "dataset_limits": "Single household items photographed on a white background in the USA, 512x384 px. Six classes only (cardboard, glass, metal, paper, plastic, trash). Not South African scrap, not piles, yards, wire bundles or dirty material, and no e-waste class.",
+ "protocol": "Zero-shot, no training on TrashNet. Prompts were revised using only the train and validation images, then frozen. Scored once on the official held-out test list (one-indexed-files-notrash_test.txt: 431 images, 402 in the five scored classes). A photo counts as correct when the top material's family matches the TrashNet class (PET, HDPE, LDPE, PP -> plastic; aluminium cans, steel, copper, brass -> metal). Trash images are reported separately and are not in the headline figure.",
+ "measured_with": "The site's own browser code (assets/vision.js and assets/vision-worker.js, onnxruntime-web WASM) in headless Chrome, 2026-12-07",
+ "test": {
+  "top1_family_accuracy": 0.739,
+  "correct": 297,
+  "n": 402,
+  "top3_family_accuracy": 0.943,
+  "per_class": {
+   "cardboard": {
+    "correct": 53,
+    "n": 70,
+    "accuracy": 0.757
+   },
+   "glass": {
+    "correct": 55,
+    "n": 82,
+    "accuracy": 0.671
+   },
+   "metal": {
+    "correct": 51,
+    "n": 68,
+    "accuracy": 0.75
+   },
+   "paper": {
+    "correct": 68,
+    "n": 108,
+    "accuracy": 0.63
+   },
+   "plastic": {
+    "correct": 70,
+    "n": 74,
+    "accuracy": 0.946
+   },
+   "trash": {
+    "correct": 4,
+    "n": 29,
+    "accuracy": 0.138
+   }
+  },
+  "by_confidence": {
+   "50-80%": {
+    "correct": 101,
+    "n": 151,
+    "accuracy": 0.669
+   },
+   "<50%": {
+    "correct": 52,
+    "n": 101,
+    "accuracy": 0.515
+   },
+   ">=80%": {
+    "correct": 144,
+    "n": 150,
+    "accuracy": 0.96
+   }
+  },
+  "confusions": [
+   [
+    "paper",
+    "plastic",
+    32
+   ],
+   [
+    "glass",
+    "plastic",
+    24
+   ],
+   [
+    "trash",
+    "plastic",
+    17
+   ],
+   [
+    "metal",
+    "plastic",
+    13
+   ],
+   [
+    "cardboard",
+    "paper",
+    11
+   ],
+   [
+    "trash",
+    "paper",
+    6
+   ],
+   [
+    "paper",
+    "cardboard",
+    6
+   ],
+   [
+    "cardboard",
+    "plastic",
+    5
+   ]
+  ]
+ },
+ "node_crosscheck": {
+  "note": "Same model and prompts run in Node.js with transformers.js preprocessing; small differences come from image resizing.",
+  "top1_family_accuracy": 0.744,
+  "correct": 299,
+  "n": 402,
+  "top3_family_accuracy": 0.95
+ },
+ "untuned_prompts_baseline": {
+  "note": "First prompt set, before revision on train+val, Node.js, same test list",
+  "top1_family_accuracy": 0.637
+ },
+ "trash_class": {
+  "note": "TrashNet trash images in the test list; correct means the model chose 'Other / not recyclable'.",
+  "correct": 4,
+  "n": 29
+ },
+ "not_measured": "Exact-material accuracy (PET vs HDPE vs LDPE vs PP; aluminium vs steel vs copper vs brass) and e-waste accuracy are not yet measured: TrashNet has only family-level labels and no e-waste class.",
+ "evaluated": "2026-12-07"
+}

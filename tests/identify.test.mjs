@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import {spawnSync} from "node:child_process";
 import {loadDataset} from "../engine/node.mjs";
-import {identify, matchOfftakers, buildRecord} from "../engine/identify.mjs";
+import {identify, buildRecord} from "../engine/identify.mjs";
 
-const {materials, offtakers, manifest, scenarios} = await loadDataset();
+const {materials, manifest, scenarios} = await loadDataset();
 
 for (const scenario of scenarios) {
   test(`synthetic: ${scenario.label}`, () => {
@@ -49,33 +49,26 @@ test("contradictory hard answers can leave no material", () => {
   assert.equal(noMatch.next_question, null);
 });
 
-test("sample buyers are sorted by selected area then name", () => {
-  const ids = (material, area) => matchOfftakers([...offtakers].reverse(), material, area).map(buyer => buyer.id);
-  assert.deepEqual(ids("MAT-PET", "Durban"), ["SAMPLE-OT-C", "SAMPLE-OT-A", "SAMPLE-OT-F"]);
-  assert.deepEqual(ids("MAT-PET", "Any"), ["SAMPLE-OT-A", "SAMPLE-OT-C", "SAMPLE-OT-F"]);
-  assert.ok(matchOfftakers(offtakers, "MAT-PET", "Bloemfontein").every(buyer => buyer.area !== "Bloemfontein"));
-  assert.deepEqual(matchOfftakers([{...offtakers[0], is_sample: false}], "MAT-PET", "Any"), []);
-});
-
 test("record contains only explicit confirmation and leaves photos out", () => {
   const answers = scenarios[0].answers;
   const input = {
     datasetVersion: manifest.dataset_version, createdAt: "2027-06-01T00:00:00Z", synthetic: true,
-    answers, result: identify(materials, answers), area: "Durban", offtakers,
+    answers, result: identify(materials, answers), province: "KwaZulu-Natal",
+    predictions: [{id: "MAT-PET", confidence: 0.82}],
   };
   const pending = buildRecord(input);
   assert.equal(pending.user_confirmed_material, null);
-  assert.deepEqual(pending.matched_sample_offtaker_ids, []);
+  assert.equal(pending.model_confidence, null);
   const confirmed = buildRecord({...input, confirmedMaterial: "MAT-PET", photo: "blob:private"});
   assert.equal(confirmed.user_confirmed_material, "MAT-PET");
   assert.equal(confirmed.synthetic, true);
   assert.equal(confirmed.created_at, input.createdAt);
   assert.equal(confirmed.photo_included, false);
   assert.doesNotMatch(JSON.stringify(confirmed), /blob:private/);
-  assert.equal(confirmed.matched_sample_offtaker_ids[0], "SAMPLE-OT-C");
+  assert.equal(confirmed.model_confidence, 0.82);
 });
 
-test("all data files pass schema, vocabulary and sample checks", () => {
+test("all data files pass schema, vocabulary and buyer checks", () => {
   const checked = spawnSync("python3", ["scripts/validate.py"], {
     cwd: new URL("../", import.meta.url), encoding: "utf8",
   });

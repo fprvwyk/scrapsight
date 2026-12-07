@@ -1,20 +1,34 @@
-# Data formats
+# ScrapSight data
 
-The dataset is versioned in `data/manifest.json`, which lists material and fictional buyer IDs alongside the sample notice. The filename of each record matches its ID.
+The versioned manifest lists 12 material profiles and points to the buyers directory. Each material profile has a draft review status, aliases, expected manual check answers, handling notes and common confusions. [Dataset manifest](../data/manifest.json)
 
-| Format | Fields |
-| --- | --- |
-| Cue vocabulary | Ordered cue objects with `id`, `question`, optional `hint` and ordered `values`. Each value has an `id`, `label` and optional `help`. Resin codes are strings. Each cue accepts the implicit value `skip`. |
-| Material | `id`, `name`, `short_name`, `category`, `aliases`, `cues`, `handling_notes`, `common_confusions`, `review_status` and `notes`. Subtypes are defined for e-waste. |
-| Material cue | A vocabulary-keyed profile with expected `values`, `weight` from 1 to 4, `hard` and optional `neutral_values`. |
-| Common confusion | `material_id` for a nearby possibility and `cue_id` for a check that can separate them. |
-| Sample buyer | `id`, fictional `name`, `is_sample: true`, city `area`, `materials_accepted`, `prep_notes`, `contact`, `price_info` and `sample_notice`. The contact and price fields contain fixed display notices. |
-| Identification record | `record_version`, `engine_version`, `dataset_version`, caller-supplied `created_at`, `synthetic`, `synthetic_notice`, `answers`, `result`, `user_confirmed_material`, `area`, `matched_sample_offtaker_ids`, `photo_included`, `photo_note` and `disclaimer`. |
+## Buyers directory
 
-The answer map pairs cue IDs with value IDs. The exported result includes status, confidence, answered count, candidate IDs and scores, and the next question when available. Confirmation stays null until the user explicitly chooses a material. The sample buyer IDs follow the on-screen order and are empty until confirmation. `photo_included` is always false.
+The directory contains 49 South African buyer and processor listings, compiled from public business websites and official industry listings. These include the PETCO buy-back centre list, Mpact branch pages and the WastePlan buy-back page; one depot note cites the Metal Recyclers Association member locator. Each entry links to its source. Every source page was loaded on 2026-12-07, and the phone and email details were matched against it. A blank field means the information could not be found. Staff-named personal email addresses were left out on purpose. [Directory data](../data/buyers/za-buyers.json)
 
-All profiles are `draft-unreviewed`. All checked-in examples are synthetic. The directory is SAMPLE/FICTIONAL. Data records, schemas and documentation use [CC BY 4.0](../LICENSE-DATA).
+> Compiled from public listings, not endorsed. Confirm prices and requirements directly.
 
-## Continuous integration
+The selected province appears first, with buyers A–Z by name. Other listings appear A–Z by province, then by name. There is no paid ranking. Businesses linked to the author are not listed to avoid conflicts of interest.
 
-`ci/github-actions-ci.yml` is a ready-to-use GitHub Actions workflow that runs `scripts/check.sh`. To enable it, copy it to `.github/workflows/ci.yml` (that step needs a token with the `workflow` permission, so it is left for the maintainer).
+To request a correction or removal, open a GitHub issue with the listing ID or name and town. Include a public source URL for any corrected details. [GitHub issues](https://github.com/fprvwyk/scrapsight/issues)
+
+## Buyer counts by material
+
+A buyer can appear under more than one material.
+
+| Material | Buyer listings |
+| --- | ---: |
+| PET | 14 |
+| HDPE | 12 |
+| LDPE film | 8 |
+| PP | 11 |
+| Aluminium cans | 12 |
+| Steel | 17 |
+| Copper wire or pipe | 16 |
+| Brass | 15 |
+| Cardboard | 15 |
+| Paper | 17 |
+| Glass | 9 |
+| E-waste | 20 |
+
+The directory, material profiles and schemas are licensed under [CC BY 4.0](../LICENSE-DATA).

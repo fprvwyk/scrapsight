@@ -11,7 +11,7 @@ const url = path => new URL(path, scope).href;
 
 function worker() {
   const listeners = new Map();
-  const cachesByName = new Map([["scrapsight-old", new Map()], ["unrelated", new Map()]]);
+  const cachesByName = new Map([["scrapsight-old", new Map()], ["unrelated", new Map()], ["scrapsight-model-v1", new Map()]]);
   const installs = [];
   const network = [];
   let offline = false;
@@ -97,6 +97,8 @@ test("precache paths exist and include the app shell, icons and entire dataset",
   assert.ok(sim.activated());
   assert.equal(sim.cachesByName.has("scrapsight-old"), false);
   assert.equal(sim.cachesByName.has("unrelated"), true);
+  assert.equal(sim.cachesByName.has("scrapsight-model-v1"), true);
+  assert.equal(sim.cachesByName.has("scrapsight-0.4.0-v1"), true);
 
   const {manifest} = await loadDataset();
   const pwa = JSON.parse(await readFile(new URL("manifest.webmanifest", root), "utf8"));
@@ -106,7 +108,9 @@ test("precache paths exist and include the app shell, icons and entire dataset",
     "engine/identify.mjs", "schema/cues.json", "examples/scenarios.json", "data/manifest.json",
     ...pwa.icons.map(icon => icon.src),
     ...manifest.materials.map(id => `data/materials/${id}.json`),
-    ...manifest.offtakers.map(id => `data/offtakers/${id}.json`),
+    manifest.buyers, "schema/buyer.schema.json", "engine/buyers.mjs", "assets/vision.js", "assets/vision-worker.js",
+    "assets/vendor/ort/ort.wasm.min.mjs", "assets/vendor/ort/ort-wasm-simd-threaded.mjs",
+    "model/prompts.json", "model/text-embeddings.json", "model/accuracy-trashnet.json",
   ];
   for (const path of paths) assert.ok(sim.installs.includes(url(path)), path);
 });
@@ -140,3 +144,15 @@ test("navigations prefer the network when it is available", async () => {
   assert.ok(sim.network.includes(url("app")));
 });
 
+
+test("the WASM runtime is cached on demand and model requests bypass the service worker", async () => {
+  const sim = worker();
+  const wasm = url("assets/vendor/ort/ort-wasm-simd-threaded.wasm");
+  await sim.event("install");
+  assert.ok(!sim.installs.includes(wasm));
+  assert.equal(await (await sim.request(wasm)).text(), "Network response");
+  sim.goOffline();
+  assert.equal(await (await sim.request(wasm)).text(), "Network response");
+  assert.deepEqual(sim.network, [wasm]);
+  assert.equal(await sim.request("https://huggingface.co/model.onnx"), undefined);
+});

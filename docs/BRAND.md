@@ -1,6 +1,6 @@
 # ScrapSight brand
 
-Early prototype · synthetic examples · sample buyers only
+Working prototype · on-device photo ID
 
 The cream scan frame sits on a rounded deep-green tile. Inside it, a branching mark ends in a check and an open ring for an unsure answer.
 

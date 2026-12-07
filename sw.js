@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "scrapsight-";
-const CACHE_NAME = CACHE_PREFIX + "0.3.1-v1";
+const CACHE_NAME = CACHE_PREFIX + "0.4.0-v1";
 const PRECACHE = [
   "./index.html",
   "./app.html",
@@ -40,18 +40,23 @@ const PRECACHE = [
   "./data/materials/MAT-PET.json",
   "./data/materials/MAT-PP.json",
   "./data/materials/MAT-STEEL.json",
-  "./data/offtakers/SAMPLE-OT-A.json",
-  "./data/offtakers/SAMPLE-OT-B.json",
-  "./data/offtakers/SAMPLE-OT-C.json",
-  "./data/offtakers/SAMPLE-OT-D.json",
-  "./data/offtakers/SAMPLE-OT-E.json",
-  "./data/offtakers/SAMPLE-OT-F.json",
-  "./data/offtakers/SAMPLE-OT-G.json",
-  "./data/offtakers/SAMPLE-OT-H.json"
+  "./data/materials/MAT-PAPER.json",
+  "./data/buyers/za-buyers.json",
+  "./schema/buyer.schema.json",
+  "./engine/buyers.mjs",
+  "./assets/vision.js",
+  "./assets/vision-worker.js",
+  "./assets/vendor/ort/ort.wasm.min.mjs",
+  "./assets/vendor/ort/ort-wasm-simd-threaded.mjs",
+  "./model/prompts.json",
+  "./model/text-embeddings.json",
+  "./model/accuracy-trashnet.json",
 ];
 
 const scoped = path => new URL(path, self.registration.scope).href;
 const shell = new Set(PRECACHE.map(scoped));
+const wasm = scoped("./assets/vendor/ort/ort-wasm-simd-threaded.wasm");
+const modelCache = "scrapsight-model-v1";
 
 const PAGE_ALIASES = {
   [scoped("./")]: [scoped("./"), scoped("./index.html")],
@@ -114,7 +119,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME && key !== modelCache).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -134,7 +139,8 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin || !/^https?:$/.test(url.protocol)) return;
   const navigation = isNavigation(request, url);
-  if (!navigation && !shell.has(url.href) && !shell.has(url.origin + url.pathname)) return;
+  const asset = url.origin + url.pathname;
+  if (!navigation && !shell.has(asset) && asset !== wasm) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -153,10 +159,12 @@ self.addEventListener("fetch", event => {
         throw error;
       }
     }
-    const cached = await cache.match(url.href, {ignoreSearch: true});
+    const cached = await cache.match(asset);
     if (cached) return cached;
     const fresh = await fetch(request);
-    if (fresh.ok) await cache.put(url.href, fresh.clone());
+    if (fresh.ok) {
+      try { await cache.put(asset, fresh.clone()); } catch { /* storage unavailable */ }
+    }
     return fresh;
   })());
 });

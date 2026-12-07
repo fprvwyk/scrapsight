@@ -1,6 +1,5 @@
-export const ENGINE_VERSION = "0.3.0";
-export const DISCLAIMER = "Early prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.";
-export const AREAS = ["Cape Town", "Johannesburg", "Durban", "Gqeberha", "Bloemfontein"];
+export const ENGINE_VERSION = "0.4.0";
+export const DISCLAIMER = "Working prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.";
 
 const cueLabels = {
   item_form: "Item shape",
@@ -98,30 +97,23 @@ export function identify(materials, answers) {
   };
 }
 
-export function matchOfftakers(offtakers, materialId, area) {
-  return offtakers.filter(buyer => buyer.is_sample === true && buyer.materials_accepted.includes(materialId))
-    .sort((a, b) => Number(b.area === area) - Number(a.area === area) || alphabetical(a.name, b.name));
-}
-
-export function buildRecord({datasetVersion, createdAt, synthetic = false, answers, result, confirmedMaterial = null, area = "Any", offtakers = []}) {
+export function buildRecord({datasetVersion, createdAt, synthetic = false, answers, result, predictions = [], confirmedMaterial = null, province = null}) {
   return {
-    record_version: "1.0.0",
+    record_version: "2.0.0",
     engine_version: ENGINE_VERSION,
     dataset_version: datasetVersion,
     created_at: createdAt,
     synthetic,
-    synthetic_notice: synthetic ? "Contains answers from a synthetic example." : "Answers entered by the user.",
     answers: {...answers},
-    result: {
-      status: result.status, confidence: result.confidence, answered_count: result.answered_count,
+    checks: result?.answered_count ? {
+      status: result.status,
       candidates: result.candidates.map(({id, score}) => ({id, score})),
-      next_question: result.next_question,
-    },
+    } : null,
     user_confirmed_material: confirmedMaterial,
-    area,
-    matched_sample_offtaker_ids: matchOfftakers(offtakers, confirmedMaterial, area).map(buyer => buyer.id),
+    model_confidence: predictions.find(({id}) => id === confirmedMaterial)?.confidence ?? null,
+    photo_predictions: predictions.slice(0, 3).map(({id, confidence}) => ({id, confidence})),
+    province,
     photo_included: false,
-    photo_note: "photos never leave the device and are not part of this record",
     disclaimer: DISCLAIMER,
   };
 }

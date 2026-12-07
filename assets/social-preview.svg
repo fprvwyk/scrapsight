@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img">
   <title>ScrapSight</title>
-  <desc>Identify the material. Find a buyer. Know when you're not sure. Early prototype · synthetic examples · sample buyers only</desc>
+  <desc>Identify the material. Find a buyer. Know when you're not sure. Working prototype · on-device photo ID</desc>
   <rect width="1280" height="640" fill="#f7f3ea"/>
   <rect x="36" y="36" width="1208" height="568" rx="24" fill="none" stroke="#d3c9b3" stroke-width="2"/>
   <g transform="translate(96 83) scale(1.375)"><rect width="64" height="64" rx="13" fill="#1f4a3a"/>
@@ -16,6 +16,6 @@
     <tspan x="96">Identify the material. Find a buyer.</tspan>
     <tspan x="96" dy="79">Know when you're not sure.</tspan>
   </text>
-  <rect x="96" y="490" width="930" height="58" rx="29" fill="#7a2e0e"/>
-  <text x="121" y="528" fill="#fff8ee" font-family="DejaVu Serif" font-size="26" font-weight="600">Early prototype · synthetic examples · sample buyers only</text>
+  <rect x="96" y="490" width="620" height="58" rx="29" fill="#7a2e0e"/>
+  <text x="121" y="528" fill="#fff8ee" font-family="DejaVu Serif" font-size="26" font-weight="600">Working prototype · on-device photo ID</text>
 </svg>

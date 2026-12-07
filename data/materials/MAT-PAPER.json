@@ -1,0 +1,62 @@
+{
+  "id": "MAT-PAPER",
+  "name": "Paper",
+  "short_name": "Paper",
+  "category": "fibre",
+  "aliases": [
+    "Office paper",
+    "White paper",
+    "Newspaper",
+    "Magazines"
+  ],
+  "cues": {
+    "item_form": {
+      "values": [
+        "sheet_box_paper"
+      ],
+      "weight": 2,
+      "hard": true
+    },
+    "look": {
+      "values": [
+        "white_milky_natural",
+        "coloured_opaque",
+        "other"
+      ],
+      "weight": 1,
+      "hard": false
+    },
+    "flex": {
+      "values": [
+        "bends_easily"
+      ],
+      "weight": 2,
+      "hard": false
+    },
+    "magnet": {
+      "values": [
+        "no_stick"
+      ],
+      "weight": 1,
+      "hard": true
+    },
+    "float_in_water": {
+      "values": [
+        "floats"
+      ],
+      "weight": 1,
+      "hard": false
+    }
+  },
+  "handling_notes": [
+    "Keep paper dry and separate it from cardboard. Check whether the buyer accepts glossy magazines."
+  ],
+  "common_confusions": [
+    {
+      "material_id": "MAT-CARDBOARD",
+      "cue_id": "flex"
+    }
+  ],
+  "review_status": "draft-unreviewed",
+  "notes": "Ordinary paper bends and tears easily and has no corrugated layer. A dry scrap may float briefly before it soaks through."
+}

@@ -1,5 +1,5 @@
 import {loadDataset} from "./data.js";
-import {buyerCard, downloadJSON, element, list} from "./dom.js";
+import {addOption, downloadJSON, element, list, setupProvincePicker, showBuyers} from "./dom.js";
 
 function cueTable(material, vocabulary) {
   const table = element("table");
@@ -28,7 +28,7 @@ function cueTable(material, vocabulary) {
 }
 
 function show(dataset) {
-  const {manifest, cues, materials, offtakers} = dataset;
+  const {manifest, cues, materials, buyers} = dataset;
   const byId = id => document.getElementById(id);
   const materialById = new Map(materials.map(material => [material.id, material]));
   for (const material of materials) {
@@ -48,7 +48,25 @@ function show(dataset) {
     byId("cues").append(section);
   }
   byId("cues").prepend(element("p", "Every check can be skipped. Unreadable codes, untested checks and unsure weights add no evidence."));
-  byId("directory").append(element("p", manifest.sample_data_notice), ...offtakers.map(buyer => buyerCard(buyer, materialById)));
+  const materialFilter = byId("directory-material");
+  const provinceFilter = byId("directory-province");
+  byId("directory-label").textContent = buyers.label;
+
+  function renderDirectory() {
+    const local = buyers.entries.filter(buyer => !provinceFilter.value || buyer.province === provinceFilter.value);
+    byId("buyer-counts").replaceChildren(...materials.map(material => {
+      const count = local.filter(buyer => buyer.materials.includes(material.id)).length;
+      return element("li", `${material.name} · ${count}`);
+    }));
+    const count = showBuyers(byId("directory"), local, materialFilter.value, provinceFilter.value);
+    byId("directory-count").textContent = `${count} ${count === 1 ? "buyer" : "buyers"}`;
+  }
+
+  for (const material of materials) addOption(materialFilter, material.name, material.id);
+  materialFilter.addEventListener("change", renderDirectory);
+  setupProvincePicker(provinceFilter, "", renderDirectory);
+  renderDirectory();
+  byId("buyer-directory").hidden = false;
   byId("data-status").textContent = `Dataset version ${manifest.dataset_version}`;
   const download = byId("download-data");
   download.disabled = false;

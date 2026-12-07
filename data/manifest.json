@@ -1,5 +1,5 @@
 {
-  "dataset_version": "0.3.0-draft",
+  "dataset_version": "0.4.0-draft",
   "materials": [
     "MAT-PET",
     "MAT-HDPE",
@@ -10,18 +10,9 @@
     "MAT-COPPER",
     "MAT-BRASS",
     "MAT-CARDBOARD",
+    "MAT-PAPER",
     "MAT-GLASS",
     "MAT-EWASTE"
   ],
-  "offtakers": [
-    "SAMPLE-OT-A",
-    "SAMPLE-OT-B",
-    "SAMPLE-OT-C",
-    "SAMPLE-OT-D",
-    "SAMPLE-OT-E",
-    "SAMPLE-OT-F",
-    "SAMPLE-OT-G",
-    "SAMPLE-OT-H"
-  ],
-  "sample_data_notice": "SAMPLE / FICTIONAL directory. All example inputs are synthetic."
+  "buyers": "data/buyers/za-buyers.json"
 }

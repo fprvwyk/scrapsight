@@ -61,8 +61,7 @@ legend { font-weight: 750; }
 .result { background: var(--plain-bg); padding: 1rem; border-radius: .7rem; margin-top: 1rem; }
 .badge { display: inline-block; width: fit-content; padding: .25rem .6rem; border-radius: .45rem; background: var(--ok-bg); color: var(--ok-ink); font-weight: 750; }
 .badge[data-confidence="not_sure"], .badge[data-confidence="low"] { background: var(--ab-bg); color: var(--ab-ink); }
-.sample { background: var(--banner-bg); color: var(--banner-fg); }
-.examples, .material-card { border-bottom: 1px solid var(--line); padding-block: .35rem; }
+.material-card { border-bottom: 1px solid var(--line); padding-block: .35rem; }
 summary { cursor: pointer; padding-block: .55rem; font-weight: 700; }
 .buyer { margin: .75rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .55rem; }
 table { width: 100%; border-collapse: collapse; margin-block: .75rem; }
@@ -84,3 +83,23 @@ thead { background: var(--paper-2); }
   body { background: white; color: black; }
   #print-view pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  clip-path: inset(50%);
+}
+.file-input + label { margin: 0; }
+.file-input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }
+progress, meter { display: block; width: 100%; accent-color: var(--accent); }
+.predictions { padding-inline-start: 1.5rem; }
+.predictions li + li { margin-top: .85rem; }
+.predictions meter { margin-top: .25rem; }
+.predictions button { width: 100%; }
+.directory-label { background: var(--plain-bg); padding: .75rem; border-radius: .5rem; font-weight: 700; }
+.buyer h4 { margin: 0; font-size: 1.1rem; color: var(--accent); }
+.source-link { font-size: .9rem; overflow-wrap: anywhere; }

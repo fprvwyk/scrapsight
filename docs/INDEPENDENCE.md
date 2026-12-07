@@ -1,17 +1,7 @@
 # Independence
 
-ScrapSight is a personal open-source concept with an early prototype. Francois Pieter Retief van Wyk is Business Development Manager at Circular Edge (since January 2025). The dataset contains no company or client data.
+ScrapSight is a personal open-source project. Businesses linked to the author are not listed in its buyer directory to avoid conflicts of interest.
 
-## Neutral matching
+The directory is compiled from public listings. Matching buyers in the selected province appear first, A–Z by name. Other buyers appear by province and then name. There is no paid placement or ranking by commission. [Directory sources and corrections](DATA.md)
 
-The directory is SAMPLE/FICTIONAL. It filters by the material the user confirms. Entries in the selected area come first, then names A–Z within each group. When Any is selected the tool sorts all matches A–Z. There is no paid placement or ranking by commission.
-
-Real offtakers would have to opt in themselves with written consent and verifiable details through a separate reviewed process. Participation and terms for updates or removal would be agreed before publishing.
-
-## Open governance questions
-
-Long-term ownership, stewardship of a proposed photo dataset, decision-making, funding and an independent organisational home remain open.
-
-Early prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.
-
-Documentation licensed under [CC BY 4.0](../LICENSE-DATA).
+Long-term ownership, stewardship of a proposed photo dataset, decision-making and funding remain open.

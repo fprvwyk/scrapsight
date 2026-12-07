@@ -1,0 +1,909 @@
+{
+ "title": "South African recycling buyers and processors",
+ "label": "Compiled from public listings, not endorsed. Confirm prices and requirements directly.",
+ "checked": "2026-12-07",
+ "ordering": "Selected province first, then A to Z. No paid ranking.",
+ "entries": [
+  {
+   "id": "BUY-ATLANTIC-RECYCLING",
+   "name": "Atlantic Recycling",
+   "town": "Paarden Eiland, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-PAPER",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "steel, stainless steel, lead, brass, iron, copper, aluminium, used batteries; paper",
+   "phone": "021 511 3582",
+   "email": "",
+   "website": "https://atlanticrecycling.co.za/",
+   "source_url": "https://atlanticrecycling.co.za/we-buy-scrap-metal/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-KENTER-GROUP",
+   "name": "Kenter Group",
+   "town": "Montague Gardens, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-EWASTE",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "ferrous and non-ferrous scrap incl. copper, brass, aluminium, steel, insulated copper wire, PC boards",
+   "phone": "021 552 7803",
+   "email": "info@kentergroup.co.za",
+   "website": "https://kentergroup.co.za/",
+   "source_url": "https://kentergroup.co.za/metals-we-buy/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-ML-SCRAP-METAL",
+   "name": "ML Scrap Metal",
+   "town": "Kuilsriver, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-EWASTE",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "copper pipe and wire, brass fittings, aluminium incl. cans, steel, motors, cables, circuit boards",
+   "phone": "071 722 3430",
+   "email": "info@mlscrapmetal.co.za",
+   "website": "https://mlscrapmetal.co.za/",
+   "source_url": "https://mlscrapmetal.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-WASTEGO-GREEN",
+   "name": "WasteGo Green",
+   "town": "Montague Gardens, Milnerton, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-BRASS",
+    "MAT-CARDBOARD",
+    "MAT-COPPER",
+    "MAT-EWASTE",
+    "MAT-GLASS",
+    "MAT-HDPE",
+    "MAT-LDPE",
+    "MAT-PAPER",
+    "MAT-PET",
+    "MAT-PP",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "PET, HDPE, LDPE film, PP, paper, cardboard, aluminium and steel cans, copper, brass, glass, cables and boards",
+   "phone": "078 298 8867",
+   "email": "info@wastegogreen.co.za",
+   "website": "https://wastegogreen.co.za/",
+   "source_url": "https://wastegogreen.co.za/what-we-buy",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-SCRAP-MANIA",
+   "name": "Scrap Mania",
+   "town": "Lansdowne, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-CARDBOARD",
+    "MAT-COPPER",
+    "MAT-HDPE",
+    "MAT-LDPE",
+    "MAT-PAPER",
+    "MAT-PET",
+    "MAT-PP",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "steel, iron, aluminium, copper, brass; PET, HDPE, LDPE, PP; paper and cardboard",
+   "phone": "021 205 4312",
+   "email": "",
+   "website": "https://scrapmaniacc.co.za/",
+   "source_url": "https://scrapmaniacc.co.za/sell-to-us/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-SOUTH-GROUP-RECYCLING-CAPE-TOWN-BRANCH",
+   "name": "South Group Recycling (Cape Town branch)",
+   "town": "Montague Gardens, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-EWASTE"
+   ],
+   "materials_as_listed": "e-waste: phones, computers, monitors, TVs, cables",
+   "phone": "+27(0) 696 314 072",
+   "email": "ews.cpt@south-group.co.za",
+   "website": "https://south-group.co.za/",
+   "source_url": "https://south-group.co.za/contact/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-E-WASTE-AFRICA-WESTERN-CAPE-CENTRE",
+   "name": "E-Waste Africa (Western Cape centre)",
+   "town": "Killarney Gardens, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-EWASTE"
+   ],
+   "materials_as_listed": "e-waste collection and recycling",
+   "phone": "+27 66 391 0770",
+   "email": "info@ewasteafrica.net",
+   "website": "https://ewasteafrica.net/",
+   "source_url": "https://ewasteafrica.net/contact/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-AREWA-RECYCLING",
+   "name": "Arewa Recycling",
+   "town": "Wallacedene, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-EWASTE"
+   ],
+   "materials_as_listed": "e-waste: PCBs, processors, memory, drives, power supplies, phones",
+   "phone": "+27 21 100 4255",
+   "email": "",
+   "website": "https://arewarecycling.co.za/",
+   "source_url": "https://arewarecycling.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-PAN-CAT-SA",
+   "name": "Pan-Cat SA",
+   "town": "Montague Gardens, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-EWASTE"
+   ],
+   "materials_as_listed": "electronic waste: printers, servers, boards, CPUs, RAM, hard drives",
+   "phone": "",
+   "email": "",
+   "website": "https://pancatsa.co.za/",
+   "source_url": "https://pancatsa.co.za/",
+   "checked": "2026-12-07",
+   "note": "No phone or email shown on the source page; use the website. Collection minimum 100 kg per the site."
+  },
+  {
+   "id": "BUY-MPACT-RECYCLING-EPPING",
+   "name": "Mpact Recycling Epping",
+   "town": "Epping, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-CARDBOARD",
+    "MAT-PAPER"
+   ],
+   "materials_as_listed": "paper and cardboard; plastics, glass and cans at some branches only",
+   "phone": "021 534 5346",
+   "email": "",
+   "website": "https://www.mpactrecycling.co.za/",
+   "source_url": "https://www.mpactrecycling.co.za/branches",
+   "checked": "2026-12-07",
+   "note": "Mpact says accepted materials vary by branch: check before delivering."
+  },
+  {
+   "id": "BUY-MPACT-RECYCLING-PAROW",
+   "name": "Mpact Recycling Parow",
+   "town": "Beaconvale, Parow, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-CARDBOARD",
+    "MAT-PAPER"
+   ],
+   "materials_as_listed": "paper and cardboard; plastics, glass and cans at some branches only",
+   "phone": "021 931 5106",
+   "email": "",
+   "website": "https://www.mpactrecycling.co.za/",
+   "source_url": "https://www.mpactrecycling.co.za/branches",
+   "checked": "2026-12-07",
+   "note": "Mpact says accepted materials vary by branch: check before delivering."
+  },
+  {
+   "id": "BUY-WASTEMART",
+   "name": "WasteMart",
+   "town": "Athlone Industria, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-GLASS"
+   ],
+   "materials_as_listed": "glass cullet; weighbridge drop-off for small loads",
+   "phone": "+27 (0) 86 045 6786",
+   "email": "info@wastemart.co.za",
+   "website": "https://wastemart.co.za/",
+   "source_url": "https://wastemart.co.za/services/recyclable-glass-cullet/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-WASTEWANT",
+   "name": "WasteWant",
+   "town": "Philippi, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-CARDBOARD",
+    "MAT-EWASTE",
+    "MAT-GLASS",
+    "MAT-HDPE",
+    "MAT-PAPER",
+    "MAT-PET",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "buys recyclables from businesses: paper, cardboard, PET, HD plastics, glass, steel, aluminium cans, e-waste",
+   "phone": "021 591 2054",
+   "email": "projectm@wastewant.co.za",
+   "website": "https://wastewant.co.za/",
+   "source_url": "https://wastewant.co.za/services/recycling/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-WASTEPLAN-BLACKHEATH-MRF",
+   "name": "WastePlan Blackheath MRF",
+   "town": "Blackheath, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-CARDBOARD",
+    "MAT-GLASS",
+    "MAT-HDPE",
+    "MAT-PAPER",
+    "MAT-PET",
+    "MAT-PP"
+   ],
+   "materials_as_listed": "buy-back programme: PET, HDPE milk bottles, PP woven bags, white paper, K4 cardboard, aluminium cans, glass",
+   "phone": "021 531 2990",
+   "email": "info@wasteplan.co.za",
+   "website": "https://wasteplan.co.za/",
+   "source_url": "https://content.wasteplan.co.za/wasteplan-buy-back-program",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-OASIS-ASSOCIATION",
+   "name": "Oasis Association",
+   "town": "Claremont, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-PET"
+   ],
+   "materials_as_listed": "listed by PETCO as a PET buy-back centre",
+   "phone": "021 671 2698",
+   "email": "recycling@oasis.org.za",
+   "website": "",
+   "source_url": "https://petco.co.za/buy-back-centres/",
+   "checked": "2026-12-07",
+   "note": "PETCO asks sellers to call first to check which recyclables a centre accepts."
+  },
+  {
+   "id": "BUY-RESOURCE-INNOVATIONS-AFRICA",
+   "name": "Resource Innovations Africa",
+   "town": "Parow Industria, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-PET"
+   ],
+   "materials_as_listed": "listed by PETCO as a PET buy-back centre",
+   "phone": "087 806 2690",
+   "email": "",
+   "website": "",
+   "source_url": "https://petco.co.za/buy-back-centres/",
+   "checked": "2026-12-07",
+   "note": "PETCO asks sellers to call first to check which recyclables a centre accepts."
+  },
+  {
+   "id": "BUY-THIRD-ELEMENT-HOLDINGS",
+   "name": "Third Element Holdings",
+   "town": "Epping Industrial, Cape Town",
+   "province": "Western Cape",
+   "materials": [
+    "MAT-PET"
+   ],
+   "materials_as_listed": "listed by PETCO as a PET buy-back centre",
+   "phone": "083 449 3780",
+   "email": "",
+   "website": "",
+   "source_url": "https://petco.co.za/buy-back-centres/",
+   "checked": "2026-12-07",
+   "note": "PETCO asks sellers to call first to check which recyclables a centre accepts."
+  },
+  {
+   "id": "BUY-ALLEY-CAT-METALS",
+   "name": "Alley Cat Metals",
+   "town": "Springfield, Johannesburg",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "aluminium, cans, copper, stainless steel, brass",
+   "phone": "+27 11 434 4140",
+   "email": "",
+   "website": "https://alleycatmetals.co.za/",
+   "source_url": "https://alleycatmetals.co.za/non-ferrous-metals/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-UNIVERSAL-RECYCLING-COMPANY",
+   "name": "Universal Recycling Company",
+   "town": "Industria, Johannesburg",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-EWASTE",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "copper, aluminium, brass, stainless, lead, zinc, cable, e-waste",
+   "phone": "011 473 9600",
+   "email": "",
+   "website": "https://universalrecycling.co.za/",
+   "source_url": "https://universalrecycling.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-GMR",
+   "name": "GMR",
+   "town": "Germiston South",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-BRASS",
+    "MAT-CARDBOARD",
+    "MAT-COPPER",
+    "MAT-HDPE",
+    "MAT-LDPE",
+    "MAT-PAPER",
+    "MAT-PET",
+    "MAT-PP",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "non-ferrous incl. copper, brass, aluminium cans; K4 cardboard, white and coloured paper; PET, HDPE, LDPE, PP",
+   "phone": "011 421 5363",
+   "email": "info@gautengmr.co.za",
+   "website": "https://gautengmr.co.za/",
+   "source_url": "https://gautengmr.co.za/products/paper-cardboard-plastic/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-SEBENZA-METALS",
+   "name": "Sebenza Metals",
+   "town": "Bagleyston, Johannesburg",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "copper wire and pipe, aluminium cans and sheet, steel and iron, brass",
+   "phone": "+27 64 510 9078",
+   "email": "sebenzametals@gmail.com",
+   "website": "https://www.sebenzametals.co.za/",
+   "source_url": "https://www.sebenzametals.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-KUNAKISA-RECYCLING",
+   "name": "Kunakisa Recycling",
+   "town": "Johannesburg and Pretoria area",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-CARDBOARD",
+    "MAT-HDPE",
+    "MAT-LDPE",
+    "MAT-PAPER",
+    "MAT-PET",
+    "MAT-PP"
+   ],
+   "materials_as_listed": "buy-back centre for PET, HDPE, PP, LDPE, K4 and white paper",
+   "phone": "+27 81 487 6785",
+   "email": "sales@kunakisa.co.za",
+   "website": "https://kunakisa.co.za/",
+   "source_url": "https://kunakisa.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-PHAMBILI-RECYCLING",
+   "name": "Phambili Recycling",
+   "town": "Jeppestown, Johannesburg",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-HDPE",
+    "MAT-LDPE",
+    "MAT-PET",
+    "MAT-PP"
+   ],
+   "materials_as_listed": "plastic recycler: PET, PP, HDPE, LDPE, PS",
+   "phone": "+27 73 207 6236",
+   "email": "info@phambilirecycling.co.za",
+   "website": "https://phambilirecycling.co.za/",
+   "source_url": "https://phambilirecycling.co.za/contact-us/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-ODDBIN-RECYCLERS",
+   "name": "Oddbin Recyclers",
+   "town": "Nancefield, Soweto",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-HDPE",
+    "MAT-LDPE",
+    "MAT-PP"
+   ],
+   "materials_as_listed": "post-industrial LDPE, HDPE and PP plastics",
+   "phone": "011 568 2590",
+   "email": "",
+   "website": "https://www.oddbinrecyclers.co.za/",
+   "source_url": "https://www.oddbinrecyclers.co.za/materials-accepted",
+   "checked": "2026-12-07",
+   "note": "Lists materials accepted; confirm whether it pays for small loads."
+  },
+  {
+   "id": "BUY-EC-RECYCLING",
+   "name": "EC Recycling",
+   "town": "Selby, Johannesburg",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-EWASTE"
+   ],
+   "materials_as_listed": "buys e-waste: computers, laptops, servers, circuit boards",
+   "phone": "084 306 6660",
+   "email": "",
+   "website": "https://www.ecrecycling.co.za/",
+   "source_url": "https://www.ecrecycling.co.za/e-waste",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-AST-RECYCLING",
+   "name": "AST Recycling",
+   "town": "Kew, Johannesburg",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-EWASTE"
+   ],
+   "materials_as_listed": "e-waste, paid per kg",
+   "phone": "+27 10 541 1273",
+   "email": "info@astrecycling.co.za",
+   "website": "https://astrecycling.co.za/",
+   "source_url": "https://astrecycling.co.za/ewasterecycling",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-SOUTH-GROUP-RECYCLING-JOHANNESBURG-BRANC",
+   "name": "South Group Recycling (Johannesburg branch)",
+   "town": "Linbro Business Park, Sandton",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-EWASTE"
+   ],
+   "materials_as_listed": "e-waste",
+   "phone": "+27(0) 68 656 6873",
+   "email": "jhb@south-group.co.za",
+   "website": "https://south-group.co.za/",
+   "source_url": "https://south-group.co.za/contact/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-SOUTH-GROUP-RECYCLING-PRETORIA-BRANCH",
+   "name": "South Group Recycling (Pretoria branch)",
+   "town": "Rosslyn, Pretoria",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-EWASTE"
+   ],
+   "materials_as_listed": "e-waste",
+   "phone": "+27(0) 826 711 257",
+   "email": "pta@south-group.co.za",
+   "website": "https://south-group.co.za/",
+   "source_url": "https://south-group.co.za/contact/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-UBUNTU-EWASTE-RECYCLING-COMPANY",
+   "name": "Ubuntu eWaste Recycling Company",
+   "town": "Silverton, Pretoria",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-EWASTE"
+   ],
+   "materials_as_listed": "purchases e-waste",
+   "phone": "012 111 0037",
+   "email": "info@ubuntu-ewaste.co.za",
+   "website": "https://ubuntu-ewaste.co.za/",
+   "source_url": "https://ubuntu-ewaste.co.za/purchasing/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-LUKMEF-E-WASTE-RECYCLING",
+   "name": "LUKMEF e-Waste Recycling",
+   "town": "Villieria, Pretoria",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-EWASTE"
+   ],
+   "materials_as_listed": "e-waste recycling",
+   "phone": "+27 12 065 4982",
+   "email": "info@lukmefewaste.co.za",
+   "website": "https://lukmefewaste.co.za/",
+   "source_url": "https://lukmefewaste.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-PC-WASTE-PAPER",
+   "name": "PC Waste Paper",
+   "town": "Selby, Johannesburg",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-CARDBOARD",
+    "MAT-GLASS",
+    "MAT-HDPE",
+    "MAT-LDPE",
+    "MAT-PAPER",
+    "MAT-PET",
+    "MAT-PP"
+   ],
+   "materials_as_listed": "all grades of waste paper, K4, PET, HDPE, LDPE, PP, aluminium cans, glass bottles",
+   "phone": "084 887 8888",
+   "email": "admin@pcwastepaper.co.za",
+   "website": "https://pcwastepaper.co.za/",
+   "source_url": "https://pcwastepaper.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-CONTINENTAL-PAPER-PACKAGING",
+   "name": "Continental Paper & Packaging",
+   "town": "Wadeville, Germiston",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-CARDBOARD",
+    "MAT-PAPER"
+   ],
+   "materials_as_listed": "waste paper incl. K4",
+   "phone": "010 495 6787",
+   "email": "info@cppack.co.za",
+   "website": "https://www.cppack.co.za/",
+   "source_url": "https://www.cppack.co.za/products/waste-paper/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-PHEPHA-RECYCLING",
+   "name": "Phepha Recycling",
+   "town": "Benoni South, Benoni",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-CARDBOARD",
+    "MAT-PAPER"
+   ],
+   "materials_as_listed": "paper and cardboard",
+   "phone": "+27 (0)11 422 6032",
+   "email": "info@phepha.co.za",
+   "website": "https://phepha.co.za/",
+   "source_url": "https://phepha.co.za/paper-recycling.html",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-PIVOTAL-WASTE",
+   "name": "Pivotal Waste",
+   "town": "Village Deep, Johannesburg",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-GLASS",
+    "MAT-PAPER"
+   ],
+   "materials_as_listed": "aluminium, paper, plastic and glass recycling",
+   "phone": "+27 66 558 4137",
+   "email": "",
+   "website": "https://pivotalwaste.co.za/",
+   "source_url": "https://pivotalwaste.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-ROODEPOORT-RECYCLING",
+   "name": "Roodepoort Recycling",
+   "town": "Roodepoort",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-HDPE",
+    "MAT-LDPE",
+    "MAT-PET",
+    "MAT-PP"
+   ],
+   "materials_as_listed": "PET, HDPE, LDPE film, PP; non-ferrous metals",
+   "phone": "",
+   "email": "info@roodepoortrecycling.co.za",
+   "website": "https://www.roodepoortrecycling.co.za/",
+   "source_url": "https://www.roodepoortrecycling.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-WASTEPLAN-DENVER-MRF",
+   "name": "WastePlan Denver MRF",
+   "town": "Denver, Johannesburg",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-CARDBOARD",
+    "MAT-GLASS",
+    "MAT-HDPE",
+    "MAT-PAPER",
+    "MAT-PET",
+    "MAT-PP"
+   ],
+   "materials_as_listed": "buy-back programme: PET, HDPE, PP woven bags, white paper, K4, aluminium cans, glass",
+   "phone": "086 111 6699",
+   "email": "info@wasteplan.co.za",
+   "website": "https://wasteplan.co.za/",
+   "source_url": "https://content.wasteplan.co.za/wasteplan-buy-back-program",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-COLLECT-A-CAN",
+   "name": "Collect-a-Can",
+   "town": "Kyalami (head office)",
+   "province": "Gauteng",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "used beverage cans (aluminium and steel)",
+   "phone": "011 466-2939",
+   "email": "info@collectacan.co.za",
+   "website": "https://www.collectacan.co.za/",
+   "source_url": "https://www.collectacan.co.za/",
+   "checked": "2026-12-07",
+   "note": "Depots listed by the Metal Recyclers Association include Aeroton, Silvertondale (Pretoria) and Durban."
+  },
+  {
+   "id": "BUY-DURBAN-METAL-CO",
+   "name": "Durban Metal Co.",
+   "town": "Umgeni Road, Durban",
+   "province": "KwaZulu-Natal",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "copper, aluminium, brass, bronze, stainless and galvanised steel",
+   "phone": "031 312 2226",
+   "email": "info@durbanmetals.co.za",
+   "website": "https://durbanmetals.co.za/",
+   "source_url": "https://durbanmetals.co.za/contact-us/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-NORTH-COAST-SCRAP-METAL",
+   "name": "North Coast Scrap Metal",
+   "town": "Briardene, Durban",
+   "province": "KwaZulu-Natal",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-EWASTE",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "copper, aluminium, brass, iron and steel, e-waste and circuit boards",
+   "phone": "031 579 1902",
+   "email": "",
+   "website": "https://northcoastscrapmetals.co.za/",
+   "source_url": "https://northcoastscrapmetals.co.za/Pages/Durban-Scrap-Metal.asp",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-METCOR",
+   "name": "Metcor",
+   "town": "Phoenix Industrial Park, Durban",
+   "province": "KwaZulu-Natal",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "ferrous and non-ferrous incl. copper, lead, brass, bronze",
+   "phone": "031 940 6796",
+   "email": "info@metcor.co.za",
+   "website": "https://metcor.co.za/",
+   "source_url": "https://metcor.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-PAT-RECYCLING",
+   "name": "PAT Recycling",
+   "town": "Westmead, Pinetown",
+   "province": "KwaZulu-Natal",
+   "materials": [
+    "MAT-CARDBOARD",
+    "MAT-GLASS",
+    "MAT-PAPER"
+   ],
+   "materials_as_listed": "buy-back centre: glass, plastics, paper and cardboard",
+   "phone": "031 700 2832",
+   "email": "info@patrecycling.co.za",
+   "website": "https://patrecycling.co.za/",
+   "source_url": "https://patrecycling.co.za/About.html",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-PGM-RECYCLING",
+   "name": "PGM Recycling",
+   "town": "Durban",
+   "province": "KwaZulu-Natal",
+   "materials": [
+    "MAT-EWASTE"
+   ],
+   "materials_as_listed": "e-waste collection, pays for e-waste",
+   "phone": "084 306 6660",
+   "email": "info@pgmrecycling.co.za",
+   "website": "https://pgmrecycling.co.za/",
+   "source_url": "https://pgmrecycling.co.za/e-waste-recycling-durban",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-SOUTH-GROUP-RECYCLING-DURBAN-BRANCH",
+   "name": "South Group Recycling (Durban branch)",
+   "town": "Mount Edgecombe, Durban",
+   "province": "KwaZulu-Natal",
+   "materials": [
+    "MAT-EWASTE"
+   ],
+   "materials_as_listed": "e-waste",
+   "phone": "+27(0) 676 046 433",
+   "email": "durban@south-group.co.za",
+   "website": "https://south-group.co.za/",
+   "source_url": "https://south-group.co.za/contact/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-MPACT-RECYCLING-BRIDGE-CITY",
+   "name": "Mpact Recycling Bridge City",
+   "town": "KwaMashu, Durban",
+   "province": "KwaZulu-Natal",
+   "materials": [
+    "MAT-CARDBOARD",
+    "MAT-PAPER"
+   ],
+   "materials_as_listed": "paper and cardboard; plastics, glass and cans at some branches only",
+   "phone": "031 274 6600",
+   "email": "",
+   "website": "https://www.mpactrecycling.co.za/",
+   "source_url": "https://www.mpact.co.za/contact-us/",
+   "checked": "2026-12-07",
+   "note": "Mpact says accepted materials vary by branch: check before delivering."
+  },
+  {
+   "id": "BUY-WASTEPLAN-QUEENSBURGH-MRF",
+   "name": "WastePlan Queensburgh MRF",
+   "town": "Queensburgh, Durban",
+   "province": "KwaZulu-Natal",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-CARDBOARD",
+    "MAT-GLASS",
+    "MAT-HDPE",
+    "MAT-PAPER",
+    "MAT-PET",
+    "MAT-PP"
+   ],
+   "materials_as_listed": "buy-back programme: PET, HDPE, PP woven bags, white paper, K4, aluminium cans, glass",
+   "phone": "086 111 6699",
+   "email": "info@wasteplan.co.za",
+   "website": "https://wasteplan.co.za/",
+   "source_url": "https://content.wasteplan.co.za/wasteplan-buy-back-program",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-SCRAPCO",
+   "name": "Scrapco",
+   "town": "Gqeberha (Port Elizabeth)",
+   "province": "Eastern Cape",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-EWASTE",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "steel grades, copper, aluminium, brass, lead, cables, e-waste",
+   "phone": "+27 (0)41 260 0798",
+   "email": "",
+   "website": "https://scrapco.co.za/",
+   "source_url": "https://scrapco.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-INCA-METALS",
+   "name": "Inca Metals",
+   "town": "East London",
+   "province": "Eastern Cape",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-EWASTE",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "heavy and light steel, copper, brass, aluminium, radiators, batteries, e-waste",
+   "phone": "071 056 5019",
+   "email": "admin@incametals.co.za",
+   "website": "https://incametals.co.za/",
+   "source_url": "https://incametals.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-FREE-STATE-METALS",
+   "name": "Free State Metals",
+   "town": "Bloemfontein",
+   "province": "Free State",
+   "materials": [
+    "MAT-COPPER",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "aluminium, copper, steel, iron",
+   "phone": "+27 (0)51 435 2870",
+   "email": "",
+   "website": "https://freestatemetals.co.za/",
+   "source_url": "https://freestatemetals.co.za/purchases/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-LANEY-S-METAL-TRADING",
+   "name": "Laney's Metal Trading",
+   "town": "New East End, Bloemfontein",
+   "province": "Free State",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-BRASS",
+    "MAT-COPPER"
+   ],
+   "materials_as_listed": "copper, aluminium, aluminium cans, brass",
+   "phone": "051-432 0169",
+   "email": "info@lmtscrap.co.za",
+   "website": "https://lmtscrap.co.za/",
+   "source_url": "https://lmtscrap.co.za/product/copper/",
+   "checked": "2026-12-07",
+   "note": ""
+  }
+ ]
+}

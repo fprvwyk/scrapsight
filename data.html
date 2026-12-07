@@ -26,22 +26,32 @@
   </header>
   <main id="main" class="wrap" tabindex="-1">
     <div class="hero">
-      <p class="eyebrow">Early prototype · open dataset</p>
+      <p class="eyebrow">Working prototype · open dataset</p>
       <h1>Browse material data</h1>
-      <p>Inspect the material profiles, question vocabulary and fictional directory.</p>
+      <p>Browse material profiles, quick checks and South African buyer contacts.</p>
       <div class="actions"><button id="download-data" class="primary" type="button" disabled>Download all data (JSON)</button><a class="button" href="https://github.com/fprvwyk/scrapsight/tree/main/data">Dataset on GitHub</a><a class="button" href="https://github.com/fprvwyk/scrapsight/raw/refs/heads/main/schema/cues.json">Raw cue JSON</a><a class="button" href="https://github.com/fprvwyk/scrapsight/raw/refs/heads/main/data/manifest.json">Raw manifest JSON</a></div>
     </div>
     <noscript><p>Turn on JavaScript to browse data on this page.</p></noscript>
     <p id="data-status" role="status">Loading dataset…</p>
+    <section id="buyer-directory" class="panel" hidden>
+      <h2>Buyers directory</h2>
+      <p id="directory-label" class="directory-label"></p>
+      <label for="directory-material">Material</label>
+      <select id="directory-material"><option value="">All materials</option></select>
+      <label for="directory-province">Province</label>
+      <select id="directory-province"><option value="">All provinces</option></select>
+      <p id="directory-count" role="status"></p>
+      <details><summary>Buyer counts by material</summary><ul id="buyer-counts"></ul></details>
+      <div id="directory"></div>
+    </section>
     <section class="panel"><h2>Materials</h2><div id="materials"></div></section>
     <section class="panel"><h2>Cue vocabulary</h2><div id="cues"></div></section>
-    <section class="panel"><h2>Sample buyer directory</h2><p class="badge sample">SAMPLE / FICTIONAL · no real buyers</p><div id="directory"></div></section>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <p data-offline-status hidden></p>
-      <p>Early prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.</p>
-      <p>No cookies, no analytics, no third-party requests; photos never leave your device.</p>
+      <p>Working prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.</p>
+      <p>Photos stay on your device. No analytics.</p>
       <p><a href="LICENSE">Apache-2.0 code</a> · <a href="LICENSE-DATA">CC BY 4.0 data, schemas and documentation</a></p>
     </div>
   </footer>

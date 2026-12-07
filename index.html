@@ -11,7 +11,7 @@
 
   <title>ScrapSight</title>
   <meta property="og:title" content="ScrapSight">
-  <meta property="og:description" content="Identify the material. Find a buyer. Know when you're not sure.">
+  <meta property="og:description" content="Identify scrap from a photo and find South African buyers.">
   <meta property="og:image" content="https://scrapsight-app.pages.dev/assets/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -31,55 +31,36 @@
   </header>
   <main id="main" class="wrap" tabindex="-1">
     <section class="hero">
-      <p class="eyebrow">Early prototype · synthetic examples · sample buyers only</p>
-      <h1>Identify the material. Find a buyer. Know when you're not sure.</h1>
-      <p class="lede">A concept with an early prototype for small recyclers and waste pickers in South Africa.</p>
-      <div class="actions"><a class="button primary" href="./app">Try the identifier</a><a class="button" href="./data">Browse data</a><a class="button" href="https://github.com/fprvwyk/scrapsight">GitHub</a></div>
+      <p class="eyebrow">Working prototype · on-device photo ID</p>
+      <h1>Identify the material from a photo</h1>
+      <p class="lede">Photograph one item, compare three suggestions with model confidence, then confirm a material to find South African buyers you can call.</p>
+      <div class="actions"><a class="button primary" href="./app">Identify a material</a><a class="button" href="./data">Browse buyers</a></div>
     </section>
     <section class="panel">
-      <h2>Sorting scrap with more confidence</h2>
-      <p>Sorting mistakes can cost income. Buyers want clean, sorted material, and it can be hard to find out who buys what nearby.</p>
+      <h2>How it works</h2>
       <ol class="steps">
-        <li><strong>Look and answer.</strong> Use a few quick checks. An optional reference photo stays on your phone.</li>
-        <li><strong>Check the suggestion.</strong> See a confidence level or “Not sure” and the one question that helps most. You confirm the material.</li>
-        <li><strong>See sample buyers.</strong> Browse fictional buyers for the confirmed material, with your selected city first and names in alphabetical order.</li>
+        <li><strong>Take or choose a photo.</strong> Your photo stays on your phone and is never uploaded.</li>
+        <li><strong>Review the suggestions.</strong> ScrapSight covers 12 materials. Use optional manual checks or choose the material yourself.</li>
+        <li><strong>Contact a buyer.</strong> Confirm a material to see buyers who list it, starting with your chosen province.</li>
       </ol>
     </section>
     <section class="panel">
-      <h2>What exists today</h2>
-      <p>The question-based identifier covers 11 common materials. The directory contains fictional sample buyers, and all example inputs are synthetic. Field testing and a real buyer directory are still ahead. Photo-based identification is planned only with a consent-based open labelled dataset.</p>
+      <h2>What the model can recognise</h2>
+      <p>On TrashNet, the first answer had the right material family for <strong>73.9%</strong> of photos (297/402). The first three suggestions included the right family for <strong>94.3%</strong>.</p>
+      <p>TrashNet shows household items on white backgrounds. Exact material types, e-waste and South African scrap have yet to be evaluated. Model confidence is not a guarantee.</p>
+      <p><a href="https://github.com/fprvwyk/scrapsight/blob/main/METHOD.md">Evaluation method on GitHub</a></p>
     </section>
     <section class="panel">
-      <h2>Private by design</h2>
-      <p>The identifier runs on your device using your answers. Photos stay in the open page. There are no accounts, photo uploads, cookies or analytics. You decide whether to save or share an identification record.</p>
-      <h3>Install on your phone</h3>
-      <p>If your browser offers “Add to Home Screen” or “Install”, use it to open the tool from your home screen. Wait for “Works offline after first load” before relying on it offline.</p>
-    </section>
-    <section class="panel">
-      <h2>How buyers are ordered</h2>
-      <p>Buyers must accept the confirmed material to appear. The selected city comes first, then names A–Z within each group. There is no paid placement or ranking by commission.</p>
-    </section>
-    <section class="panel">
-      <h2>12-month fellowship proposal</h2>
-      <p>Proposed start in June 2027. These phases are a proposal, with timing and delivery open.</p>
-      <ol class="steps">
-        <li><strong>Months 1–3.</strong> Improve the identifier with recycler feedback, expand material coverage and define rules for consent and photo contributions.</li>
-        <li><strong>Months 4–6.</strong> Build a consent-based labelled dataset, field-test quick checks, develop an opt-in buyer directory and prepare a MozFest 2027 prototype.</li>
-        <li><strong>Months 7–9.</strong> Compare an on-device image experiment with the question-based tool and improve offline use on low-end phones. Publishing evaluation results is proposed pending maintainer confirmation.</li>
-        <li><strong>Months 10–12.</strong> Propose pilots with small recyclers, establish independent governance, write a guide others can fork and publish what was learned.</li>
-      </ol>
-    </section>
-    <section class="panel">
-      <h2>Who is behind it</h2>
-      <p>Francois Pieter Retief van Wyk is Business Development Manager at Circular Edge (since January 2025). This is a personal open-source project. The dataset contains no company or client data. <a href="https://www.linkedin.com/in/francoisvwyk">LinkedIn profile</a></p>
-      <p>Built with AI coding assistance. The identifier itself is plain deterministic code and uses no AI model.</p>
+      <h2>First use and offline access</h2>
+      <p>The first photo downloads the AI model from Hugging Face (about 89 MB). After the app and model have been saved on your device, photo identification works offline. You can use manual checks without downloading the model.</p>
+      <p>If your browser offers “Add to Home Screen” or “Install”, you can open ScrapSight from your home screen.</p>
     </section>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <p data-offline-status hidden></p>
-      <p>Early prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.</p>
-      <p>No cookies, no analytics, no third-party requests; photos never leave your device.</p>
+      <p>Working prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.</p>
+      <p>Photos stay on your device. No analytics.</p>
       <p><a href="LICENSE">Apache-2.0 code</a> · <a href="LICENSE-DATA">CC BY 4.0 data, schemas and documentation</a></p>
     </div>
   </footer>

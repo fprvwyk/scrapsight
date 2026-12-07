@@ -1,69 +1,51 @@
-<div align="center">
-  <img src="assets/logo.svg" width="350" alt="ScrapSight">
-</div>
-
 # ScrapSight
 
-**Identify the material. Find a buyer. Know when you're not sure.**
+ScrapSight is a working prototype for small recyclers in South Africa. It identifies scrap from a photo on your device and provides real buyer contacts for 12 materials. [Open ScrapSight](https://scrapsight-app.pages.dev/)
 
-A concept with an early prototype for small recyclers and waste pickers in South Africa. [Open the live identifier](https://scrapsight-app.pages.dev/app). The earlier repository and site addresses redirect here.
+Take or choose a photo of one item. Review the top three suggestions with model confidence, use optional manual checks, then confirm a material. The directory shows matching buyers in your selected province first. Contact buyers directly to confirm what they accept, their preparation requirements and their prices.
 
-> Early prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.
+## Measured accuracy
 
-| What exists | Still ahead |
-| --- | --- |
-| Question-based identification for 11 common scrap materials with explanations and manual confirmation | Field testing with small recyclers and waste pickers |
-| Eight SAMPLE/FICTIONAL buyers across five cities | A verified, opt-in directory of real buyers |
-| Synthetic examples and a device-only reference photo | Consent-based open labelled photos and an on-device image experiment |
-| An offline-capable app shell and exportable identification records | Offline hardening on low-end phones |
+These figures come from the held-out TrashNet evaluation in [model/accuracy-trashnet.json](model/accuracy-trashnet.json). The family results cover cardboard, glass, metal, paper and plastic. Trash is reported separately.
 
-## Quick start
+| Measure | Correct / photos | Accuracy |
+| --- | ---: | ---: |
+| Top-1 family | 297/402 | 73.9% |
+| Top-3 family | | 94.3% |
 
-Run from the repository root. The site uses plain HTML and ES modules without a build step or npm dependencies.
+| TrashNet class | Correct / photos | Top-1 accuracy |
+| --- | ---: | ---: |
+| Cardboard | 53/70 | 75.7% |
+| Glass | 55/82 | 67.1% |
+| Metal | 51/68 | 75.0% |
+| Paper | 68/108 | 63.0% |
+| Plastic | 70/74 | 94.6% |
+| Trash | 4/29 | 13.8% |
 
-```sh
-python3 -m http.server 8000
-```
+| Top model confidence | Correct / photos | Top-1 family accuracy |
+| --- | ---: | ---: |
+| Below 50% | 52/101 | 51.5% |
+| 50% to below 80% | 101/151 | 66.9% |
+| 80% or higher | 144/150 | 96.0% |
 
-Open `http://localhost:8000/app.html`. Use the checks or load a synthetic example, then confirm a material to see sample buyers. “Works offline after first load” appears after the service worker verifies its cache. Use your browser’s “Add to Home Screen” or “Install” option if available.
+TrashNet shows single household items against white backgrounds. South African scrap, exact types within a family and e-waste still need evaluation. Model confidence is not a guarantee. [Evaluation method](METHOD.md)
 
-```sh
-sh scripts/check.sh
-node scripts/make-example-trace.mjs
-```
+## Privacy and offline use
 
-The script prints a synthetic identification record with no human confirmation. The checks need Python 3 and Node 20 or newer.
+Photos are processed on your device and never uploaded. On the first photo, the app downloads the model from Hugging Face (about 89 MB). Photo identification works offline once the app and model are cached. Manual checks work without the model. You can copy, download or print a record without the photo. There are no analytics. [Privacy](docs/PRIVACY.md)
 
-## Layout and data model
+## Sources and licences
 
-| Path | Contents |
-| --- | --- |
-| `app.html`, `data.html`, `index.html` | Identifier, data browser and project overview |
-| `schema/` | Ordered cue vocabulary and material and buyer schemas |
-| `data/` | Versioned manifest, individual materials and fictional buyers |
-| `engine/` | Pure scoring, sample matching, record export and a Node loader |
-| `examples/` | Synthetic scenarios and expected outcomes |
-| `sw.js`, `manifest.webmanifest` | Offline cache and install metadata |
-| `scripts/`, `tests/` | Dataset validation and automated checks |
+- ScrapSight code is Apache-2.0. Directory data, material profiles, schemas and documentation are CC BY 4.0. Buyer contacts come from public business and industry listings. [Code licence](LICENSE) · [Data licence](LICENSE-DATA) · [Directory sources](docs/DATA.md)
+- The Xenova/clip-vit-base-patch32 model and the bundled onnxruntime-web runtime use the MIT licence. [Runtime licence](assets/vendor/ort/LICENSE)
+- TrashNet is MIT-licensed and was created by Gary Thung and Mindy Yang. [TrashNet](https://github.com/garythung/trashnet)
 
-Each material profile records expected cue values, weights, handling notes, common confusions and a draft review status. The directory connects fictional buyers to material IDs and cities. An identification record includes the answers, result, any explicit confirmation and the matched sample buyer IDs. [Data formats](docs/DATA.md)
+To request a buyer correction or removal, open a GitHub issue with the listing ID and a public source for any proposed replacement details. [GitHub issues](https://github.com/fprvwyk/scrapsight/issues)
 
-## How identification works
+## Run locally
 
-Matching checks add their weights, soft conflicts subtract them, and a hard conflict rules a material out. Remaining candidates sort by score, then ID. The confidence heuristic is transparent, uncalibrated and not a probability. High needs three answered cues, a score of six, a lead of three and no soft conflicts. Medium needs two answers, a score of four and a lead of two. Low needs two answers, a score of three and a lead of one. The single electronic-item cue can also suggest e-waste at low confidence. Other weak or tied results present “Not sure” and, when available, the unanswered question that best separates the leading candidates. [Method and limits](docs/METHOD.md)
-
-## Privacy and neutral matching
-
-Photos are optional visual references in the current page. The photo stays on the device and the identifier uses only your answers. The app has no accounts, analytics, cookies or server-side processing. You choose whether to download, copy or print a photo-free record. [Privacy](docs/PRIVACY.md)
-
-The app shows fictional buyers only after you confirm a material. Accepting buyers in the selected city come first, then names A–Z within each group. Buyers in other cities appear under their own heading. Any area sorts all names A–Z. There is no paid placement, commission ranking or pricing. [Independence](docs/INDEPENDENCE.md)
-
-## Licences
-
-Apache-2.0 covers the code. CC BY 4.0 covers the data records, schemas and documentation. [Apache-2.0](LICENSE) · [CC BY 4.0](LICENSE-DATA)
+Use Python 3 and Node.js 20 or newer. The app is a static site and has no build step. Serve the repo with `python3 -m http.server 8000` and open `http://localhost:8000/app.html`. Run `sh scripts/check.sh` to validate the data and run the Node tests.
 
 ## Author
 
 Francois Pieter Retief van Wyk is Business Development Manager at Circular Edge (since January 2025). [LinkedIn](https://www.linkedin.com/in/francoisvwyk). How neutrality is protected: [docs/INDEPENDENCE.md](docs/INDEPENDENCE.md).
-
-Built with AI coding assistance. The identifier itself is plain deterministic code and uses no AI model. [Fellowship proposal](ROADMAP.md) · [Contributing](CONTRIBUTING.md)

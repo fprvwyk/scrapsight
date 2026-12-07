@@ -26,73 +26,81 @@
   </header>
   <main id="main" class="wrap" tabindex="-1">
     <div class="hero">
-      <p class="eyebrow">Early prototype · sample buyers only</p>
+      <p class="eyebrow">Working prototype · on-device photo ID</p>
       <h1>Identify your material</h1>
-      <p>Check one item at a time. Skip any check you cannot do safely.</p>
+      <p>Photograph one item, then confirm the material to find buyers.</p>
     </div>
     <noscript><p>Turn on JavaScript to use the identifier.</p></noscript>
-    <section class="panel">
-      <h2>1. Photo <span class="muted">(optional)</span></h2>
-      <p id="photo-note">The photo stays on this phone. The identifier does not look at the photo: it uses your answers; the photo is just for you to compare. Photo-based suggestions are not built yet.</p>
-      <label for="photo">Take or choose a photo</label>
-      <input id="photo" type="file" accept="image/*" capture="environment" aria-describedby="photo-note">
-      <img id="photo-preview" alt="Your reference photo" hidden>
-      <button id="remove-photo" type="button" hidden>Remove photo</button>
-    </section>
     <p id="app-loading" role="status">Loading material data…</p>
     <div id="tool" hidden>
-      <section class="panel" aria-labelledby="checks-title">
-        <h2 id="checks-title">2. Quick checks</h2>
-        <details class="examples">
-          <summary>Load a synthetic example</summary>
-          <label for="example">SYNTHETIC examples</label>
-          <select id="example"><option value="">Choose an example</option></select>
-          <button id="load-example" type="button">Load example</button>
+      <section class="panel" aria-labelledby="photo-title">
+        <h2 id="photo-title">Photo</h2>
+        <p id="photo-note">Your photo stays on this phone. It is never uploaded.</p>
+        <p id="model-notice" role="status">First photo downloads the AI model once (about 89 MB) from Hugging Face, then works offline. Wi-Fi recommended.</p>
+        <div class="actions">
+          <input id="photo" class="file-input" type="file" accept="image/*" capture="environment" aria-describedby="photo-note model-notice">
+          <label class="button primary" for="photo">Take a photo</label>
+          <input id="photo-library" class="file-input" type="file" accept="image/*" aria-describedby="photo-note model-notice">
+          <label class="button" for="photo-library">Choose from photos</label>
+        </div>
+        <img id="photo-preview" alt="Your selected photo" hidden>
+        <button id="remove-photo" type="button" hidden>Remove photo</button>
+        <p id="photo-status" role="status"></p>
+        <progress id="model-progress" aria-label="Model download" hidden></progress>
+        <div id="photo-error" class="actions" hidden>
+          <button id="retry-photo" type="button">Retry</button>
+          <button id="manual-after-error" type="button">Use manual checks</button>
+        </div>
+        <button id="manual" type="button">Use manual checks</button>
+      </section>
+      <section id="photo-result" class="panel" aria-labelledby="result-title" hidden>
+        <h2 id="result-title" tabindex="-1">Photo result</h2>
+        <ol id="predictions" class="predictions"></ol>
+        <p>Model confidence is not a guarantee.</p>
+        <p id="photo-advice"></p>
+        <details open>
+          <summary>How often is this right?</summary>
+          <p id="accuracy-summary"></p>
+          <p>Family means plastic / metal / glass / paper / cardboard. Exact type (e.g. PET vs HDPE, copper vs brass) and e-waste: not yet measured. TrashNet is household items on a white background, not South African scrap.</p>
+          <p><a href="https://github.com/fprvwyk/scrapsight/blob/main/METHOD.md">Evaluation method on GitHub</a></p>
         </details>
-        <p id="example-active" class="badge" hidden></p>
-        <fieldset aria-describedby="question-hint">
+      </section>
+      <details id="checks" class="panel">
+        <summary id="checks-summary">Use manual checks</summary>
+        <p>These checks are rules of thumb. Skip any check you cannot do safely.</p>
+        <fieldset id="check-question" aria-describedby="question-hint">
           <legend id="question" tabindex="-1"></legend>
           <p id="question-hint"></p>
           <div id="choices" class="choices"></div>
         </fieldset>
-        <p id="check-progress" class="muted"></p>
+        <p id="check-progress" class="muted" tabindex="-1"></p>
         <div class="actions">
           <button id="back" type="button">Back</button>
           <button id="skip-check" type="button">Skip</button>
-          <button id="reset" type="button">Reset</button>
+          <button id="reset-checks" type="button">Reset checks</button>
         </div>
-        <section class="result" aria-labelledby="result-title">
-          <h3 id="result-title">Current best guess</h3>
-          <p id="result-status" class="badge" aria-live="polite" aria-atomic="true"></p>
-          <div id="evidence"></div>
-          <p id="next-question" hidden></p>
-          <button id="jump" type="button" hidden>Go to next best question</button>
-        </section>
-      </section>
+        <p id="cue-result" role="status"></p>
+        <button id="confirm-check" type="button" hidden></button>
+      </details>
       <section class="panel" aria-labelledby="confirm-title">
-        <h2 id="confirm-title" tabindex="-1">3. Confirm the material</h2>
-        <p id="confirm-hint"></p>
+        <h2 id="confirm-title" tabindex="-1">Confirm material</h2>
         <button id="confirm-best" class="primary" type="button" hidden></button>
-        <label for="material">Choose a material yourself</label>
-        <select id="material"><option value="">Choose a material</option></select>
-        <div class="actions">
-          <button id="confirm-selected" type="button" disabled>Confirm selection</button>
-          <button id="unsure" type="button">I'm not sure</button>
-        </div>
+        <label for="material">Choose a material</label>
+        <select id="material"><option value="">Select a material</option></select>
+        <button id="confirm-selected" type="button" disabled>Confirm selection</button>
         <p id="confirmation" role="status"></p>
         <div id="handling"></div>
       </section>
-      <section class="panel">
-        <h2>4. Sample buyers</h2>
-        <p class="badge sample">SAMPLE / FICTIONAL directory</p>
-        <label for="area">Your area</label>
-        <select id="area"><option>Any</option></select>
-        <p>Selected area first, then names A–Z within each group. No paid placement. No prices shown.</p>
+      <section id="buyer-panel" class="panel" aria-labelledby="buyers-title" hidden>
+        <h2 id="buyers-title" tabindex="-1"></h2>
+        <p id="buyers-label" class="directory-label"></p>
+        <label for="province">Your province</label>
+        <select id="province"></select>
         <div id="buyers"></div>
       </section>
       <section class="panel">
         <h2>Identification record</h2>
-        <p>The record includes your answers and confirmation choice. It never includes your photo.</p>
+        <p>The record includes the date, material and any model confidence. It never includes your photo.</p>
         <div class="actions">
           <button id="download" type="button">Download identification record (JSON)</button>
           <button id="copy" type="button">Copy record</button>
@@ -108,8 +116,8 @@
   <footer class="site-footer">
     <div class="wrap">
       <p data-offline-status hidden></p>
-      <p>Early prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.</p>
-      <p>No cookies, no analytics, no third-party requests; photos never leave your device.</p>
+      <p>Working prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.</p>
+      <p>Photos stay on your device. No analytics.</p>
       <p><a href="LICENSE">Apache-2.0 code</a> · <a href="LICENSE-DATA">CC BY 4.0 data, schemas and documentation</a></p>
     </div>
   </footer>

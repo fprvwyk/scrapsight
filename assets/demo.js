@@ -1,215 +1,315 @@
-import {AREAS, DISCLAIMER, buildRecord, identify, matchOfftakers} from "../engine/identify.mjs";
-import {loadDataset, loadScenarios} from "./data.js";
-import {addOption, buyerCard, downloadJSON, element, list} from "./dom.js";
+import {buildRecord, DISCLAIMER, identify} from "../engine/identify.mjs";
+import {loadDataset, read} from "./data.js";
+import {addOption, downloadJSON, element, list, setupProvincePicker, showBuyers} from "./dom.js";
+import {identifyPhoto, modelStatus} from "./vision.js";
 
 const byId = id => document.getElementById(id);
-const photo = byId("photo");
-const preview = byId("photo-preview");
-const remove = byId("remove-photo");
-let photoURL;
+const percent = value => new Intl.NumberFormat("en-GB", {style: "percent", maximumFractionDigits: 1}).format(value);
+const confidencePercent = value => value < 0.01 ? "under 1%" : value > 0.99 ? "over 99%" : percent(value);
+const megabytes = bytes => (bytes / 1_000_000).toFixed(1);
 
-function clearPhoto(clearInput = true) {
-  if (photoURL) URL.revokeObjectURL(photoURL);
-  photoURL = undefined;
-  preview.removeAttribute("src");
-  preview.hidden = remove.hidden = true;
-  if (clearInput) photo.value = "";
-}
-
-photo.addEventListener("change", () => {
-  const file = photo.files[0];
-  clearPhoto(false);
-  if (!file) return;
-  photoURL = URL.createObjectURL(file);
-  preview.src = photoURL;
-  preview.hidden = remove.hidden = false;
-});
-remove.addEventListener("click", () => {
-  clearPhoto();
-  photo.focus();
-});
-window.addEventListener("pagehide", clearPhoto);
-
-const indicators = {
-  high: "✓ High confidence",
-  medium: "◐ Medium confidence",
-  low: "△ Low confidence",
-  not_sure: "? Not sure",
-};
-
-function start({manifest, cues, materials, offtakers}, scenarios) {
-  const materialPicker = byId("material");
-  const examplePicker = byId("example");
-  const areaPicker = byId("area");
+function start({manifest, cues, materials, buyers}) {
+  const camera = byId("photo");
+  const library = byId("photo-library");
+  const preview = byId("photo-preview");
+  const status = byId("photo-status");
+  const progress = byId("model-progress");
+  const checks = byId("checks");
+  const picker = byId("material");
+  const province = byId("province");
   const materialById = new Map(materials.map(material => [material.id, material]));
-  const confirmBest = byId("confirm-best");
-  const confirmSelected = byId("confirm-selected");
-  const jump = byId("jump");
+  const checkPhoto = byId("confirm-check");
+  let file;
+  let photoURL;
+  let request = 0;
+  let queue = Promise.resolve();
+  let embeddings;
+  let accuracy;
+  let predictions = [];
   let answers = {};
-  let result;
-  let cueIndex = 0;
+  let history = [];
+  let currentCue;
+  let cueResult;
   let confirmed = null;
-  let example = null;
+  let exportRevision = 0;
 
-  for (const material of materials) addOption(materialPicker, material.name, material.id);
-  for (const scenario of scenarios) addOption(examplePicker, "SYNTHETIC · " + scenario.label, scenario.id);
-  for (const area of AREAS) addOption(areaPicker, area, area);
+  for (const material of materials) addOption(picker, material.name, material.id);
+  setupProvincePicker(province, "Western Cape", renderBuyers);
+  byId("buyers-label").textContent = buyers.label;
 
-  function showQuestion(focus = false) {
-    const cue = cues[cueIndex];
-    const question = byId("question");
-    question.textContent = cue.question;
-    byId("question-hint").textContent = cue.hint ?? "";
-    const choices = cue.values.map(value => {
-      const button = element("button", value.label);
-      button.type = "button";
-      button.setAttribute("aria-pressed", String(answers[cue.id] === value.id));
-      if (value.help) button.append(element("small", value.help));
-      button.addEventListener("click", () => answer(value.id));
-      return button;
-    });
-    byId("choices").replaceChildren(...choices);
-    byId("check-progress").textContent = `Check ${cueIndex + 1} of ${cues.length} · ${result.answered_count} answered`;
-    byId("back").disabled = cueIndex === 0;
-    if (focus) question.focus();
-  }
-
-  function showResult() {
-    const best = result.candidates[0];
-    const suggestion = result.status === "suggestion";
-    const status = byId("result-status");
-    const label = result.status === "no_match"
-      ? "× No match"
-      : indicators[result.confidence] + (suggestion ? ` · ${best.name}` : "");
-    if (status.textContent !== label) status.textContent = label;
-    status.dataset.confidence = result.confidence;
-
-    const evidence = byId("evidence");
-    evidence.replaceChildren();
-    if (result.status === "no_match") {
-      evidence.append(element("p", "This does not fit any material in this tool's list. Do not guess."));
-    } else {
-      const visible = suggestion ? [best] : result.candidates.filter(candidate => best.score - candidate.score <= 2);
-      const details = element("details");
-      details.open = evidenceOpen;
-      details.addEventListener("toggle", () => { evidenceOpen = details.open; });
-      details.append(element("summary", suggestion ? "Why this suggestion?" : "Close possibilities"));
-      for (const candidate of visible) {
-        const lines = [...candidate.matched, ...candidate.contradictions];
-        details.append(element("h4", candidate.name), lines.length ? list(lines) : element("p", "No scored checks yet."));
-      }
-      if (!suggestion) {
-        evidence.append(element("p", visible.map(candidate => candidate.name).join(", ")));
-      }
-      evidence.append(details);
-    }
-
-    const next = cues.find(cue => cue.id === result.next_question?.cue_id);
-    const nextText = byId("next-question");
-    jump.hidden = nextText.hidden = !next;
-    nextText.textContent = next ? `Next best question: ${next.question} ${result.next_question.why}` : "";
-    confirmBest.hidden = !suggestion;
-    confirmBest.textContent = suggestion ? `Yes, this is ${best.name}` : "";
-    byId("confirm-hint").textContent = suggestion
-      ? "Check the material yourself before confirming."
-      : "If you're unsure, ask a buyer or colleague to check before selling.";
-  }
-
-  let evidenceOpen = false;
-  function showBuyers() {
-    const buyers = byId("buyers");
-    buyers.replaceChildren();
-    if (!confirmed) {
-      buyers.append(element("p", "Confirm a material first to see its sample buyers."));
-      return;
-    }
-    const area = areaPicker.value;
-    const matches = matchOfftakers(offtakers, confirmed, area);
-    if (area === "Any") {
-      buyers.append(...matches.map(buyer => buyerCard(buyer)));
-      if (!matches.length) buyers.append(element("p", "No sample buyers for this material."));
-      return;
-    }
-    const local = matches.filter(buyer => buyer.area === area);
-    const elsewhere = matches.filter(buyer => buyer.area !== area);
-    if (local.length) buyers.append(element("h3", `Sample buyers in ${area}`), ...local.map(buyer => buyerCard(buyer)));
-    else buyers.append(element("p", `No sample buyer in your area (${area}) for this material.`));
-    if (elsewhere.length) buyers.append(element("h3", "Sample buyers in other areas"), ...elsewhere.map(buyer => buyerCard(buyer)));
-  }
-
-  function setConfirmation(id, explicitUnsure = false) {
-    confirmed = id;
-    materialPicker.value = id ?? "";
-    confirmSelected.disabled = !id;
-    const material = materialById.get(id);
-    byId("confirmation").textContent = material ? `You confirmed ${material.name}.` : explicitUnsure
-      ? "Not sure. Ask a buyer or colleague to check before selling."
-      : "No material confirmed yet.";
-    const handling = byId("handling");
-    handling.replaceChildren();
-    if (material) handling.append(element("h3", "Handling notes"), list(material.handling_notes));
+  function renderBuyers() {
+    if (!confirmed) return;
+    const count = showBuyers(byId("buyers"), buyers.entries, confirmed, province.value);
+    byId("buyers-title").textContent = `${count} ${count === 1 ? "buyer" : "buyers"} for ${materialById.get(confirmed).name}`;
     invalidateExport();
-    showBuyers();
   }
 
-  function update(focus = false) {
-    result = identify(materials, answers);
-    setConfirmation(null);
-    showQuestion(focus);
-    showResult();
-    const active = byId("example-active");
-    active.hidden = !example;
-    active.textContent = example ? `SYNTHETIC example loaded · ${example.label}` : "";
+  function confirm(id) {
+    confirmed = id;
+    const material = materialById.get(id);
+    picker.value = id ?? "";
+    byId("confirm-selected").disabled = !id;
+    byId("buyer-panel").hidden = !id;
+    byId("confirmation").textContent = material ? `You confirmed ${material.name}.` : "";
+    byId("handling").replaceChildren(...(material ? [element("h3", "Handling notes"), list(material.handling_notes)] : []));
+    invalidateExport();
+    if (id) {
+      renderBuyers();
+      byId("buyers-title").focus();
+    }
+  }
+
+  picker.addEventListener("change", () => { byId("confirm-selected").disabled = !picker.value; });
+  byId("confirm-selected").addEventListener("click", () => { if (picker.value) confirm(picker.value); });
+
+  function renderChecks(focus = false) {
+    const photoOptions = predictions.filter(({id}) => id !== "OTHER").slice(0, 5);
+    const pool = photoOptions.length ? photoOptions.map(({id}) => materialById.get(id)) : materials;
+    cueResult = identify(pool, answers);
+    const candidates = cueResult.candidates;
+    const remaining = cues.filter(cue => !Object.hasOwn(answers, cue.id));
+    currentCue = candidates.length ? remaining.find(cue => cue.id === cueResult.next_question?.cue_id) ??
+      remaining.find(cue => candidates.some(({id}) => materialById.get(id).cues[cue.id])) : undefined;
+
+    const photoConfidence = new Map(photoOptions.map(({id, confidence}) => [id, confidence]));
+    // Keep the highest photo confidence when checks give candidates the same score.
+    const best = [...candidates].sort((a, b) => b.score - a.score ||
+      ((photoConfidence.get(b.id) ?? 0) - (photoConfidence.get(a.id) ?? 0)))[0];
+    const hasEvidence = cueResult.answered_count > 0;
+    const bestConfidence = photoConfidence.get(best?.id);
+    const showBest = Boolean(best && hasEvidence && (photoOptions.length || cueResult.status === "suggestion"));
+    byId("cue-result").textContent = !best ? "The checks ruled out every candidate. Go back or choose a material below."
+      : showBest ? `Best fit after checks: ${best.name}${bestConfidence === undefined ? "" : ` — ${confidencePercent(bestConfidence)} model confidence from the photo`}.`
+        : !currentCue ? "The checks did not give a clear match. You can choose a material below." : "";
+    checkPhoto.hidden = !showBest;
+    checkPhoto.textContent = showBest ? `Confirm ${best.name}` : "";
+    checkPhoto.onclick = showBest ? () => confirm(best.id) : null;
+
+    const question = byId("question");
+    byId("check-question").hidden = !currentCue;
+    byId("skip-check").hidden = !currentCue;
+    byId("back").disabled = !history.length;
+    if (currentCue) {
+      question.textContent = currentCue.question;
+      byId("question-hint").textContent = currentCue.hint ?? "";
+      byId("choices").replaceChildren(...currentCue.values.map(value => {
+        const button = element("button", value.label);
+        button.type = "button";
+        if (value.help) button.append(element("small", value.help));
+        button.addEventListener("click", () => answer(value.id));
+        return button;
+      }));
+    }
+    byId("check-progress").textContent = `${cueResult.answered_count} checks answered${currentCue ? "" : " · checks complete"}`;
+    if (focus) (currentCue ? question : byId("check-progress")).focus();
   }
 
   function answer(value) {
-    answers[cues[cueIndex].id] = value;
-    const last = cueIndex === cues.length - 1;
-    if (!last) cueIndex += 1;
-    update(!last);
-    if (last) byId("confirm-title").focus();
+    history.push(currentCue.id);
+    answers[currentCue.id] = value;
+    invalidateExport();
+    renderChecks(true);
+  }
+  function resetChecks(focus = false) {
+    answers = {};
+    history = [];
+    invalidateExport();
+    renderChecks(focus);
   }
 
-  byId("back").addEventListener("click", () => { cueIndex -= 1; showQuestion(true); });
-  byId("skip-check").addEventListener("click", () => answer("skip"));
-  jump.addEventListener("click", () => {
-    cueIndex = cues.findIndex(cue => cue.id === result.next_question.cue_id);
-    showQuestion(true);
+  byId("skip-check").addEventListener("click", () => { if (currentCue) answer("skip"); });
+  byId("back").addEventListener("click", () => {
+    delete answers[history.pop()];
+    invalidateExport();
+    renderChecks(true);
   });
-  byId("load-example").addEventListener("click", () => {
-    const selected = scenarios.find(scenario => scenario.id === examplePicker.value);
-    if (!selected) return;
-    example = selected;
-    answers = {...selected.answers};
-    cueIndex = 0;
-    clearPhoto();
-    update(true);
+  byId("reset-checks").addEventListener("click", () => resetChecks(true));
+
+  function openChecks() {
+    checks.open = true;
+    renderChecks(true);
+  }
+  byId("manual").addEventListener("click", openChecks);
+  byId("manual-after-error").addEventListener("click", openChecks);
+
+  function showAccuracy(top) {
+    const bucket = top.confidence < 0.5 ? "<50%" : top.confidence < 0.8 ? "50-80%" : ">=80%";
+    const target = byId("accuracy-summary");
+    const revision = request;
+    target.textContent = "Loading evaluation results…";
+    accuracy ??= read("model/accuracy-trashnet.json");
+    accuracy.then(({test}) => {
+      if (revision !== request) return;
+      const {accuracy: rate, correct, n} = test.by_confidence[bucket];
+      target.textContent = `On a public test set (TrashNet, ${test.n} photos), when the top answer was this confident, the material family was right ${percent(rate)} of the time (${correct} of ${n}).`;
+    }).catch(() => {
+      accuracy = undefined;
+      if (revision === request) target.textContent = "Evaluation results could not load.";
+    });
+  }
+
+  function renderPhoto() {
+    const [top, second] = predictions;
+    const topKnown = top && top.id !== "OTHER";
+    const bestButton = byId("confirm-best");
+    bestButton.hidden = !topKnown;
+    bestButton.textContent = topKnown ? `Confirm ${materialById.get(top.id).name}` : "";
+    bestButton.onclick = topKnown ? () => confirm(top.id) : null;
+    byId("photo-result").hidden = !top;
+    byId("checks-summary").textContent = top ? "Improve this result" : "Use manual checks";
+    if (!top) {
+      byId("predictions").replaceChildren();
+      return;
+    }
+
+    const rows = predictions.slice(0, 3).map(({id, confidence}) => {
+      const material = materialById.get(id);
+      const name = material?.name ?? "Other";
+      const label = `${name} — ${confidencePercent(confidence)} model confidence`;
+      const row = element("li");
+      const choice = element(material ? "button" : "span", label);
+      if (material) {
+        choice.type = "button";
+        choice.setAttribute("aria-label", `Confirm ${label}`);
+        choice.addEventListener("click", () => confirm(id));
+      }
+      const bar = element("meter");
+      bar.max = 1;
+      bar.value = confidence;
+      bar.setAttribute("aria-hidden", "true");
+      row.append(choice, bar);
+      return row;
+    });
+    byId("predictions").replaceChildren(...rows);
+
+    const advice = byId("photo-advice");
+    advice.replaceChildren();
+    if (!topKnown || top.confidence < 0.5 || top.confidence - second.confidence < 0.15) {
+      advice.append(!topKnown
+        ? "This does not look like one of the 12 materials ScrapSight knows. "
+        : "Try the manual checks to narrow down this result. ");
+      const action = element("button", "Improve this result");
+      action.type = "button";
+      action.addEventListener("click", openChecks);
+      advice.append(action);
+      if (!topKnown) {
+        const choose = element("a", "Choose a material");
+        choose.href = "#confirm-title";
+        choose.addEventListener("click", event => {
+          event.preventDefault();
+          picker.focus();
+        });
+        advice.append(" ", choose);
+      }
+    }
+    showAccuracy(top);
+  }
+
+  function showProgress({phase, loaded, total}) {
+    progress.hidden = phase !== "download";
+    if (phase === "download") {
+      const first = progress.max !== total || progress.value === 0;
+      const previousMB = Math.floor(progress.value / 1_000_000);
+      progress.max = total;
+      progress.value = loaded;
+      if (first || Math.floor(loaded / 1_000_000) !== previousMB || loaded === total) {
+        status.textContent = `Downloading model: ${megabytes(loaded)} of ${megabytes(total)} MB`;
+      }
+    } else {
+      status.textContent = {verify: "Checking file…", cached: "Opening saved model…", init: "Starting model…"}[phase] ?? "";
+    }
+  }
+
+  function updateModelNotice() {
+    modelStatus().then(({cached}) => { byId("model-notice").hidden = cached; }).catch(() => {});
+  }
+
+  function analyse() {
+    const revision = ++request;
+    const selected = file;
+    status.textContent = "Preparing photo…";
+    progress.value = 0;
+    progress.hidden = true;
+    byId("photo-error").hidden = true;
+    byId("manual").hidden = false;
+    queue = queue.then(async () => {
+      if (revision !== request) return;
+      try {
+        embeddings ??= await read("model/text-embeddings.json");
+        if (revision !== request) return;
+        const result = await identifyPhoto(selected, embeddings, event => {
+          if (revision === request) showProgress(event);
+        });
+        if (revision !== request) return;
+        predictions = result;
+        renderPhoto();
+        renderChecks();
+        invalidateExport();
+        status.textContent = "Photo result ready.";
+        updateModelNotice();
+        if ([camera, library, byId("remove-photo"), document.body].includes(document.activeElement)) {
+          byId("result-title").focus();
+        }
+      } catch (error) {
+        if (revision !== request) return;
+        status.textContent = `Could not identify this photo. ${error.message}`;
+        byId("photo-error").hidden = false;
+        byId("manual").hidden = true;
+      } finally {
+        if (revision === request) progress.hidden = true;
+      }
+    });
+    return queue;
+  }
+
+  function clearPhoto() {
+    request += 1;
+    file = undefined;
+    if (photoURL) URL.revokeObjectURL(photoURL);
+    photoURL = undefined;
+    preview.removeAttribute("src");
+    preview.hidden = byId("remove-photo").hidden = true;
+    predictions = [];
+    status.textContent = "";
+    progress.hidden = byId("photo-error").hidden = true;
+    byId("manual").hidden = false;
+    checks.open = false;
+    confirm(null);
+    renderPhoto();
+    resetChecks();
+  }
+
+  for (const input of [camera, library]) {
+    input.addEventListener("change", () => {
+      const selected = input.files[0];
+      input.value = "";
+      if (!selected) return;
+      clearPhoto();
+      file = selected;
+      photoURL = URL.createObjectURL(file);
+      preview.src = photoURL;
+      preview.hidden = byId("remove-photo").hidden = false;
+      return analyse();
+    });
+  }
+  byId("retry-photo").addEventListener("click", () => {
+    if (file) {
+      byId("remove-photo").focus();
+      return analyse();
+    }
   });
-  byId("reset").addEventListener("click", () => {
-    example = null;
-    examplePicker.value = "";
-    areaPicker.value = "Any";
-    answers = {};
-    cueIndex = 0;
-    clearPhoto();
-    update(true);
+  byId("remove-photo").addEventListener("click", () => { clearPhoto(); camera.focus(); });
+  window.addEventListener("pagehide", event => {
+    if (!event.persisted && photoURL) URL.revokeObjectURL(photoURL);
   });
-  materialPicker.addEventListener("change", () => { confirmSelected.disabled = !materialPicker.value; });
-  confirmSelected.addEventListener("click", () => { if (materialPicker.value) setConfirmation(materialPicker.value); });
-  confirmBest.addEventListener("click", () => {
-    if (result.status === "suggestion") setConfirmation(result.candidates[0].id);
-  });
-  byId("unsure").addEventListener("click", () => setConfirmation(null, true));
-  areaPicker.addEventListener("change", () => { invalidateExport(); showBuyers(); });
 
   const record = () => buildRecord({
-    datasetVersion: manifest.dataset_version, createdAt: new Date().toISOString(), synthetic: Boolean(example),
-    answers, result, confirmedMaterial: confirmed, area: areaPicker.value, offtakers,
+    datasetVersion: manifest.dataset_version, createdAt: new Date().toISOString(),
+    answers, result: cueResult, predictions, confirmedMaterial: confirmed, province: province.value,
   });
   const copyBox = byId("copy-text");
   const copyLabel = byId("copy-label");
   const exportStatus = byId("export-status");
-  let exportRevision = 0;
 
   function invalidateExport() {
     exportRevision += 1;
@@ -234,6 +334,7 @@ function start({manifest, cues, materials, offtakers}, scenarios) {
       copyBox.select();
     }
   });
+
   const printView = byId("print-view");
   window.addEventListener("afterprint", () => { printView.hidden = true; printView.replaceChildren(); });
   byId("print").addEventListener("click", () => {
@@ -243,11 +344,12 @@ function start({manifest, cues, materials, offtakers}, scenarios) {
     window.print();
   });
 
+  renderChecks();
   byId("tool").hidden = false;
   byId("app-loading").hidden = true;
-  update();
+  updateModelNotice();
 }
 
-Promise.all([loadDataset(), loadScenarios()])
-  .then(([dataset, scenarios]) => start(dataset, scenarios))
-  .catch(() => { byId("app-loading").textContent = "Material data could not load. Reopen this page while connected and try again."; });
+loadDataset().then(start).catch(() => {
+  byId("app-loading").textContent = "Material data could not load. Reopen this page while connected and try again.";
+});

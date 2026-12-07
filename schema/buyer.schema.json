@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "type": "string",
+      "const": "Compiled from public listings, not endorsed. Confirm prices and requirements directly."
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
+    },
+    "ordering": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^BUY-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "town": {
+            "type": "string",
+            "minLength": 1
+          },
+          "province": {
+            "type": "string",
+            "enum": [
+              "Western Cape",
+              "Gauteng",
+              "KwaZulu-Natal",
+              "Eastern Cape",
+              "Free State",
+              "Limpopo",
+              "Mpumalanga",
+              "North West",
+              "Northern Cape"
+            ]
+          },
+          "materials": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^MAT-[A-Z]+(?:-[A-Z]+)*$"
+            }
+          },
+          "materials_as_listed": {
+            "type": "string",
+            "minLength": 1
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string",
+            "pattern": "^(?:https://[^/\\s?#]+(?:[/?#][^\\s]*)?)?$"
+          },
+          "source_url": {
+            "type": "string",
+            "pattern": "^https://[^/\\s?#]+(?:[/?#][^\\s]*)?$",
+            "format": "uri"
+          },
+          "checked": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "town",
+          "province",
+          "materials",
+          "materials_as_listed",
+          "phone",
+          "email",
+          "website",
+          "source_url",
+          "checked",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "title",
+    "label",
+    "checked",
+    "ordering",
+    "entries"
+  ],
+  "additionalProperties": false
+}

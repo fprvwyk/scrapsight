@@ -6,9 +6,9 @@ export async function loadDataset() {
   const [manifest, cues, scenarios] = await Promise.all([
     read("data/manifest.json"), read("schema/cues.json"), read("examples/scenarios.json"),
   ]);
-  const [materials, offtakers] = await Promise.all([
+  const [materials, buyers] = await Promise.all([
     Promise.all(manifest.materials.map(id => read(`data/materials/${id}.json`))),
-    Promise.all(manifest.offtakers.map(id => read(`data/offtakers/${id}.json`))),
+    read(manifest.buyers),
   ]);
-  return {manifest, cues, scenarios, materials, offtakers};
+  return {manifest, cues, scenarios, materials, buyers};
 }

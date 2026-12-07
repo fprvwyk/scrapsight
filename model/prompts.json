@@ -1,0 +1,132 @@
+{
+ "version": "0.4.0",
+ "model": "Xenova/clip-vit-base-patch32",
+ "labels": [
+  {
+   "id": "MAT-PET",
+   "family": "plastic",
+   "prompts": [
+    "a photo of a crushed plastic water bottle",
+    "a photo of a plastic soda bottle",
+    "a photo of a PET plastic drink bottle"
+   ]
+  },
+  {
+   "id": "MAT-HDPE",
+   "family": "plastic",
+   "prompts": [
+    "a photo of an opaque plastic milk bottle",
+    "a photo of a plastic detergent or shampoo bottle",
+    "a photo of a white HDPE plastic jug"
+   ]
+  },
+  {
+   "id": "MAT-LDPE",
+   "family": "plastic",
+   "prompts": [
+    "a photo of a plastic shopping bag",
+    "a photo of plastic film wrap",
+    "a photo of stretch wrap plastic"
+   ]
+  },
+  {
+   "id": "MAT-PP",
+   "family": "plastic",
+   "prompts": [
+    "a photo of a plastic food tub with a lid",
+    "a photo of a polypropylene plastic container",
+    "a photo of plastic crates and bottle caps"
+   ]
+  },
+  {
+   "id": "MAT-AL-CAN",
+   "family": "metal",
+   "prompts": [
+    "a photo of an aluminium drink can",
+    "a photo of crushed aluminum soda cans",
+    "a photo of a beverage can"
+   ]
+  },
+  {
+   "id": "MAT-STEEL",
+   "family": "metal",
+   "prompts": [
+    "a photo of a steel tin can for food",
+    "a photo of rusty steel scrap metal",
+    "a photo of iron and steel scrap"
+   ]
+  },
+  {
+   "id": "MAT-COPPER",
+   "family": "metal",
+   "prompts": [
+    "a photo of copper wire",
+    "a photo of copper pipe",
+    "a photo of shiny reddish copper scrap"
+   ]
+  },
+  {
+   "id": "MAT-BRASS",
+   "family": "metal",
+   "prompts": [
+    "a photo of brass fittings",
+    "a photo of a brass tap",
+    "a photo of yellow brass scrap"
+   ]
+  },
+  {
+   "id": "MAT-CARDBOARD",
+   "family": "cardboard",
+   "prompts": [
+    "a photo of a cardboard box",
+    "a photo of flattened corrugated cardboard",
+    "a photo of brown cardboard packaging"
+   ]
+  },
+  {
+   "id": "MAT-PAPER",
+   "family": "paper",
+   "prompts": [
+    "a photo of a crumpled sheet of paper",
+    "a photo of newspapers and magazines",
+    "a photo of printed office paper",
+    "a photo of a paper bag",
+    "a photo of a paper envelope",
+    "a photo of shredded paper",
+    "a photo of a paper receipt"
+   ]
+  },
+  {
+   "id": "MAT-GLASS",
+   "family": "glass",
+   "prompts": [
+    "a photo of a glass bottle",
+    "a photo of a green glass bottle",
+    "a photo of a brown glass bottle",
+    "a photo of a clear glass jar",
+    "a photo of a glass wine bottle",
+    "a photo of a glass beer bottle",
+    "a photo of a glass sauce bottle"
+   ]
+  },
+  {
+   "id": "MAT-EWASTE",
+   "family": "ewaste",
+   "prompts": [
+    "a photo of electronic waste",
+    "a photo of an old circuit board",
+    "a photo of old mobile phones and computer parts"
+   ]
+  },
+  {
+   "id": "OTHER",
+   "family": "other",
+   "prompts": [
+    "a photo of general rubbish",
+    "a photo of food waste and dirty mixed trash",
+    "a photo of something that is not recyclable waste"
+   ]
+  }
+ ],
+ "note": "Zero-shot CLIP prompts. Revised using TrashNet train+val images only; frozen before the held-out test evaluation."
+}

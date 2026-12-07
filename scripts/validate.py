@@ -4,16 +4,11 @@ import json
 import re
 import sys
 from pathlib import Path
+from datetime import date
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 TYPES = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool}
-PRIVATE_PATTERNS = (
-    r"[\w.+-]+@[\w.-]+\.[a-z]{2,}",
-    r"(?<!\w)\+?\d(?:[ .()-]*\d){6,}(?!\w)",
-    r"(?:[a-z][a-z\d+.-]*://|\bwww\.|\b[\w-]+\.(?:com|org|net|co\.za|za)\b)",
-    r"\bR\s*\d",
-)
-
 
 def require(condition, message):
     if not condition:
@@ -34,6 +29,11 @@ def validate(value, schema, where):
         require(value in schema["enum"], f"{where}: unexpected value {value!r}")
     if "pattern" in schema:
         require(re.fullmatch(schema["pattern"], value) is not None, f"{where}: invalid format")
+    if schema.get("format") == "date":
+        date.fromisoformat(value)
+    if schema.get("format") == "uri" or (where.endswith(".website") and value):
+        url = urlsplit(value)
+        require(url.scheme == "https" and url.hostname, f"{where}: expected HTTPS URL")
     if "minLength" in schema:
         require(len(value.strip()) >= schema["minLength"], f"{where}: missing text")
     if "minimum" in schema:
@@ -87,10 +87,18 @@ def main():
     vocab = {key: set(value.split()) for key, value in expected.items()}
 
     manifest = read("data/manifest.json")
-    require(manifest["dataset_version"] == "0.3.0-draft" and "FICTIONAL" in manifest["sample_data_notice"], "Invalid dataset metadata")
+    require(set(manifest) == {"dataset_version", "materials", "buyers"} and
+            manifest["dataset_version"] == "0.4.0-draft" and
+            manifest["buyers"] == "data/buyers/za-buyers.json", "Invalid dataset metadata")
     materials = load_records("data/materials", manifest["materials"], read("schema/material.schema.json"))
-    buyers = load_records("data/offtakers", manifest["offtakers"], read("schema/offtaker.schema.json"))
-    require(len(materials) == 11 and set(buyers) == {f"SAMPLE-OT-{letter}" for letter in "ABCDEFGH"}, "Unexpected material or sample buyer count")
+    require(len(materials) == 12, "Unexpected material count")
+    directory = read(manifest["buyers"])
+    validate(directory, read("schema/buyer.schema.json"), manifest["buyers"])
+    buyers = directory["entries"]
+    require(len({buyer["id"] for buyer in buyers}) == len(buyers), "Repeated buyer ID")
+    covered = {id_ for buyer in buyers for id_ in buyer["materials"]}
+    require(covered <= materials.keys(), f"Unknown buyer materials: {covered - materials.keys()}")
+    require(materials.keys() <= covered, f"Materials without a buyer: {materials.keys() - covered}")
 
     for id_, material in materials.items():
         for cue, profile in material["cues"].items():
@@ -104,16 +112,11 @@ def main():
         else:
             require("subtypes" not in material, f"{id_}: subtypes reserved for electronics")
 
-    for id_, buyer in buyers.items():
-        require(buyer["name"] == f"Example Buyer {id_[-1]}", f"{id_}: buyer name does not match id")
-        require(set(buyer["materials_accepted"]) <= materials.keys(), f"{id_}: unknown material")
-        require(not any(re.search(pattern, json.dumps(buyer), re.I) for pattern in PRIVATE_PATTERNS), f"{id_}: contact or currency pattern found")
-
     for scenario in read("examples/scenarios.json"):
         require(scenario["synthetic"] is True, "Examples must be synthetic")
         for cue, value in scenario["answers"].items():
             require(cue in vocab and (value == "skip" or value in vocab[cue]), f"{scenario['id']}: unknown cue or value")
-    print(f"Validated {len(materials)} materials, {len(buyers)} fictional buyers and the cue vocabulary.")
+    print(f"Validated {len(materials)} materials, {len(buyers)} buyers and the cue vocabulary.")
 
 
 if __name__ == "__main__":

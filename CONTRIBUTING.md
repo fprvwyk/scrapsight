@@ -1,21 +1,15 @@
-# Contributing to ScrapSight
+# Contributing
 
-This is a concept with an early prototype. Use synthetic examples and keep all sample buyers fictional.
+## Material profiles and checks
 
-## Materials and questions
+Use the existing vocabulary in `schema/cues.json` and follow `schema/material.schema.json`. Explain which observation distinguishes a material and where it can give an unreliable answer. Use synthetic cue scenarios for tests.
 
-- Browse the ordered vocabulary in `schema/cues.json`. Use familiar words and include a way to skip unsafe or unclear checks.
-- Add one file per material and update `data/manifest.json`. Explain its common confusions and use conservative, practical handling notes. Keep review status at `draft-unreviewed`.
-- Treat a hard cue as a strong contradiction for the specific profile. Account for coatings, mixed items and readings affected by shape.
-- Suggest new cues with examples that show what they distinguish. Update the engine cue order, vocabulary, schemas, validator and offline cache together.
-- Add or update synthetic scenarios to cover changed behavior. Run `sh scripts/check.sh` and update the service worker's cache version when shipping cached changes.
+## Buyer listings
 
-## Labelled photos
+Open a GitHub issue or propose an edit to `data/buyers/za-buyers.json`. Give the business name, town and province, the listed materials and a public source URL that supports the details. For a correction or removal, identify the current listing by ID or by name and town. Give a public source URL for any replacement details. Leave fields blank when the source provides no information and omit staff-named personal email addresses. [GitHub issues](https://github.com/fprvwyk/scrapsight/issues)
 
-A contribution feature would require informed, explicit consent covering the intended open dataset and how photos could be reused. Use photos of materials only. Keep faces, people, identifying details and personal data out of the image and its metadata. The current app keeps reference photos on the device.
+## Re-run the evaluation
 
-## Offtakers
+Run `sh scripts/eval/prepare-trashnet.sh`, then serve the repo with `python3 -m http.server 8000`. Open `http://localhost:8000/scripts/eval/browser-eval.html` in Chrome and run `await runEval()` in the developer console. Save the JSON shown on the page as `rows.json` and score it with `python3 scripts/eval/score.py rows.json`. Keep prompt development to train and validation photos. [Evaluation protocol](METHOD.md)
 
-The checked-in sample entries stay fictional. Real buyers would have to opt in themselves with written consent and verifiable details through a separate reviewed process. Do not submit real contact details through these sample records.
-
-Data records, schemas and documentation use [CC BY 4.0](LICENSE-DATA). Code uses [Apache-2.0](LICENSE).
+Run `sh scripts/check.sh` before submitting a change.
