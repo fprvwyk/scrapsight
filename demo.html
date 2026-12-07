@@ -6,13 +6,21 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Interactive early-prototype demo of the Open Waste Rules deterministic engine on synthetic scenarios.">
 <title>Demo: Open Waste Rules (early prototype, synthetic scenarios)</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Try the demo | Open Waste Rules">
+<meta property="og:description" content="Check sample waste rules with the deterministic rules engine. Early prototype. Synthetic examples. Not legal advice.">
+<meta property="og:image" content="https://open-waste-rules.pages.dev/assets/social-preview.png">
+<meta property="og:image:alt" content="Open Waste Rules rule record mark and wordmark. Waste rules small recyclers can check, not just trust. Early prototype, synthetic examples, not legal advice.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Open Waste Rules rule record mark and wordmark. Waste rules small recyclers can check, not just trust. Early prototype, synthetic examples, not legal advice.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="draft-banner" role="note">Early prototype &middot; Concept stage &middot; Records transcribed, not yet legally reviewed <span>&middot; Examples are synthetic &middot; Not legal advice</span></div>
 <nav class="site-nav" aria-label="Main"><div class="wrap">
-  <a class="brand" href="./">Open Waste Rules</a>
+  <a class="brand" href="./"><img src="assets/logo-mark.svg" alt="" width="32" height="32">Open Waste Rules</a>
   <a class="nav" href="./">Overview</a>
   <a class="nav" href="demo.html" aria-current="page">Try the demo</a>
   <a class="nav" href="records.html">Rule records</a>
@@ -22,7 +30,7 @@
 
 <section class="hero tight" >
   <h1>Try the rules engine</h1>
-  <p class="lede">Pick a <strong>synthetic</strong> scenario or answer the questions yourself. The engine checks each of the 10 sample rules against only what you answered. Anything it cannot settle, it says so.</p>
+  <p class="lede demo-intro">Pick a <strong>synthetic</strong> scenario or answer the questions yourself. The engine checks each of the 10 sample rules against only what you answered. Anything it cannot settle, it says so.</p>
   <p class="note"><strong>Early prototype.</strong> Records are transcribed and not legally reviewed. Nothing here describes a real operator or is legal advice. Everything runs in your browser; your answers are not sent anywhere.</p>
   <noscript><p class="load-error">This demo needs JavaScript. The rule data is also readable as plain JSON in <a href="https://github.com/fprvwyk/open-waste-rules/tree/main/data/za" rel="noopener">the repository</a>.</p></noscript>
 </section>
@@ -36,17 +44,32 @@
     <form id="answers-form" aria-label="Questions"></form>
   </aside>
   <div class="results-col">
+    <section class="card read-result" aria-labelledby="read-result-h">
+      <h2 id="read-result-h">How to read a result</h2>
+      <ul>
+        <li><strong>Conditions met.</strong> Your answers satisfy the rule’s conditions.</li>
+        <li><strong>Conditions not met.</strong> At least one answer conflicts with a required condition.</li>
+        <li><strong>Cannot decide.</strong> The rule needs more answers. Each result lists the missing facts.</li>
+      </ul>
+    </section>
     <div class="summary" id="summary" role="status" aria-live="polite">Loading&hellip;</div>
+    <div class="demo-actions">
+      <button type="button" class="btn secondary small" id="print" disabled>Print / save as PDF</button>
+    </div>
     <div id="results"></div>
     <section class="scope" aria-labelledby="scope-h">
       <h2 id="scope-h">What this tool does not decide</h2>
       <ul id="scope-list"></ul>
     </section>
-    <section class="scope" aria-labelledby="trace-h">
+    <section class="scope trace-section" aria-labelledby="trace-h">
       <h2 id="trace-h">Decision trace</h2>
       <p>Every result can be exported as an auditable JSON trace: answers, rule IDs, exact citations with hashes, and a dataset fingerprint. <span id="dataset-info"></span></p>
-      <p><button type="button" class="btn small" id="download">Download decision trace (JSON)</button></p>
-      <details><summary>Show the trace</summary><pre><code id="trace-json"></code></pre></details>
+      <div class="demo-actions">
+        <button type="button" class="btn small" id="download" disabled>Download decision trace (JSON)</button>
+        <button type="button" class="btn secondary small" id="copy" disabled>Copy trace</button>
+      </div>
+      <p id="copy-status" role="status"></p>
+      <details id="trace-details"><summary>Show the trace</summary><pre><code id="trace-json"></code></pre></details>
     </section>
   </div>
 </div>

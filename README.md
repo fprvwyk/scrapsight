@@ -1,4 +1,6 @@
-# Open Waste Rules (working title)
+<p align="center">
+  <img src="assets/logo.svg" alt="Open Waste Rules" width="360">
+</p>
 
 > **Early prototype. Concept stage. Records transcribed, not yet legally reviewed. Not legal advice. Not endorsed by any government body.**
 

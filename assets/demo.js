@@ -37,7 +37,13 @@ function buildForm() {
     }));
   });
   form.replaceChildren(...groups);
-  form.addEventListener("change", () => { state.scenario = null; syncScenarioButtons(); readForm(); render(); });
+  form.addEventListener("change", () => {
+    if (state.scenario) history.replaceState(null, "", location.pathname);
+    state.scenario = null;
+    syncScenarioButtons();
+    readForm();
+    render();
+  });
 }
 
 function readForm() {
@@ -55,13 +61,22 @@ function writeForm(answers) {
   readForm();
 }
 function syncScenarioButtons() {
-  for (const b of document.querySelectorAll(".scen button")) b.setAttribute("aria-pressed", String(b.dataset.id === state.scenario));
+  for (const b of document.querySelectorAll(".scen button")) b.setAttribute("aria-pressed", String(b.dataset.id === state.scenario?.id));
+}
+function loadScenario(scenario) {
+  state.scenario = scenario;
+  writeForm(scenario.facts);
+  syncScenarioButtons();
+  render();
 }
 function buildScenarios() {
   const box = $("scenarios");
   box.replaceChildren(...state.ds.scenarios.map((s) => {
     const b = h("button", { type: "button", "data-id": s.id, "aria-pressed": "false" }, h("strong", {}, s.title), h("span", {}, s.blurb));
-    b.addEventListener("click", () => { state.scenario = s.id; writeForm(s.facts); syncScenarioButtons(); render(); history.replaceState(null, "", "#scenario=" + s.id); });
+    b.addEventListener("click", () => {
+      loadScenario(s);
+      history.replaceState(null, "", "#scenario=" + s.id);
+    });
     return b;
   }));
   $("reset").addEventListener("click", () => { state.scenario = null; writeForm({}); syncScenarioButtons(); render(); history.replaceState(null, "", location.pathname); });
@@ -93,6 +108,7 @@ function render() {
   const byId = Object.fromEntries(ds.records.map((r) => [r.id, r]));
   const answered = Object.keys(state.answers).length;
   $("summary").replaceChildren(
+    ...(state.scenario ? [h("p", { class: "print-context" }, `Loaded synthetic scenario: ${state.scenario.title}`)] : []),
     h("p", {}, h("strong", {}, answered ? `${answered} answer${answered === 1 ? "" : "s"} given. ` : "No answers yet, so every rule abstains. "), "Each rule is checked only against what you have answered."),
     h("div", { class: "counts" },
       h("span", { class: "badge b-met" }, `${ev.summary.met} conditions met`),
@@ -108,18 +124,43 @@ function render() {
     return items.length ? [h("h2", {}, `${title} (${items.length})`), ...items.map((r) => ruleCard(r, byId[r.id]))] : [];
   }));
   const trace = buildTrace(ds.records, state.answers, { createdAt: new Date().toISOString(), datasetVersion: ds.manifest.dataset_version, datasetDigest: ds.digest, notDecided: ds.facts.not_decided_by_this_tool,
-    notice: state.scenario ? `Exported from the early-prototype browser demo using SYNTHETIC scenario '${state.scenario}'. Not advice.` : "Exported from the early-prototype browser demo. Answers are whatever the user chose. Not advice." });
+    notice: state.scenario ? `Exported from the early-prototype browser demo using SYNTHETIC scenario '${state.scenario.id}'. Not advice.` : "Exported from the early-prototype browser demo. Answers are whatever the user chose. Not advice." });
   const json = JSON.stringify(trace, null, 2);
   $("trace-json").textContent = json;
   state.traceJson = json;
+  $("copy-status").textContent = "";
 }
 
-function wireTraceButtons() {
+function wireResultActions() {
   $("download").addEventListener("click", () => {
     const url = URL.createObjectURL(new Blob([state.traceJson], { type: "application/json" }));
     const a = h("a", { href: url, download: "open-waste-rules-decision-trace.json" });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+  $("copy").addEventListener("click", async () => {
+    const json = state.traceJson;
+    $("copy-status").textContent = "";
+    try {
+      await navigator.clipboard.writeText(json);
+      if (state.traceJson === json) $("copy-status").textContent = "Decision trace copied.";
+    } catch {
+      if (state.traceJson !== json) return;
+      $("trace-details").open = true;
+      $("copy-status").textContent = "Clipboard unavailable. Copy the JSON below or use Download decision trace.";
+    }
+  });
+
+  let expandedForPrint = [];
+  window.addEventListener("beforeprint", () => {
+    expandedForPrint = [...$("results").querySelectorAll("details:not([open])")];
+    for (const details of expandedForPrint) details.open = true;
+  });
+  window.addEventListener("afterprint", () => {
+    for (const details of expandedForPrint) details.open = false;
+    expandedForPrint = [];
+  });
+  $("print").addEventListener("click", () => window.print());
+  for (const id of ["download", "copy", "print"]) $(id).disabled = false;
 }
 
 async function main() {
@@ -128,10 +169,11 @@ async function main() {
   } catch (err) { showError($("results"), err); return; }
   $("scope-list").replaceChildren(...state.ds.facts.not_decided_by_this_tool.map((n) => h("li", {}, h("strong", {}, n.topic + ". "), n.reason)));
   $("dataset-info").textContent = `Dataset ${state.ds.manifest.dataset_version}, ${state.ds.records.length} records, fingerprint ${state.ds.digest.slice(0, 16)}\u2026`;
-  buildForm(); buildScenarios(); wireTraceButtons();
+  buildForm(); buildScenarios();
   const m = /scenario=([\w-]+)/.exec(location.hash);
   const s = m && state.ds.scenarios.find((x) => x.id === m[1]);
-  if (s) { state.scenario = s.id; writeForm(s.facts); syncScenarioButtons(); }
-  render();
+  if (s) loadScenario(s);
+  else render();
+  wireResultActions();
 }
 main();

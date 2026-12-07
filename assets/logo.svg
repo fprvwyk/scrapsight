@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="88" viewBox="0 0 360 88" role="img" aria-labelledby="title">
+  <title id="title">Open Waste Rules</title>
+  <rect width="360" height="88" rx="16" fill="#f7f3ea"/>
+  <g transform="translate(12 12)">
+    <rect width="64" height="64" rx="13" fill="#1f4a3a"/>
+    <path d="M19 10h18l10 10v30a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" fill="#f7f3ea"/>
+    <g fill="none" stroke="#1f4a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M37 10v10h10" opacity=".55"/>
+      <path d="M31 26v6m-8 6v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/>
+      <path d="m19 43 3 3 5-6"/>
+    </g>
+    <circle cx="31" cy="25" r="2" fill="#1f4a3a"/>
+    <circle cx="39" cy="43" r="3.5" fill="none" stroke="#7a2e0e" stroke-width="2.5"/>
+  </g>
+  <text x="91" y="54" fill="#1f4a3a" font-family="system-ui, sans-serif" font-size="27" font-weight="700">Open Waste Rules</text>
+</svg>
