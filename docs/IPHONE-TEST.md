@@ -1,0 +1,11 @@
+# Manual iPhone and Safari test
+
+Record the iPhone model, iOS version, Safari or Home Screen mode, network and observed result for every run. This checklist has yet to be run on an iPhone. Use an HTTPS preview. A computer's plain HTTP LAN address may lack the secure context required by service workers and model checksum verification.
+
+1. Open **Identify** in Safari with fresh site data. Check that manual identification, the province picker and buyer links work before downloading the photo model.
+2. Use **Take a photo**. Check rear-camera selection, permission denial and cancelling before and after an earlier successful result. Capture a portrait and a landscape photo with the item centred. Verify image orientation and that the page stays responsive.
+3. Use **Choose from photos**. Test JPEG, PNG, a native HEIF photo if available and a large recent capture. Ask VoiceOver to read both picker labels and the current status. An unsupported format should show recovery choices. Selecting the same file after clearing it should work.
+4. On Wi-Fi, start a fresh model download. Interrupt the connection mid-download, restore it and retry. Check that the manual route remains available and the download notice reflects whether both model and runtime are saved. Repeat in Private Browsing, where storage may be unavailable or temporary.
+5. Identify two different photos in succession, replace a photo during processing, and lock and unlock the phone during inference. Confirm that old results do not replace the newest selection. If Safari ends the worker, try again with a smaller JPEG. The model runs in single-threaded WASM and requires a device with enough memory for both decoding and inference.
+6. Load the app successfully, complete one photo, turn on Airplane Mode, and reopen **Identify**. Try a new photo, manual checks and buyer lookup. Repeat when launched from the Home Screen. If storage was cleared or evicted, manual checks should remain available when the app shell is still cached.
+7. After a local update, check that a photo in progress survives service worker activation. With Safari Web Inspector, check that the model and runtime are downloads and that analysis generates no photo upload.

@@ -9,43 +9,121 @@ let worker = null;
 let seq = 0;
 const pending = new Map();
 
+const WORKER_TIMEOUT_MS = 120_000;
+
+function resetWorker(error) {
+  worker?.terminate();
+  worker = null;
+  for (const job of pending.values()) {
+    clearTimeout(job.timer);
+    job.reject(error);
+  }
+  pending.clear();
+}
+
+function watch(job) {
+  clearTimeout(job.timer);
+  job.timer = setTimeout(() => {
+    resetWorker(new Error("Photo processing stalled. Try again or use manual checks."));
+  }, WORKER_TIMEOUT_MS);
+}
+
 function getWorker() {
   if (!worker) {
-    worker = new Worker(new URL("./vision-worker.js", import.meta.url), {type: "module"});
-    worker.onmessage = ({data}) => {
-      const p = pending.get(data.id);
-      if (!p) return;
-      if (data.type === "progress") { p.onProgress?.(data); return; }
+    const current = new Worker(new URL("./vision-worker.js", import.meta.url), {type: "module"});
+    worker = current;
+    current.onmessage = ({data}) => {
+      const job = pending.get(data.id);
+      if (!job) return;
+      if (data.type === "progress") {
+        watch(job);
+        job.onProgress?.(data);
+        return;
+      }
+      clearTimeout(job.timer);
       pending.delete(data.id);
-      if (data.type === "error") p.reject(new Error(data.message)); else p.resolve(data);
+      if (data.type === "error") job.reject(new Error(data.message)); else job.resolve(data);
     };
-    worker.onerror = e => { for (const p of pending.values()) p.reject(new Error(e.message || "Worker failed")); pending.clear(); worker = null; };
+    current.onerror = event => {
+      if (worker === current) resetWorker(new Error(event.message || "Photo processing is unavailable."));
+    };
+    current.onmessageerror = () => {
+      if (worker === current) resetWorker(new Error("Could not read the photo result."));
+    };
   }
   return worker;
 }
 
 function call(msg, onProgress, transfer = []) {
   return new Promise((resolve, reject) => {
+    const target = getWorker();
     const id = ++seq;
-    pending.set(id, {resolve, reject, onProgress});
-    getWorker().postMessage({id, ...msg}, transfer);
+    const job = {resolve, reject, onProgress};
+    pending.set(id, job);
+    try {
+      target.postMessage({id, ...msg}, transfer);
+      watch(job);
+    } catch (error) {
+      pending.delete(id);
+      reject(error);
+    }
   });
 }
 
 export const modelStatus = () => call({type: "status"});
 export const loadModel = onProgress => call({type: "load"}, onProgress);
 
+async function decode(blob) {
+  try {
+    const bitmap = await createImageBitmap(blob, {imageOrientation: "from-image"});
+    return {source: bitmap, width: bitmap.width, height: bitmap.height, release: () => bitmap.close()};
+  } catch {
+    // Safari versions differ in which camera and library formats ImageBitmap can decode.
+    const url = URL.createObjectURL(blob);
+    const image = new Image();
+    try {
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = () => reject(new Error("Choose a JPEG or PNG, or use manual checks."));
+        image.src = url;
+      });
+      return {source: image, width: image.naturalWidth, height: image.naturalHeight,
+        release: () => URL.revokeObjectURL(url)};
+    } catch (error) {
+      URL.revokeObjectURL(url);
+      throw error;
+    }
+  }
+}
+
+function canvasContext() {
+  if (typeof OffscreenCanvas === "function") {
+    try {
+      const context = new OffscreenCanvas(SIZE, SIZE).getContext("2d", {willReadFrequently: true});
+      if (context) return context;
+    } catch { /* fall back to HTML canvas */ }
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = SIZE;
+  const context = canvas.getContext("2d", {willReadFrequently: true});
+  if (!context) throw new Error("Image processing is unavailable on this browser.");
+  return context;
+}
+
 export async function preprocess(blob) {
-  const bmp = await createImageBitmap(blob, {imageOrientation: "from-image"});
-  const scale = SIZE / Math.min(bmp.width, bmp.height);
-  const w = Math.max(SIZE, Math.round(bmp.width * scale));
-  const h = Math.max(SIZE, Math.round(bmp.height * scale));
-  const canvas = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(SIZE, SIZE) : Object.assign(document.createElement("canvas"), {width: SIZE, height: SIZE});
-  const ctx = canvas.getContext("2d", {willReadFrequently: true});
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(bmp, Math.round((SIZE - w) / 2), Math.round((SIZE - h) / 2), w, h);
-  bmp.close?.();
+  const image = await decode(blob);
+  let ctx;
+  try {
+    const scale = SIZE / Math.min(image.width, image.height);
+    const w = Math.max(SIZE, Math.round(image.width * scale));
+    const h = Math.max(SIZE, Math.round(image.height * scale));
+    ctx = canvasContext();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(image.source, Math.round((SIZE - w) / 2), Math.round((SIZE - h) / 2), w, h);
+  } finally {
+    image.release();
+  }
   const {data} = ctx.getImageData(0, 0, SIZE, SIZE);
   const px = new Float32Array(3 * SIZE * SIZE);
   for (let i = 0; i < SIZE * SIZE; i++) {

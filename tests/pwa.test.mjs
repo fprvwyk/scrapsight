@@ -98,7 +98,7 @@ test("precache paths exist and include the app shell, icons and entire dataset",
   assert.equal(sim.cachesByName.has("scrapsight-old"), false);
   assert.equal(sim.cachesByName.has("unrelated"), true);
   assert.equal(sim.cachesByName.has("scrapsight-model-v1"), true);
-  assert.equal(sim.cachesByName.has("scrapsight-0.4.0-v2"), true);
+  assert.equal(sim.cachesByName.has("scrapsight-0.4.0-v3"), true);
 
   const {manifest} = await loadDataset();
   const pwa = JSON.parse(await readFile(new URL("manifest.webmanifest", root), "utf8"));
