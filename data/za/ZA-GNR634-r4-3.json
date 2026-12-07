@@ -1,0 +1,54 @@
+{
+  "id": "ZA-GNR634-r4-3",
+  "schema_version": "0.1.0-draft",
+  "jurisdiction": "ZA",
+  "instrument": {
+    "short_name": "GN R634 of 2013",
+    "title": "Waste Classification and Management Regulations",
+    "number": "R.634",
+    "gazette_no": "36784",
+    "date_published": "2013-08-23",
+    "issuer": "Department of Environmental Affairs (SA)",
+    "type": "regulation",
+    "enabling_act": "National Environmental Management: Waste Act 59 of 2008"
+  },
+  "pinpoint": "reg 4(3)",
+  "kind": "obligation",
+  "topics": [
+    "classification",
+    "segregation"
+  ],
+  "verbatim_text": "Waste must be kept separate for the purposes of classification in terms of subregulation (2), and must not be mixed prior to classification.",
+  "text_sha256": "257cf32bee8e76759213e40733a0afb4a62e718c15e9a95baa78f6466de2416b",
+  "language": "en",
+  "plain_language": "Keep waste streams separate until each has been classified. Do not mix them first.",
+  "plain_language_is_authoritative": false,
+  "applies_when": {
+    "all": [
+      {
+        "fact": "actor.generates_waste",
+        "op": "==",
+        "value": true
+      }
+    ]
+  },
+  "outcome": {
+    "type": "obligation",
+    "action": "keep_separate_until_classified"
+  },
+  "related": [
+    "ZA-GNR634-r4-2"
+  ],
+  "source": {
+    "url": "https://www.gov.za/sites/default/files/gcis_document/201409/36784rg10008gon634.pdf",
+    "retrieved_on": null,
+    "retrieval_note": "Text transcribed from the official Gazette. Re-check the verbatim text against the source URL and record the retrieval date before release."
+  },
+  "verification": {
+    "status": "transcribed-unreviewed",
+    "checked_by": null,
+    "checked_on": null
+  },
+  "notes": null,
+  "licence_note": "Official legislative texts are generally not subject to copyright in South Africa (to be confirmed by a lawyer before release). Plain-language summaries and structure are released under CC BY 4.0 (see LICENSE-DATA)."
+}

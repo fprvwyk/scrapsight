@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Open Waste Rules: draft demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="draft-banner" class="draft-banner" role="status">
+    Draft: records transcribed, not yet legally reviewed
+  </div>
+
+  <header class="site-header">
+    <p class="eyebrow">South Africa starter · v0.1 draft</p>
+    <h1>Open Waste Rules</h1>
+    <p class="tagline">Machine-readable waste regulation, with the original legal text kept.</p>
+    <nav class="tabs" aria-label="Demo sections">
+      <a href="#readme" id="tab-readme" class="tab is-active">README</a>
+      <a href="#records" id="tab-records" class="tab">Rule records <span id="record-count" class="count"></span></a>
+      <a href="#trace" id="tab-trace" class="tab">Decision trace</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="load-error" class="load-error" hidden></p>
+
+    <section id="panel-readme" class="panel is-visible">
+      <article id="readme" class="prose">Loading README…</article>
+    </section>
+
+    <section id="panel-records" class="panel" hidden>
+      <div id="record-list-wrap">
+        <h2>Rule records</h2>
+        <p class="lede">Ten sample South African rule records. Every one is still <code>transcribed-unreviewed</code>. The plain-language reading is not authoritative; the verbatim text is.</p>
+        <div id="record-list">Loading records…</div>
+      </div>
+      <article id="record-detail" class="record-detail" hidden></article>
+    </section>
+
+    <section id="panel-trace" class="panel" hidden>
+      <div id="trace">Loading example decision trace…</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Code: Apache-2.0. Data, schema and documentation: CC BY 4.0. Copyright 2026 Francois Pieter Retief van Wyk. Not legal advice. Not endorsed by any government body.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

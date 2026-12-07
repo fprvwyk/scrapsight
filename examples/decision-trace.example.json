@@ -1,0 +1,37 @@
+{
+  "_notice": "SYNTHETIC EXAMPLE. Invented to show the format only. It describes no real operator, waste stream, lab result or regulator decision and is not advice.",
+  "trace_version": "0.1.0-draft",
+  "created_at": "YYYY-MM-DD (filled in by the tool)",
+  "dataset_version": "git commit hash of the rules used (filled in by the tool)",
+  "operator_answers": {
+    "actor.generates_waste": true,
+    "waste.listed_in_annexure_1": false,
+    "waste.has_been_treated": true
+  },
+  "steps": [
+    {
+      "step": 1,
+      "question": "Does this operator need to classify its waste?",
+      "rule_ids": ["ZA-GNR634-r4-2"],
+      "verbatim_citation": "all waste generators must ensure that the waste they generate is classified in accordance with SANS 10234 within one hundred and eighty (180) days of generation.",
+      "result": "obligation applies",
+      "tool_decision_basis": "deterministic rule match on operator answers (no AI involved)"
+    },
+    {
+      "step": 2,
+      "question": "Has the waste been treated, which requires fresh classification?",
+      "rule_ids": ["ZA-GNR634-r4-5"],
+      "result": "obligation applies: re-classify treated waste and any residue",
+      "tool_decision_basis": "deterministic rule match on operator answers (no AI involved)"
+    },
+    {
+      "step": 3,
+      "question": "Is the stream hazardous or non-hazardous?",
+      "rule_ids": [],
+      "result": "NOT DECIDED. Needs laboratory and SANS 10234 assessment by a competent person",
+      "tool_decision_basis": "the tool abstains because the answer depends on evidence it does not have and a standard it does not reproduce"
+    }
+  ],
+  "open_items": ["Evidence still needed: lab results", "Rules in this trace with verification status 'transcribed-unreviewed' must be confirmed against the Gazette before relying on the output"],
+  "disclaimer": "Decision support only, not legal advice."
+}

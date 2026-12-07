@@ -1,0 +1,53 @@
+{
+  "id": "ZA-GNR634-r4-1",
+  "schema_version": "0.1.0-draft",
+  "jurisdiction": "ZA",
+  "instrument": {
+    "short_name": "GN R634 of 2013",
+    "title": "Waste Classification and Management Regulations",
+    "number": "R.634",
+    "gazette_no": "36784",
+    "date_published": "2013-08-23",
+    "issuer": "Department of Environmental Affairs (SA)",
+    "type": "regulation",
+    "enabling_act": "National Environmental Management: Waste Act 59 of 2008"
+  },
+  "pinpoint": "reg 4(1)",
+  "kind": "eligibility",
+  "topics": [
+    "classification"
+  ],
+  "verbatim_text": "Wastes listed in Annexure 1 of these Regulations do not require classification in terms of SANS 10234.",
+  "text_sha256": "fd9de322fca006a5ecadae0ebadbc3fbc7e292699082353779fad7e762da2b08",
+  "language": "en",
+  "plain_language": "If a waste is listed in Annexure 1 of these Regulations, it does not have to be classified under SANS 10234.",
+  "plain_language_is_authoritative": false,
+  "applies_when": {
+    "all": [
+      {
+        "fact": "waste.listed_in_annexure_1",
+        "op": "==",
+        "value": true
+      }
+    ]
+  },
+  "outcome": {
+    "type": "eligibility",
+    "effect": "SANS 10234 classification is not required"
+  },
+  "related": [
+    "ZA-GNR634-r4-2"
+  ],
+  "source": {
+    "url": "https://www.gov.za/sites/default/files/gcis_document/201409/36784rg10008gon634.pdf",
+    "retrieved_on": null,
+    "retrieval_note": "Text transcribed from the official Gazette. Re-check the verbatim text against the source URL and record the retrieval date before release."
+  },
+  "verification": {
+    "status": "transcribed-unreviewed",
+    "checked_by": null,
+    "checked_on": null
+  },
+  "notes": "SANS 10234 is a copyrighted SABS standard. This dataset only references it and never reproduces it. Check Annexure 1 itself before relying on this exception.",
+  "licence_note": "Official legislative texts are generally not subject to copyright in South Africa (to be confirmed by a lawyer before release). Plain-language summaries and structure are released under CC BY 4.0 (see LICENSE-DATA)."
+}

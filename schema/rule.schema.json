@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/open-waste-rules/schema/rule.schema.json",
+  "title": "Open Waste Rules: rule record (v0.1 draft)",
+  "description": "One legal provision as auditable, machine-readable data. The core is jurisdiction-neutral. Country-specific profiles (for example data/za/) add instruments and fact names but do not change the core. 'verbatim_text' is the legal text. Everything else is interpretation and MUST be labelled as such.",
+  "type": "object",
+  "required": ["id","schema_version","jurisdiction","instrument","pinpoint","kind","verbatim_text","text_sha256","plain_language","plain_language_is_authoritative","applies_when","outcome","source","verification"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z]{2}-[A-Za-z0-9.\\-]+$", "description": "Stable ID: ISO country code, then instrument and pinpoint. IDs are never reused."},
+    "schema_version": {"type": "string"},
+    "jurisdiction": {"type": "string", "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$", "description": "ISO 3166-1 alpha-2, optionally with a subdivision (for example ZA-WC for a Western Cape rule)."},
+    "instrument": {
+      "type": "object",
+      "required": ["short_name","title","number","date_published","issuer","type"],
+      "properties": {
+        "short_name": {"type": "string"}, "title": {"type": "string"}, "number": {"type": "string"},
+        "gazette_no": {"type": "string"}, "date_published": {"type": "string", "format": "date"},
+        "issuer": {"type": "string"}, "type": {"type": "string"}, "enabling_act": {"type": "string"},
+        "amendment_note": {"type": "string"}
+      }
+    },
+    "pinpoint": {"type": "string", "description": "Regulation, section or paragraph."},
+    "kind": {"enum": ["obligation","definition","criterion","procedure_step","eligibility","threshold","trigger","prohibition","default_rule"]},
+    "topics": {"type": "array", "items": {"type": "string"}},
+    "verbatim_text": {"type": "string", "description": "Exact legal text, whitespace-normalised. Never paraphrased."},
+    "text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of verbatim_text, so any change to the legal text is detectable."},
+    "language": {"type": "string"},
+    "plain_language": {"type": "string", "description": "A plain-language reading. NOT authoritative."},
+    "plain_language_is_authoritative": {"const": false},
+    "applies_when": {"$ref": "#/$defs/predicate", "description": "Conditions under which the rule applies, as a small boolean predicate over named facts. Facts are asked of the operator or filled from lab or site data."},
+    "outcome": {"type": "object", "required": ["type"], "description": "What the rule requires or triggers. Free-form per 'type' in v0.1."},
+    "related": {"type": "array", "items": {"type": "string"}, "description": "IDs of other records."},
+    "source": {
+      "type": "object", "required": ["url","retrieved_on","retrieval_note"],
+      "properties": {"url": {"type": ["string","null"]}, "retrieved_on": {"type": ["string","null"]}, "retrieval_note": {"type": "string"}}
+    },
+    "verification": {
+      "type": "object", "required": ["status","checked_by","checked_on"],
+      "properties": {
+        "status": {"enum": ["transcribed-unreviewed","source-checked","expert-reviewed","superseded"]},
+        "checked_by": {"type": ["string","null"]}, "checked_on": {"type": ["string","null"]}
+      }
+    },
+    "notes": {"type": ["string","null"], "description": "Known ambiguities and open interpretation questions. Be honest. Do not hide uncertainty."},
+    "licence_note": {"type": "string"}
+  },
+  "$defs": {
+    "predicate": {
+      "type": "object",
+      "minProperties": 1, "maxProperties": 1,
+      "properties": {
+        "all": {"type": "array", "items": {"$ref": "#/$defs/predicate_or_test"}},
+        "any": {"type": "array", "items": {"$ref": "#/$defs/predicate_or_test"}}
+      },
+      "additionalProperties": false
+    },
+    "predicate_or_test": {
+      "oneOf": [
+        {"$ref": "#/$defs/predicate"},
+        {"type": "object", "required": ["fact","op","value"], "properties": {"fact": {"type": "string"}, "op": {"enum": ["==","!=",">","<",">=","<=","in"]}, "value": {}}, "additionalProperties": false}
+      ]
+    }
+  }
+}
