@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "scrapsight-";
-const CACHE_NAME = CACHE_PREFIX + "0.4.0-v3";
+const CACHE_NAME = CACHE_PREFIX + "0.4.0-v4";
 const PRECACHE = [
   "./index.html",
   "./app.html",

@@ -19,9 +19,10 @@ export function addOption(select, label, value) {
   select.append(option);
 }
 
-function link(text, href, className, external = false) {
+function link(text, href, className, buyerName, external = false) {
   const anchor = element("a", text, className);
   anchor.href = href;
+  anchor.setAttribute("aria-label", `${text} · ${buyerName}`);
   if (external) {
     anchor.target = "_blank";
     anchor.rel = "noopener noreferrer";
@@ -36,11 +37,11 @@ function buyerCard(buyer) {
   if (buyer.note) card.append(element("p", buyer.note));
   if (buyer.phone) card.append(element("p", buyer.phone));
   const actions = element("div", undefined, "actions");
-  if (buyer.phone) actions.append(link("Call", telHref(buyer.phone), "button"));
-  if (buyer.email) actions.append(link("Email", mailHref(buyer.email), "button"));
-  if (buyer.website) actions.append(link("Website", buyer.website, "button", true));
+  if (buyer.phone) actions.append(link("Call", telHref(buyer.phone), "button", buyer.name));
+  if (buyer.email) actions.append(link("Email", mailHref(buyer.email), "button", buyer.name));
+  if (buyer.website) actions.append(link("Website", buyer.website, "button", buyer.name, true));
   if (actions.children.length) card.append(actions);
-  card.append(link(`Source · checked ${buyer.checked}`, buyer.source_url, "source-link", true));
+  card.append(link(`Source · checked ${buyer.checked}`, buyer.source_url, "source-link", buyer.name, true));
   return card;
 }
 

@@ -11,10 +11,10 @@ This project is for people who want scrap identification and buyer matching to b
 ## What is not acceptable
 * Harassment, insults, discrimination or intimidation of any kind.
 * Publishing someone's private information without their permission.
-* Presenting invented text or citations as official law, or presenting unreviewed material as reviewed.
+* Inventing sources or measurements, or presenting unreviewed material as reviewed.
 * Using the project to promote a particular company, consultant, laboratory or buyer.
 
 ## Enforcement
-Maintainers may edit or remove comments, issues and contributions that break this code, and may remove people from the project for repeated or serious breaches. To report a problem, open a private security advisory on the GitHub repository, or contact the maintainer through the GitHub profile linked from the repository. Reports are handled in confidence. The maintainer is currently one person, so we intend to add an independent second contact as the review group forms.
+Maintainers may edit or remove comments, issues and contributions that break this code, and may remove people from the project for repeated or serious breaches. To report a problem, contact the maintainer privately using the contact details on the GitHub profile linked from the repository. Reports are handled in confidence. The maintainer is currently one person, so we intend to add an independent second contact as the review group forms.
 
 This code is written for this project and is intentionally short. It may be replaced by an established community standard once the project has a review group.

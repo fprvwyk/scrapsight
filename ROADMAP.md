@@ -3,12 +3,12 @@
 ## Done now
 
 - On-device photo identification for 12 materials, with three suggestions and optional manual checks.
-- A directory of South African buyers and processors with sourced contact details.
-- A published family-level evaluation on the held-out TrashNet test photos.
+- A directory of buyers and processors across all nine South African provinces with dated sources.
+- Public benchmarks for TrashNet material families, specific PET and HDPE bottles, and e-waste.
 
 ## Next
 
-- Collect a licensed South African scrap photo set with consent and use it to measure exact-material accuracy in local conditions.
-- Evaluate fine-tuning against the current model using a held-out local test set.
+- Design a South African scrap photo collection protocol with waste pickers and small recyclers. Obtain consent separately for collection and public release, agree on how contributors can withdraw before release, and remove identifying details before sharing photos.
+- Hold out entire objects and capture sites for a local benchmark. Report per-material errors, low-confidence and Other predictions, and compare any fine-tuned model with the current baseline. Test the workflow on iPhones and modest Android phones.
 - Improve the buyer listing correction and removal workflow.
-- Expand buyer coverage in more provinces using public sources.
+- Fill material and town gaps in the directory, with dated public sources and a clear path to correct or remove entries.

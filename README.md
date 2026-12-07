@@ -1,8 +1,8 @@
 # ScrapSight
 
-ScrapSight is a working prototype for small recyclers in South Africa. It identifies scrap from a photo on your device and provides real buyer contacts for 12 materials. [Open ScrapSight](https://scrapsight-app.pages.dev/)
+Small recyclers and waste pickers in South Africa need to identify what they have and find someone nearby who takes it. ScrapSight is a phone-first prototype that suggests a material from a photo and lists buyers for 12 materials across all nine provinces. [Open ScrapSight](https://scrapsight-app.pages.dev/)
 
-Take or choose a photo of one item. Review the top three suggestions with model confidence, use optional manual checks, then confirm a material. The directory shows matching buyers in your selected province first. Contact buyers directly to confirm what they accept, their preparation requirements and their prices.
+Take or choose a photo of one item. The on-device CLIP ViT-B/32 model compares it with descriptions of 12 materials and an Other category. Review the top three suggestions with model confidence, use optional manual checks, then confirm a material. The directory shows matching buyers in your selected province first. Contact buyers directly to confirm what they accept, their preparation requirements and their prices.
 
 ## Measured accuracy
 
@@ -37,7 +37,7 @@ Photos are processed on your device and never uploaded. On the first photo, the 
 ## Sources and licences
 
 - ScrapSight code is Apache-2.0. Directory data, material profiles, schemas and documentation are CC BY 4.0. Buyer contacts come from public business and industry listings. [Code licence](LICENSE) · [Data licence](LICENSE-DATA) · [Directory sources](docs/DATA.md)
-- The Xenova/clip-vit-base-patch32 model and the bundled onnxruntime-web runtime use the MIT licence. [Runtime licence](assets/vendor/ort/LICENSE)
+- The Xenova/clip-vit-base-patch32 model and the bundled onnxruntime-web runtime use the MIT licence. [Model card](https://huggingface.co/Xenova/clip-vit-base-patch32/tree/6b7c523703ae26e39be4b03774966f8571c7f523) · [Runtime licence](assets/vendor/ort/LICENSE)
 - TrashNet is MIT-licensed and was created by Gary Thung and Mindy Yang. [TrashNet](https://github.com/garythung/trashnet)
 
 To request a buyer correction or removal, open a GitHub issue with the listing ID and a public source for any proposed replacement details. [GitHub issues](https://github.com/fprvwyk/scrapsight/issues)
@@ -45,6 +45,12 @@ To request a buyer correction or removal, open a GitHub issue with the listing I
 ## Run locally
 
 Use Python 3 and Node.js 20 or newer. The app is a static site and has no build step. Serve the repo with `python3 -m http.server 8000` and open `http://localhost:8000/app.html`. Run `sh scripts/check.sh` to validate the data and run the Node tests.
+
+The static server uses the file URLs `/app.html` and `/data.html`. On Cloudflare Pages use `/app` and `/data`. For browser verification on an iPhone, use an HTTPS preview and follow the manual checklist. [iPhone checklist](docs/IPHONE-TEST.md)
+
+## Roadmap and participation
+
+The next step is a consented dataset of South African scrap and a held-out evaluation that reflects the conditions where small recyclers work. The roadmap also covers field testing and directory maintenance. [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security and privacy reporting](SECURITY.md)
 
 ## Author
 
