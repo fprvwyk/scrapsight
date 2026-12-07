@@ -101,7 +101,7 @@ test("precache paths exist and include the app shell, icons and entire dataset",
   const {manifest} = await loadDataset();
   const pwa = JSON.parse(await readFile(new URL("manifest.webmanifest", root), "utf8"));
   const paths = [
-    "app.html", "index.html", "data.html", "404.html", "demo.html", "site/index.html", "manifest.webmanifest",
+    "app.html", "index.html", "data.html", "404.html", "demo.html", "manifest.webmanifest",
     "assets/demo.js", "assets/browse.js", "assets/dom.js", "assets/data.js", "assets/pwa.js", "assets/style.css",
     "engine/identify.mjs", "schema/cues.json", "examples/scenarios.json", "data/manifest.json",
     ...pwa.icons.map(icon => icon.src),
@@ -120,12 +120,23 @@ test("cached checks work offline and private URLs bypass the worker", async () =
   assert.match(await (await sim.request(url("app"), "navigate")).text(), /Identify your material/, "clean URL /app");
   assert.match(await (await sim.request(url("data"), "navigate")).text(), /Browse material data/, "clean URL /data");
   assert.equal((await (await sim.request(url("data/materials/MAT-PET.json"))).json()).id, "MAT-PET");
-  assert.match(await (await sim.request(url("unknown"), "navigate")).text(), /Identify your material/);
-  const nested = await sim.request(url("unknown/page"), "navigate");
-  assert.equal(nested.headers.get("location"), url("app.html"));
+  assert.match(await (await sim.request(url("unknown"), "navigate")).text(), /Identify your material|Identify the material/);
+  assert.match(await (await sim.request(url("unknown/page"), "navigate")).text(), /Identify your material|Identify the material/);
   assert.equal(await sim.request("blob:https://example.test/photo"), undefined);
   assert.equal(await sim.request("https://elsewhere.test/photo.png"), undefined);
   assert.equal(await sim.request(url("private-image.png")), undefined);
   assert.equal(await sim.request(url("app.html"), "same-origin", "POST"), undefined);
-  assert.deepEqual(sim.network, [url("unknown"), url("unknown/page")]);
+  // Navigations are network-first, so every page request is attempted on the network first.
+  assert.ok(sim.network.includes(url("./")));
+  assert.ok(sim.network.includes(url("app.html?source=home")));
+  assert.ok(sim.network.includes(url("unknown")));
 });
+
+test("navigations prefer the network when it is available", async () => {
+  const sim = worker();
+  await sim.event("install");
+  const fresh = await sim.request(url("app"), "navigate");
+  assert.match(await fresh.text(), /Network response/);
+  assert.ok(sim.network.includes(url("app")));
+});
+

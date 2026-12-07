@@ -1,6 +1,6 @@
 # Independence
 
-ScrapSight is a personal open-source concept with an early prototype. Francois Pieter Retief van Wyk is Business Development Manager at Circular Edge (since January 2025) and also runs Harvest Wings (agricultural drone spraying). The dataset contains no company or client data.
+ScrapSight is a personal open-source concept with an early prototype. Francois Pieter Retief van Wyk is Business Development Manager at Circular Edge (since January 2025). The dataset contains no company or client data.
 
 ## Neutral matching
 

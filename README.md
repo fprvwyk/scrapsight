@@ -6,7 +6,7 @@
 
 **Identify the material. Find a buyer. Know when you're not sure.**
 
-A concept with an early prototype for small recyclers and waste pickers in South Africa. [Open the live identifier](https://scrapsight.pages.dev/app.html). The earlier repository and site addresses redirect here.
+A concept with an early prototype for small recyclers and waste pickers in South Africa. [Open the live identifier](https://scrapsight-app.pages.dev/app). The earlier repository and site addresses redirect here.
 
 > Early prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.
 
@@ -64,6 +64,6 @@ Apache-2.0 covers the code. CC BY 4.0 covers the data records, schemas and docum
 
 ## Author
 
-Francois Pieter Retief van Wyk is Business Development Manager at Circular Edge (since January 2025) and also runs Harvest Wings (agricultural drone spraying). [LinkedIn](https://www.linkedin.com/in/francoisvwyk). How neutrality is protected: [docs/INDEPENDENCE.md](docs/INDEPENDENCE.md).
+Francois Pieter Retief van Wyk is Business Development Manager at Circular Edge (since January 2025). [LinkedIn](https://www.linkedin.com/in/francoisvwyk). How neutrality is protected: [docs/INDEPENDENCE.md](docs/INDEPENDENCE.md).
 
 Built with AI coding assistance. The identifier itself is plain deterministic code and uses no AI model. [Fellowship proposal](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
