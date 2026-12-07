@@ -28,7 +28,7 @@ These figures come from the held-out TrashNet evaluation in [model/accuracy-tras
 | 50% to below 80% | 101/151 | 66.9% |
 | 80% or higher | 144/150 | 96.0% |
 
-TrashNet shows single household items against white backgrounds. Separate public benchmarks found the exact label first for 57 of 60 PET bottles, 16 of 60 HDPE milk bottles and 129 of 300 e-waste images. These results describe known positives in those datasets. Field accuracy for South African scrap remains unmeasured. [Exact-label results](model/accuracy-exact.json) Model confidence is not a guarantee. [Evaluation method](METHOD.md)
+TrashNet shows single household items against white backgrounds. Separate public benchmarks found the exact label first for 57 of 60 PET bottles, 16 of 60 HDPE milk bottles and 129 of 300 e-waste images. These results describe known positives in those datasets. A separate copper and brass experiment uses annotated regions from calibrated images. See the method for its limits. Field accuracy for South African scrap remains unmeasured. [Exact-label results](model/accuracy-exact.json) Model confidence is not a guarantee. [Evaluation method](METHOD.md)
 
 ## Privacy and offline use
 

@@ -3,7 +3,7 @@
   "measured_with": "Headless Chrome 156.0.8078.47, Chromium WASM, assets/vision.js and assets/vision-worker.js",
   "encoder_revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
   "prompts_version": "0.4.0",
-  "method": "Full photos, app centre crop and frozen text embeddings; rank all 13 app labels, count matching top-1 and top-3.",
+  "method": "Full photos for plastics and e-waste; annotation-guided RGB crops for metals. Use the app centre crop and frozen text embeddings; rank all 13 app labels and count matching top-1 and top-3.",
   "datasets": {
     "plastics": {
       "name": "Drinking Waste Classification v2",
@@ -31,6 +31,36 @@
           "top3": 59
         }
       }
+    },
+    "metals": {
+      "name": "Tecnalia WEEE Hyperspectral Dataset v1, RGB representations",
+      "source": "https://zenodo.org/records/12565131",
+      "licence": "CC BY 4.0",
+      "split": "All copper and brass regions of at least 400 pixels in the public archive.",
+      "class_labels": {
+        "Copper": "MAT-COPPER",
+        "Brass": "MAT-BRASS"
+      },
+      "overall": {
+        "n": 114,
+        "top1": 39,
+        "top3": 54
+      },
+      "groups": {
+        "Brass": {
+          "n": 57,
+          "top1": 10,
+          "top3": 16,
+          "source_frames": 7
+        },
+        "Copper": {
+          "n": 57,
+          "top1": 29,
+          "top3": 38,
+          "source_frames": 5
+        }
+      },
+      "source_frames": 7
     },
     "ewaste": {
       "name": "E Waste Image Dataset v1",

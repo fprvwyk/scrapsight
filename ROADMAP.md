@@ -4,7 +4,7 @@
 
 - On-device photo identification for 12 materials, with three suggestions and optional manual checks.
 - A directory of buyers and processors across all nine South African provinces with dated sources.
-- Public benchmarks for TrashNet material families, specific PET and HDPE bottles, and e-waste.
+- Public benchmarks for TrashNet material families, specific PET and HDPE bottles, e-waste, and annotated copper and brass regions.
 
 ## Next
 
