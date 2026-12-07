@@ -52,7 +52,7 @@ function show(dataset) {
   byId("data-status").textContent = `Dataset version ${manifest.dataset_version}`;
   const download = byId("download-data");
   download.disabled = false;
-  download.addEventListener("click", () => downloadJSON("open-material-id-data.json", dataset));
+  download.addEventListener("click", () => downloadJSON("scrapsight-data.json", dataset));
 }
 
 loadDataset().then(show).catch(() => {

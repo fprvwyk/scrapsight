@@ -11,7 +11,7 @@ const url = path => new URL(path, scope).href;
 
 function worker() {
   const listeners = new Map();
-  const cachesByName = new Map([["open-material-id-old", new Map()], ["unrelated", new Map()]]);
+  const cachesByName = new Map([["scrapsight-old", new Map()], ["unrelated", new Map()]]);
   const installs = [];
   const network = [];
   let offline = false;
@@ -95,7 +95,7 @@ test("precache paths exist and include the app shell, icons and entire dataset",
   await sim.event("activate");
   assert.equal(await sim.readiness(), "offline-ready");
   assert.ok(sim.activated());
-  assert.equal(sim.cachesByName.has("open-material-id-old"), false);
+  assert.equal(sim.cachesByName.has("scrapsight-old"), false);
   assert.equal(sim.cachesByName.has("unrelated"), true);
 
   const {manifest} = await loadDataset();

@@ -1,6 +1,6 @@
-# Open Material ID fellowship proposal
+# ScrapSight fellowship proposal
 
-This 12-month proposal starts in June 2027. It describes intended work and carries no commitment to dates, participation or delivery. Open Material ID is a concept with an early prototype and a fictional sample directory.
+This 12-month proposal starts in June 2027. It describes intended work and carries no commitment to dates, participation or delivery. ScrapSight is a concept with an early prototype and a fictional sample directory.
 
 ## Phase 1 · Months 1–3 · June–August 2027
 

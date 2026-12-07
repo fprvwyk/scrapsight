@@ -1,4 +1,4 @@
-# Contributing to Open Material ID
+# Contributing to ScrapSight
 
 This is a concept with an early prototype. Use synthetic examples and keep all sample buyers fictional.
 

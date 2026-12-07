@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="assets/logo.svg" width="350" alt="Open Material ID">
+  <img src="assets/logo.svg" width="350" alt="ScrapSight">
 </div>
 
-# Open Material ID
+# ScrapSight
 
 **Identify the material. Find a buyer. Know when you're not sure.**
 
-A concept with an early prototype for small recyclers and waste pickers in South Africa. The repository name and site address stay in place for stable links. [Open the live identifier](https://open-waste-rules.pages.dev/app.html)
+A concept with an early prototype for small recyclers and waste pickers in South Africa. [Open the live identifier](https://scrapsight.pages.dev/app.html). The earlier repository and site addresses redirect here.
 
 > Early prototype. Suggestions only: always confirm with your buyer. Not endorsed by any company or authority.
 

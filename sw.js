@@ -1,5 +1,5 @@
-const CACHE_PREFIX = "open-material-id-";
-const CACHE_NAME = CACHE_PREFIX + "0.3.0-v2";
+const CACHE_PREFIX = "scrapsight-";
+const CACHE_NAME = CACHE_PREFIX + "0.3.0-v3";
 const PRECACHE = [
   "./index.html",
   "./app.html",

@@ -1,6 +1,6 @@
 {
-  "name": "Open Material ID",
-  "short_name": "Material ID",
+  "name": "ScrapSight",
+  "short_name": "ScrapSight",
   "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",

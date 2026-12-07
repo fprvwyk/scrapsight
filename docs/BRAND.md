@@ -1,4 +1,4 @@
-# Open Material ID brand
+# ScrapSight brand
 
 Early prototype · synthetic examples · sample buyers only
 
