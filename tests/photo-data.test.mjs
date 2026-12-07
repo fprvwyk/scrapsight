@@ -132,3 +132,15 @@ test("published accuracy and all documented results agree with the evaluation fi
     }
   }
 });
+
+test("each of the nine provinces has a source-dated local match in the buyer directory", async () => {
+  const {buyers} = await loadDataset();
+  for (const province of PROVINCES) {
+    const local = buyers.entries.find(entry => entry.province === province);
+    assert.ok(local, `Missing buyers in ${province}`);
+    assert.match(local.source_url, /^https?:\/\//);
+    assert.match(local.checked, /^\d{4}-\d{2}-\d{2}$/);
+    const matches = buyersFor(buyers.entries, local.materials[0], province);
+    assert.ok(matches.inProvince.some(entry => entry.id === local.id));
+  }
+});

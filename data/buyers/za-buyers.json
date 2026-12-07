@@ -904,6 +904,175 @@
    "source_url": "https://lmtscrap.co.za/product/copper/",
    "checked": "2026-12-07",
    "note": ""
+  },
+  {
+   "id": "BUY-ANTI-WASTE-POLOKWANE",
+   "name": "Anti-Waste",
+   "town": "Polokwane",
+   "province": "Limpopo",
+   "materials": [
+    "MAT-CARDBOARD",
+    "MAT-GLASS",
+    "MAT-HDPE",
+    "MAT-LDPE",
+    "MAT-PAPER",
+    "MAT-PET",
+    "MAT-PP"
+   ],
+   "materials_as_listed": "Cardboard, paper, glass, LDPE, HDPE, PET and PP",
+   "phone": "015 297 2769",
+   "email": "admin@antiwaste.co.za",
+   "website": "https://www.antiwaste.co.za/",
+   "source_url": "https://www.antiwaste.co.za/ourproducts.html",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-VORS-COR-TZANEEN",
+   "name": "Vors-Cor Recycling",
+   "town": "Tzaneen",
+   "province": "Limpopo",
+   "materials": [
+    "MAT-AL-CAN",
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "Aluminium including cans, brass, copper and steel",
+   "phone": "072 820 0830",
+   "email": "admin@vorscor.co.za",
+   "website": "https://vorscor.co.za/",
+   "source_url": "https://vorscor.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-MRS-SCRAP-WITBANK",
+   "name": "MRS Scrap Holdings – eMalahleni (Witbank)",
+   "town": "eMalahleni (Witbank)",
+   "province": "Mpumalanga",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "Brass, copper and mild steel",
+   "phone": "013 690 3676",
+   "email": "witbankadmin@telkomsa.net",
+   "website": "https://www.mrsscrapmetal.co.za/",
+   "source_url": "https://www.mrsscrapmetal.co.za/about-us/",
+   "checked": "2026-12-07",
+   "note": "The business primarily buys from mines, industry and dealers. Ask about small loads."
+  },
+  {
+   "id": "BUY-MRS-SCRAP-ERMELO",
+   "name": "MRS Scrap Holdings – Ermelo",
+   "town": "Ermelo",
+   "province": "Mpumalanga",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "Brass, copper and mild steel",
+   "phone": "017 819 3805",
+   "email": "mrsermelo@gmail.com",
+   "website": "https://www.mrsscrapmetal.co.za/",
+   "source_url": "https://www.mrsscrapmetal.co.za/about-us/",
+   "checked": "2026-12-07",
+   "note": "The business primarily buys from mines, industry and dealers. Ask about small loads."
+  },
+  {
+   "id": "BUY-SIYABUDDY-STEENBOK",
+   "name": "SiyaBuddy Recycling and Waste Management",
+   "town": "Steenbok, Nkomazi",
+   "province": "Mpumalanga",
+   "materials": [
+    "MAT-CARDBOARD",
+    "MAT-HDPE",
+    "MAT-PAPER",
+    "MAT-PET",
+    "MAT-PP",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "Cardboard, PET bottles, white paper, HD milk containers, PP and steel cans",
+   "phone": "081 768 1052",
+   "email": "",
+   "website": "",
+   "source_url": "https://www.govserv.org/ZA/Mbombela/1738396033105219/SiyaBuddy-Recycling-and-Waste-Management",
+   "checked": "2026-12-07",
+   "note": "Material list from the buyer's public buying notice. Ask about current intake."
+  },
+  {
+   "id": "BUY-MICO-POTCHEFSTROOM",
+   "name": "Mico Scrap Metals",
+   "town": "Potchefstroom",
+   "province": "North West",
+   "materials": [
+    "MAT-COPPER",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "Ferrous and non-ferrous metals including iron, copper, steel and aluminium",
+   "phone": "082 884 8690",
+   "email": "",
+   "website": "",
+   "source_url": "https://directory.thegotoguy.co.za/potchefstroom/rubble-removal/mico-scrap-metals",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-RMR-RUSTENBURG",
+   "name": "Rustenburg Metal Recyclers",
+   "town": "Rustenburg",
+   "province": "North West",
+   "materials": [
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "Scrap steel and metals",
+   "phone": "083 703 8773",
+   "email": "rustenburgmetals@gmail.com",
+   "website": "",
+   "source_url": "https://salocalnewspapers.co.za/newspapers/Herald/previousnewspapers/2025/sep2025/12sep2025-week37/herald.pdf#page=1",
+   "checked": "2026-12-07",
+   "note": "Phone number is listed for WhatsApp in the buyer's advertisement."
+  },
+  {
+   "id": "BUY-LM-SCRAP-KIMBERLEY",
+   "name": "LM Scrap Metals",
+   "town": "Kimberley",
+   "province": "Northern Cape",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-EWASTE",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "Brass, copper, electronic scrap (including PC boards and servers), and steel",
+   "phone": "053 831 2547",
+   "email": "sales@lmscrap.co.za",
+   "website": "https://lmscrap.co.za/",
+   "source_url": "https://lmscrap.co.za/",
+   "checked": "2026-12-07",
+   "note": ""
+  },
+  {
+   "id": "BUY-NC-METAL-KURUMAN",
+   "name": "NC Metal Trading",
+   "town": "Kuruman",
+   "province": "Northern Cape",
+   "materials": [
+    "MAT-BRASS",
+    "MAT-COPPER",
+    "MAT-HDPE",
+    "MAT-STEEL"
+   ],
+   "materials_as_listed": "Brass, copper, HD plastic pipes and steel",
+   "phone": "053 880 0116",
+   "email": "",
+   "website": "https://www.ncmetaltrading.co.za/",
+   "source_url": "https://www.ncmetaltrading.co.za/about-us/itemlist/category/1-site",
+   "checked": "2026-12-07",
+   "note": "HD plastic is listed as pipe; ask about other HDPE products."
   }
  ]
 }
