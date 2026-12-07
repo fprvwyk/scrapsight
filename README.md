@@ -90,6 +90,6 @@ See [ROADMAP.md](ROADMAP.md) (a proposal, not a commitment) and [CONTRIBUTING.md
 - **SANS 10234 and other SABS standards are copyrighted. This project only references them and must never reproduce them.**
 
 ## Who is behind it
-Started by Francois Pieter Retief van Wyk (Stellenbosch, South Africa), who works in business development at Circular Edge, a circular-economy consultancy, and also runs Harvest Wings, an agricultural drone-spraying business. See [docs/INDEPENDENCE.md](docs/INDEPENDENCE.md) for how that interest is kept out of the rules.
+Started by [Francois Pieter Retief van Wyk](https://www.linkedin.com/in/francoisvwyk) (Stellenbosch, South Africa), who is Business Development Manager at Circular Edge (since January 2025), a circular-economy consultancy, and also runs Harvest Wings, an agricultural drone-spraying business. See [docs/INDEPENDENCE.md](docs/INDEPENDENCE.md) for how that interest is kept out of the rules.
 
 **Transparency on AI:** this repository and its demo site were built with AI coding assistance. The engine contains no AI, and every rule can be checked against the official text.

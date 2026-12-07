@@ -1,6 +1,6 @@
 # Independence and conflict-of-interest statement (draft)
 
-**Disclosure.** This project was started by Francois Pieter Retief van Wyk, who works in business development at Circular Edge, a circular-economy consultancy, and also runs Harvest Wings, an agricultural drone-spraying business. Circular Edge advises clients on waste and circular-economy matters. That gives the founder a professional interest in waste regulation. These rules exist so that this interest cannot shape the project.
+**Disclosure.** This project was started by Francois Pieter Retief van Wyk, who is Business Development Manager at Circular Edge (since January 2025), a circular-economy consultancy, and also runs Harvest Wings, an agricultural drone-spraying business. Circular Edge advises clients on waste and circular-economy matters. That gives the founder a professional interest in waste regulation. These rules exist so that this interest cannot shape the project.
 
 1. **No product dependence.** Everything here is free to use, copy and fork. No feature, dataset or output requires buying or using any product or service of Circular Edge, Harvest Wings or any other company of the founder.
 2. **No self-promotion in the tool.** The assistant and dataset never recommend, rank or link to the founder's companies or any particular consultant, laboratory or buyer.
