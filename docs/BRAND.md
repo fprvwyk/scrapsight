@@ -2,33 +2,37 @@
 
 Working prototype · on-device photo ID
 
-The cream scan frame sits on a rounded deep-green tile. Inside it, a branching mark ends in a check and an open ring for an unsure answer.
+The official mark is a rounded dark green tile with a recycling symbol, scan corners and three lime pixels. The full logo pairs the tile with the ScrapSight wordmark and the tagline “SCAN • IDENTIFY • CONNECT”.
 
-Use the [wordmark lockup](../assets/logo.svg) when the project name needs to travel with the mark. Use the [square mark](../assets/logo-mark.svg) beside a live project name, as in site navigation. The [favicon](../assets/favicon.svg) uses the same silhouette.
+Use the full logo where the project name needs to travel with the artwork. Use the square mark beside the live project name in navigation and by itself for browser and install icons. [Full logo](../assets/logo.png) · [Square mark](../assets/logo-mark-512.png) · [Favicon](../assets/favicon-32.png)
 
-Leave at least one quarter of the mark’s width as clear space around standalone artwork or a lockup. The gap between the mark and the name is part of the lockup. Keep the original proportions and colours. Do not stretch, rotate, recolour, or add shadows, arrows, leaves, or globes. Do not place the mark over busy imagery or use it as a certification or endorsement seal.
+Keep the original proportions and colours. Give the artwork clear space and place the full logo on white. Use the padded mark for maskable installs so the artwork fits inside the central safe zone.
 
-The [palette](../assets/style.css) uses cream for the page, deep green for the mark and primary actions, and rust for the prototype status. The border colour is `#d3c9b3`, and the focus outline is `#1d5fd1`. Status indicators pair colour with text. The table lists text contrast calculated from WCAG sRGB relative luminance, rounded to two decimals. Each pair meets the 4.5:1 AA threshold for normal text.
+| Source artwork sample | Colour |
+|---|---|
+| Dark green tile | `#034b2e`, `#034429` |
+| Deep green wordmark | `#013118` |
+| Green tagline | `#1d602f` |
+| Upper, middle and lower lime pixels | `#79a12a`, `#95bd37`, `#a5df51` |
+| Off-white scan frame | `#faf8f4` |
+
+The site uses white surfaces, the sampled tile green for headings and primary actions, tagline green for links, and the brightest lime pixel for primary action text. The table lists WCAG sRGB contrast ratios. Each text pair meets the 4.5:1 AA threshold for normal text. Focus blue `#1d5fd1` has 5.82:1 contrast on white. [Site palette](../assets/style.css)
 
 | Background | Text | Contrast |
 |---|---|---:|
-| Cream `#f7f3ea` | Ink `#1c1915` | 15.81:1 |
-| Cream `#f7f3ea` | Muted ink `#55504a` | 7.20:1 |
-| Cream `#f7f3ea` | Deep green `#1f4a3a` | 9.03:1 |
-| Cream `#f7f3ea` | Link green `#25604a` | 6.65:1 |
-| Cream `#f7f3ea` | Rust `#7a2e0e` | 8.52:1 |
-| Deep green `#1f4a3a` | White `#ffffff` | 10.01:1 |
-| Hover green `#163a2d` | White `#ffffff` | 12.52:1 |
+| White `#ffffff` | Ink `#1c1915` | 17.51:1 |
+| White `#ffffff` | Muted ink `#55504a` | 7.98:1 |
+| White `#ffffff` | Deep green `#034b2e` | 10.25:1 |
+| White `#ffffff` | Link green `#1d602f` | 7.59:1 |
+| White `#ffffff` | Rust `#7a2e0e` | 9.44:1 |
+| Deep green `#034b2e` | Lime `#a5df51` | 6.48:1 |
+| Hover green `#013118` | White `#ffffff` | 14.44:1 |
 | Rust `#7a2e0e` | Warm white `#fff8ee` | 8.95:1 |
 | Ink `#1c1915` | White `#ffffff` | 17.51:1 |
-| Card `#fffdf8` | Ink `#1c1915` | 17.23:1 |
-| Card `#fffdf8` | Muted ink `#55504a` | 7.85:1 |
-| Card `#fffdf8` | Deep green `#1f4a3a` | 9.84:1 |
-| Card `#fffdf8` | Link green `#25604a` | 7.25:1 |
-| Card `#fffdf8` | Error indicator `#8a1c10` | 9.16:1 |
+| White `#ffffff` | Error indicator `#8a1c10` | 9.32:1 |
 | Dark cream `#efe8d8` | Ink `#1c1915` | 14.35:1 |
 | Dark cream `#efe8d8` | Muted ink `#55504a` | 6.54:1 |
-| Dark cream `#efe8d8` | Deep green `#1f4a3a` | 8.20:1 |
+| Dark cream `#efe8d8` | Deep green `#034b2e` | 8.39:1 |
 | Notice `#f3e0c4` | Notice ink `#5c2b0c` | 9.01:1 |
 | Evidence `#dcefe3` | Met ink `#14472d` | 8.89:1 |
 | Evidence `#dcefe3` | Ink `#1c1915` | 14.59:1 |
@@ -39,9 +43,8 @@ The [palette](../assets/style.css) uses cream for the page, deep green for the m
 | Result panel `#eef4f0` | Ink `#1c1915` | 15.70:1 |
 | Dark surface `#211e1a` | Light ink `#f3eee3` | 14.34:1 |
 | Load error `#f8e4e0` | Load error ink `#6b1c14` | 9.53:1 |
-| Load error `#f8e4e0` | Link green `#25604a` | 6.02:1 |
-| Load error `#f8e4e0` | Deep green `#1f4a3a` | 8.18:1 |
-| Cream `#f7f3ea` | Met ink `#14472d` | 9.63:1 |
-| Cream `#f7f3ea` | Error indicator `#8a1c10` | 8.41:1 |
+| Load error `#f8e4e0` | Link green `#1d602f` | 6.20:1 |
+| Load error `#f8e4e0` | Deep green `#034b2e` | 8.37:1 |
+| White `#ffffff` | Met ink `#14472d` | 10.67:1 |
 
 Documentation licensed under [CC BY 4.0](../LICENSE-DATA).

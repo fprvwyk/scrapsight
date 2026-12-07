@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "scrapsight-";
-const CACHE_NAME = CACHE_PREFIX + "0.4.0-v5";
+const CACHE_NAME = CACHE_PREFIX + "0.4.0-v6";
 const PRECACHE = [
   "./index.html",
   "./app.html",
@@ -17,17 +17,17 @@ const PRECACHE = [
   "./assets/data.js",
   "./assets/demo.js",
   "./assets/dom.js",
+  "./assets/apple-touch-icon.png",
+  "./assets/favicon-32.png",
+  "./assets/favicon.ico",
   "./assets/favicon.svg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
+  "./assets/icon-maskable-192.png",
   "./assets/icon-maskable-512.png",
-  "./assets/icon-maskable.svg",
-  "./assets/logo-mark-512.png",
-  "./assets/logo-mark.svg",
-  "./assets/logo.svg",
+  "./assets/logo-mark.webp",
+  "./assets/logo.png",
   "./assets/pwa.js",
-  "./assets/social-preview.png",
-  "./assets/social-preview.svg",
   "./assets/style.css",
   "./data/materials/MAT-AL-CAN.json",
   "./data/materials/MAT-BRASS.json",

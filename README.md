@@ -1,6 +1,8 @@
 # ScrapSight
 
-Small recyclers and waste pickers in South Africa need to identify what they have and find someone nearby who takes it. ScrapSight is a phone-first prototype that suggests a material from a photo and lists buyers for 12 materials across all nine provinces. [Open ScrapSight](https://scrapsight-app.pages.dev/)
+<img src="assets/logo.png" alt="ScrapSight. Scan, identify, connect." width="480" height="130">
+
+Informal collectors and small recycling collectors across Africa help keep waste materials out of dumps. ScrapSight is a free, phone-first platform that helps collectors identify materials from photos and connects them with buyers. The prototype lists buyers for 12 materials across all nine South African provinces. [Open ScrapSight](https://scrapsight-app.pages.dev/)
 
 Take or choose a photo of one item. The on-device CLIP ViT-B/32 model compares it with descriptions of 12 materials and an Other category. Review the top three suggestions with model confidence, use optional manual checks, then confirm a material. The directory shows matching buyers in your selected province first. Contact buyers directly to confirm what they accept, their preparation requirements and their prices.
 

@@ -31,11 +31,15 @@ test("repository text contains no retired terms", async () => {
     if ([import.meta.url, new URL("LICENSE", root).href, new URL("LICENSE-DATA", root).href].includes(path.href)) continue;
     const bytes = await readFile(path);
     if (bytes.includes(0)) continue;
-    assert.doesNotMatch(bytes.toString("utf8"), forbidden, fileURLToPath(path));
+    const text = bytes.toString("utf8");
+    const copy = path.pathname.endsWith(".svg")
+      ? text.replace(/href="data:image\/png;base64,[A-Za-z0-9+/=]+"/g, 'href=""')
+      : text;
+    assert.doesNotMatch(copy, forbidden, fileURLToPath(path));
   }
 });
 
-test("all HTML pages declare a manifest, noindex and a theme color", async () => {
+test("all HTML pages declare a manifest, noindex and shared branding", async () => {
   for await (const path of files()) {
     if (!path.pathname.endsWith(".html")) continue;
     const html = await readFile(path, "utf8");
@@ -44,9 +48,18 @@ test("all HTML pages declare a manifest, noindex and a theme color", async () =>
     const manifestPath = manifest[1].startsWith("/")
       ? new URL(manifest[1].slice(1), root)
       : new URL(manifest[1], path);
-    await readFile(manifestPath);
+    const {theme_color} = JSON.parse(await readFile(manifestPath, "utf8"));
+    const preview = "https://scrapsight-app.pages.dev/assets/social-preview.png";
+    assert.ok(html.includes(`<meta property="og:image" content="${preview}">`), path.href);
+    assert.ok(html.includes(`<meta name="twitter:image" content="${preview}">`), path.href);
+    for (const name of ["favicon.ico", "favicon-32.png", "favicon.svg", "apple-touch-icon.png"]) {
+      const href = html.match(new RegExp(`<link rel="(?:icon|apple-touch-icon)" href="([^"]+/${name.replace(".", "\\.")})"`));
+      assert.ok(href, `${name} in ${path.href}`);
+      const iconPath = href[1].startsWith("/") ? new URL(href[1].slice(1), root) : new URL(href[1], path);
+      assert.equal(iconPath.href, new URL(`assets/${name}`, root).href);
+    }
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
-    assert.match(html, /<meta name="theme-color" content="#1f4a3a">/);
+    assert.ok(html.includes(`<meta name="theme-color" content="${theme_color}">`), path.href);
     assert.doesNotMatch(html, /sample[ -]buyer|fictional/i);
     assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)|<style[\s>]|\sstyle=/i);
   }

@@ -1,10 +1,11 @@
 :root {
-  --ink: #1c1915; --muted: #55504a; --paper: #f7f3ea; --paper-2: #efe8d8; --line: #d3c9b3;
-  --accent: #1f4a3a; --accent-2: #25604a; --banner-bg: #7a2e0e; --banner-fg: #fff8ee;
-  --warn-bg: #f3e0c4; --warn-ink: #5c2b0c; --card: #fffdf8;
+  --ink: #1c1915; --muted: #55504a; --paper: #ffffff; --paper-2: #efe8d8; --line: #d3c9b3;
+  --accent: #034b2e; --accent-2: #1d602f; --banner-bg: #7a2e0e; --banner-fg: #fff8ee;
+  --warn-bg: #f3e0c4; --warn-ink: #5c2b0c; --card: #ffffff;
   --ok-bg: #dcefe3; --ok-ink: #14472d; --no-bg: #ece8df; --no-ink: #3f3a33; --ab-bg: #fbe8b8; --ab-ink: #5a3b00;
+  --lime: #a5df51;
   --white: #ffffff;
-  --accent-hover: #163a2d;
+  --accent-hover: #013118;
   --plain-bg: #eef4f0;
   --error-bg: #f8e4e0;
   --error-fg: #6b1c14;
@@ -27,9 +28,11 @@ a { color: var(--accent-2); text-underline-offset: .18em; }
 .site-nav .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .8rem; padding-block: .5rem; }
 .brand, .nav { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; font-weight: 700; }
 .brand { gap: .5rem; color: var(--accent); margin-right: auto; }
+.brand img { width: 34px; height: 34px; }
 .nav { padding-inline: .25rem; border-bottom: 2px solid transparent; }
 .nav[aria-current="page"] { border-bottom-color: var(--accent); }
 .hero { padding-block: clamp(1.5rem, 6vw, 4rem) 1.5rem; }
+.hero-logo { display: block; width: min(100%, 32rem); height: auto; margin-bottom: 1rem; }
 h1, h2, h3 { font-family: var(--serif); line-height: 1.12; color: var(--accent); margin: 0 0 .65rem; }
 h1 { font-size: clamp(2.2rem, 7.3vw, 4.6rem); letter-spacing: -.035em; max-width: 19ch; }
 h2 { font-size: clamp(1.5rem, 4vw, 2.05rem); }
@@ -48,7 +51,7 @@ button, .button, select, textarea { border: 1px solid var(--accent); border-radi
 button, .button { display: inline-flex; align-items: center; padding: .55rem .8rem; font-weight: 700; text-align: start; text-decoration: none; cursor: pointer; }
 button:hover, .button:hover { background: var(--paper-2); }
 button:disabled { opacity: .65; cursor: default; }
-.primary, .choices [aria-pressed="true"] { background: var(--accent); color: var(--white); }
+.primary, .choices [aria-pressed="true"] { background: var(--accent); color: var(--lime); }
 .primary:hover, .choices [aria-pressed="true"]:hover { background: var(--accent-hover); color: var(--white); }
 select, input, textarea { display: block; width: 100%; max-width: 38rem; margin: .3rem 0 .65rem; padding: .45rem; }
 label { display: block; font-weight: 700; margin-top: .65rem; }

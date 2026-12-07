@@ -98,7 +98,7 @@ test("precache paths exist and include the app shell, icons and entire dataset",
   assert.equal(sim.cachesByName.has("scrapsight-old"), false);
   assert.equal(sim.cachesByName.has("unrelated"), true);
   assert.equal(sim.cachesByName.has("scrapsight-model-v1"), true);
-  assert.equal(sim.cachesByName.has("scrapsight-0.4.0-v5"), true);
+  assert.equal(sim.cachesByName.has("scrapsight-0.4.0-v6"), true);
 
   const {manifest} = await loadDataset();
   const pwa = JSON.parse(await readFile(new URL("manifest.webmanifest", root), "utf8"));
@@ -107,12 +107,41 @@ test("precache paths exist and include the app shell, icons and entire dataset",
     "assets/demo.js", "assets/browse.js", "assets/dom.js", "assets/data.js", "assets/pwa.js", "assets/style.css",
     "engine/identify.mjs", "schema/cues.json", "examples/scenarios.json", "data/manifest.json",
     ...pwa.icons.map(icon => icon.src),
+    "assets/favicon.ico", "assets/favicon-32.png", "assets/favicon.svg", "assets/apple-touch-icon.png",
+    "assets/logo.png", "assets/logo-mark.webp",
     ...manifest.materials.map(id => `data/materials/${id}.json`),
     manifest.buyers, "schema/buyer.schema.json", "engine/buyers.mjs", "assets/vision.js", "assets/vision-worker.js",
     "assets/vendor/ort/ort.wasm.min.mjs", "assets/vendor/ort/ort-wasm-simd-threaded.mjs",
     "model/prompts.json", "model/text-embeddings.json", "model/accuracy-trashnet.json", "model/accuracy-exact.json",
   ];
   for (const path of paths) assert.ok(sim.installs.includes(url(path)), path);
+});
+
+test("install and browser icons exist at their advertised sizes", async () => {
+  const manifest = JSON.parse(await readFile(new URL("manifest.webmanifest", root), "utf8"));
+  const installIcons = [
+    {src: "./assets/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any"},
+    {src: "./assets/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any"},
+    {src: "./assets/icon-maskable-192.png", sizes: "192x192", type: "image/png", purpose: "maskable"},
+    {src: "./assets/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable"},
+  ];
+  assert.deepEqual(manifest.icons, installIcons);
+  const pngs = [
+    ...installIcons.map(({src, sizes}) => [src, ...sizes.split("x").map(Number)]),
+    ["assets/favicon-32.png", 32, 32],
+    ["assets/apple-touch-icon.png", 180, 180],
+    ["assets/social-preview.png", 1200, 630],
+    ["assets/logo.png", 960, 260],
+  ];
+  for (const [path, width, height] of pngs) {
+    const image = await readFile(new URL(path, root));
+    assert.equal(image.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", path);
+    assert.equal(image.readUInt32BE(16), width, path);
+    assert.equal(image.readUInt32BE(20), height, path);
+  }
+  const ico = await readFile(new URL("assets/favicon.ico", root));
+  assert.equal(ico.readUInt32LE(0), 0x00010000);
+  assert.deepEqual([...ico.subarray(6, 8)], [32, 32]);
 });
 
 test("cached checks work offline and private URLs bypass the worker", async () => {
